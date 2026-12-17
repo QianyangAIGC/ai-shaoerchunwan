@@ -226,6 +226,67 @@
       <circle cx="25" cy="8" r="2.8" fill="#5FE0C8"/>
       <circle cx="40" cy="19" r="2.8" fill="#FF6B81"/>
       <circle cx="36" cy="36" r="2.5" fill="#FFE066"/>
+    </svg>`,
+
+    upload: `<svg viewBox="0 0 48 48" fill="none">
+      <path d="M12 34 C7.5 34 5 30.5 5 26.5 C5 22.8 7.8 19.8 11.5 19.5 C12.8 13.2 18.2 9 24.5 9 C31.5 9 37 14.2 37.5 21 C40.8 21.6 43 24.3 43 27.6 C43 31.2 40 34 36 34 Z" fill="#C9ECFF" ${S}/>
+      <path d="M24 38 V20 M17 26 L24 19 L31 26" stroke="#FF6B81" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>`,
+
+    link: `<svg viewBox="0 0 48 48" fill="none">
+      <rect x="8" y="19" width="19" height="11" rx="5.5" transform="rotate(-35 17 24)" fill="#A8E6FF" ${S}/>
+      <rect x="21" y="18" width="19" height="11" rx="5.5" transform="rotate(-35 30 23)" fill="#FFD6E0" ${S}/>
+      <path d="M20 28 L28 20" stroke="#4E342E" stroke-width="2.6" stroke-linecap="round"/>
+    </svg>`,
+
+    refresh: `<svg viewBox="0 0 48 48" fill="none">
+      <circle cx="24" cy="24" r="18" fill="#FFF3CC" ${S}/>
+      <path d="M33 22 A9.5 9.5 0 1 0 31.5 30" stroke="#45AAF2" stroke-width="3.2" stroke-linecap="round"/>
+      <polygon points="35,14 36,24 27,22" fill="#FF6B81" stroke="#4E342E" stroke-width="2" stroke-linejoin="round"/>
+    </svg>`,
+
+    download: `<svg viewBox="0 0 48 48" fill="none">
+      <rect x="8" y="30" width="32" height="11" rx="5" fill="#9AECE1" ${S}/>
+      <path d="M24 8 V27 M16 20 L24 28 L32 20" stroke="#FF6B81" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="34" cy="35.5" r="2" fill="#FFE066"/>
+    </svg>`,
+
+    lock: `<svg viewBox="0 0 48 48" fill="none">
+      <path d="M16 21 V15 C16 10.5 19.5 7 24 7 C28.5 7 32 10.5 32 15 V21" ${S}/>
+      <rect x="10" y="20" width="28" height="21" rx="6" fill="#FFE066" ${S}/>
+      <circle cx="24" cy="29" r="3.2" fill="#FF6B81" stroke="#4E342E" stroke-width="2"/>
+      <path d="M24 32 V36" ${S}/>
+    </svg>`,
+
+    folder: `<svg viewBox="0 0 48 48" fill="none">
+      <path d="M6 15 C6 12.5 8 11 10.5 11 H19 L23 15 H37.5 C40 15 42 17 42 19.5 V35.5 C42 38 40 40 37.5 40 H10.5 C8 40 6 38 6 35.5 Z" fill="#FFD97D" ${S}/>
+      <path d="M6 21 H42" stroke="#E5A22E" stroke-width="2.2"/>
+    </svg>`,
+
+    plus: `<svg viewBox="0 0 48 48" fill="none">
+      <circle cx="24" cy="24" r="17" fill="#5FE0C8" ${S}/>
+      <path d="M24 15 V33 M15 24 H33" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+    </svg>`,
+
+    trash: `<svg viewBox="0 0 48 48" fill="none">
+      <path d="M10 15 H38" ${S}/>
+      <path d="M18 15 V10 C18 9 19 8 20 8 H28 C29 8 30 9 30 10 V15" ${S}/>
+      <path d="M13 15 L15 39 C15.2 40.5 16.5 41.5 18 41.5 H30 C31.5 41.5 32.8 40.5 33 39 L35 15 Z" fill="#FFB3C1" ${S}/>
+      <path d="M20 22 V34 M28 22 V34" stroke="#B82A46" stroke-width="2.4" stroke-linecap="round"/>
+    </svg>`,
+
+    telescope: `<svg viewBox="0 0 48 48" fill="none">
+      <path d="M10 24 L34 12 L39 22 L15 34 Z" fill="#70C5FF" ${S}/>
+      <path d="M31 11 L36 9 L41 19 L36 21 Z" fill="#FFE066" ${S}/>
+      <path d="M24 29 L18 41 M24 29 L30 41 M24 29 V41" ${S}/>
+      <circle cx="14" cy="11" r="2.5" fill="#FF7D91"/>
+    </svg>`,
+
+    toolbox: `<svg viewBox="0 0 48 48" fill="none">
+      <path d="M17 17 V12 C17 10.5 18.5 9 20 9 H28 C29.5 9 31 10.5 31 12 V17" ${S}/>
+      <rect x="6" y="17" width="36" height="23" rx="6" fill="#C49CFF" ${S}/>
+      <path d="M6 27 H42" ${S}/>
+      <rect x="20" y="23" width="8" height="7" rx="2" fill="#FFE066" ${S}/>
     </svg>`
   };
 

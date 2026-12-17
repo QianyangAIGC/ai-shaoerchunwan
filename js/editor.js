@@ -29,6 +29,16 @@
       .replace(/>/g, '&gt;');
   }
 
+  function ki(name, sz) {
+    return window.KawaiiIcons ? window.KawaiiIcons.render(name, sz || 'k-xs') : '';
+  }
+
+  function hydrateStaticIcons() {
+    document.querySelectorAll('[data-static-ic]').forEach(el => {
+      el.innerHTML = ki(el.dataset.staticIc, el.dataset.sz || 'k-xs');
+    });
+  }
+
   // ==================== INLINE TEXT EDITING ====================
   function syncInlineEditables() {
     const nodes = document.querySelectorAll('[data-edit-path]');
@@ -170,24 +180,23 @@
       `).join('');
 
       body.innerHTML = `
-        <div class="ed-tip-note">💡 提示：这里改完实时生效！也可以直接点击左边网页上的任意文字进行所见即所得修改。</div>
+        <div class="ed-tip-note" style="display:flex;align-items:flex-start;gap:7px;">${ki('bulb', 'k-sm')}<span>提示：这里改完实时生效！也可以直接点击左边网页上的任意文字进行所见即所得修改。</span></div>
         <div class="ed-group">
-          <h4>🏷️ 网站名称与顶部栏</h4>
+          <h4><span style="display:inline-flex;align-items:center;gap:6px;">${ki('clapper', 'k-sm')}网站名称与顶部栏</span></h4>
           ${fieldInput('网页浏览器标题', 'meta.pageTitle')}
-          ${fieldInput('品牌图标 Emoji', 'meta.brandIcon')}
           ${fieldInput('品牌主标题', 'meta.brandName')}
           ${fieldInput('品牌副标题', 'meta.brandSub')}
           ${fieldInput('页脚版权文字', 'meta.footerText')}
         </div>
         <div class="ed-group">
-          <h4>🧭 导航栏菜单控制</h4>
+          <h4><span style="display:inline-flex;align-items:center;gap:6px;">${ki('map', 'k-sm')}导航栏菜单控制</span></h4>
           ${navRows}
         </div>
         <div class="ed-group">
-          <h4>🌟 首页头图与开场文案</h4>
+          <h4><span style="display:inline-flex;align-items:center;gap:6px;">${ki('star', 'k-sm')}首页头图与开场文案</span></h4>
           <div class="ed-field">
             <label>首页封面大图</label>
-            <button type="button" class="ed-btn ed-btn-soft ed-btn-full" onclick="window.CoursewareEditor.openImageModal('hero.coverImage', '首页封面大图')">🖼️ 更换首页封面大图</button>
+            <button type="button" class="ed-btn ed-btn-soft ed-btn-full" onclick="window.CoursewareEditor.openImageModal('hero.coverImage', '首页封面大图')">${ki('photo', 'k-xs')}<span>更换首页封面大图</span></button>
           </div>
           ${fieldInput('左上角气泡标签', 'hero.ribbon')}
           ${fieldInput('主标题前半句', 'hero.titlePrefix')}
@@ -196,7 +205,7 @@
           ${fieldInput('首页副标题', 'hero.subtitle', true)}
           ${fieldInput('主按钮文字', 'hero.ctaPrimary')}
           ${fieldInput('语音欢迎按钮文字', 'hero.ctaSpeak')}
-          ${fieldInput('🔊 语音欢迎朗读稿', 'hero.welcomeSpeech', true)}
+          ${fieldInput('语音欢迎朗读稿', 'hero.welcomeSpeech', true)}
         </div>
       `;
     } else if (activeTab === 'warmup') {
@@ -204,7 +213,7 @@
         <div class="ed-mini-card">
           <div class="ed-row-inline" style="justify-content:space-between;margin-bottom:8px;">
             <strong>小伙伴 ${idx + 1}：${escHtml(m.name)}</strong>
-            <button type="button" class="ed-btn ed-btn-soft" style="padding:5px 10px;font-size:12px;" onclick="window.CoursewareEditor.openImageModal('warmup.mascots.${idx}.avatar', '头像：${escAttr(m.name)}')">🖼️ 换头像</button>
+            <button type="button" class="ed-btn ed-btn-soft" style="padding:5px 10px;font-size:12px;" onclick="window.CoursewareEditor.openImageModal('warmup.mascots.${idx}.avatar', '头像：${escAttr(m.name)}')">${ki('photo', 'k-xs')}换头像</button>
           </div>
           ${fieldInput('昵称', `warmup.mascots.${idx}.name`)}
           ${fieldInput('角色定位', `warmup.mascots.${idx}.role`)}
@@ -214,13 +223,13 @@
 
       body.innerHTML = `
         <div class="ed-group">
-          <h4>🧸 三位卡通小伙伴</h4>
+          <h4><span style="display:inline-flex;align-items:center;gap:6px;">${ki('rainbow', 'k-sm')}三位卡通小伙伴</span></h4>
           ${fieldInput('热身区总标题', 'warmup.heading')}
-          ${fieldInput('🔊 热身区语音朗读稿', 'warmup.speech', true)}
+          ${fieldInput('热身区语音朗读稿', 'warmup.speech', true)}
           ${mascotCards}
         </div>
         <div class="ed-group">
-          <h4>🎞️ 第 0 课手翻书魔术文案</h4>
+          <h4><span style="display:inline-flex;align-items:center;gap:6px;">${ki('clapper', 'k-sm')}第 0 课手翻书魔术文案</span></h4>
           ${fieldInput('魔术 1 标题', 'warmup.flipbook.title')}
           ${fieldInput('右侧提示标签', 'warmup.flipbook.tag')}
           ${fieldInput('说明文字', 'warmup.flipbook.desc', true)}
@@ -228,11 +237,11 @@
           ${fieldInput('画纸 2 标签', 'warmup.flipbook.frame2Label')}
         </div>
         <div class="ed-group">
-          <h4>🎲 破冰对比游戏文案与图片</h4>
+          <h4><span style="display:inline-flex;align-items:center;gap:6px;">${ki('sparkle', 'k-sm')}破冰对比游戏文案与图片</span></h4>
           ${fieldInput('魔术 2 标题', 'warmup.icebreaker.title')}
           ${fieldInput('糊涂话示例', 'warmup.icebreaker.sillyQuote')}
           ${fieldInput('魔法咒语示例', 'warmup.icebreaker.goodQuote')}
-          <button type="button" class="ed-btn ed-btn-soft ed-btn-full" style="margin-bottom:8px;" onclick="window.CoursewareEditor.openImageModal('warmup.icebreaker.goodImage', '破冰对比图')">🖼️ 更换破冰示范小熊图</button>
+          <button type="button" class="ed-btn ed-btn-soft ed-btn-full" style="margin-bottom:8px;" onclick="window.CoursewareEditor.openImageModal('warmup.icebreaker.goodImage', '破冰对比图')">${ki('photo', 'k-xs')}更换破冰示范小熊图</button>
         </div>
       `;
     } else if (activeTab === 'stages') {
@@ -269,20 +278,19 @@
 
       body.innerHTML = `
         <div class="ed-group">
-          <h4>🗺️ 选择要编辑的关卡</h4>
+          <h4><span style="display:inline-flex;align-items:center;gap:6px;">${ki('map', 'k-sm')}选择要编辑的关卡</span></h4>
           <div class="ed-field">
             <select onchange="window.CoursewareEditor.selectEditorStage(Number(this.value))">${stageOpts}</select>
           </div>
-          <button type="button" class="ed-btn ed-btn-soft ed-btn-full" onclick="window.CoursewareApp.goStep(${st.num}, true)">👀 跳转到第 ${st.num} 关实时预览</button>
+          <button type="button" class="ed-btn ed-btn-soft ed-btn-full" onclick="window.CoursewareApp.goStep(${st.num}, true)">${ki('rocket', 'k-xs')}跳转到第 ${st.num} 关实时预览</button>
         </div>
         <div class="ed-group">
-          <h4>🎬 第 ${st.num} 关主文案与插画</h4>
-          <button type="button" class="ed-btn ed-btn-coral ed-btn-full" style="margin-bottom:10px;" onclick="window.CoursewareEditor.openImageModal('stages.${selectedStageIdx}.image', '第 ${st.num} 关插画')">🖼️ 更换第 ${st.num} 关大插画</button>
+          <h4><span style="display:inline-flex;align-items:center;gap:6px;">${ki('clapper', 'k-sm')}第 ${st.num} 关主文案与插画</span></h4>
+          <button type="button" class="ed-btn ed-btn-coral ed-btn-full" style="margin-bottom:10px;" onclick="window.CoursewareEditor.openImageModal('stages.${selectedStageIdx}.image', '第 ${st.num} 关插画')">${ki('photo', 'k-xs')}更换第 ${st.num} 关大插画</button>
           ${fieldInput('地图导航短名', `stages.${selectedStageIdx}.tabName`)}
-          ${fieldInput('地图图标 Emoji', `stages.${selectedStageIdx}.icon`)}
           ${fieldInput('顶部徽章文字', `stages.${selectedStageIdx}.badge`)}
           ${fieldInput('关卡大标题', `stages.${selectedStageIdx}.title`)}
-          ${fieldInput('🔊 语音朗读逐字稿', `stages.${selectedStageIdx}.speech`, true)}
+          ${fieldInput('语音朗读逐字稿', `stages.${selectedStageIdx}.speech`, true)}
           ${fieldInput('比喻标题', `stages.${selectedStageIdx}.metaphorTitle`)}
           ${fieldInput('比喻正文', `stages.${selectedStageIdx}.metaphorBody`, true)}
           ${fieldInput('卡通对话引导句', `stages.${selectedStageIdx}.kidQuote`, true)}
@@ -290,7 +298,7 @@
         </div>
         ${extraFields}
         <div class="ed-group">
-          <h4>👨‍👩‍👧 本关家长辅导锦囊</h4>
+          <h4><span style="display:inline-flex;align-items:center;gap:6px;">${ki('parent', 'k-sm')}本关家长辅导锦囊</span></h4>
           ${fieldInput('锦囊折叠栏标题', `stages.${selectedStageIdx}.parentTitle`)}
           ${tipsHtml}
         </div>
@@ -303,15 +311,15 @@
       body.innerHTML = `
         <div class="ed-group">
           <h4>
-            <span>📚 管理全站故事库（共 ${data.stories.length} 个）</span>
-            <button type="button" class="ed-btn ed-btn-mint" style="padding:5px 10px;font-size:12px;" onclick="window.CoursewareEditor.addNewStory()">➕ 新增故事</button>
+            <span style="display:inline-flex;align-items:center;gap:6px;">${ki('book', 'k-sm')}管理全站故事库（共 ${data.stories.length} 个）</span>
+            <button type="button" class="ed-btn ed-btn-mint" style="padding:5px 10px;font-size:12px;" onclick="window.CoursewareEditor.addNewStory()">${ki('plus', 'k-xs')}新增故事</button>
           </h4>
           <div class="ed-field">
             <select onchange="window.CoursewareEditor.selectEditorStory(Number(this.value))">${storyOpts}</select>
           </div>
           <div class="ed-row-inline">
-            <button type="button" class="ed-btn ed-btn-soft" style="flex:1;" onclick="window.CoursewareApp.selectStory('${escAttr(st.key)}', true)">👀 在页面激活此故事</button>
-            ${data.stories.length > 1 ? `<button type="button" class="ed-btn ed-btn-danger" onclick="window.CoursewareEditor.deleteStory(${selectedStoryIdx})">🗑️ 删除</button>` : ''}
+            <button type="button" class="ed-btn ed-btn-soft" style="flex:1;" onclick="window.CoursewareApp.selectStory('${escAttr(st.key)}', true)">${ki('sparkle', 'k-xs')}在页面激活此故事</button>
+            ${data.stories.length > 1 ? `<button type="button" class="ed-btn ed-btn-danger" onclick="window.CoursewareEditor.deleteStory(${selectedStoryIdx})">${ki('trash', 'k-xs')}删除</button>` : ''}
           </div>
         </div>
         <div class="ed-group">
@@ -351,7 +359,7 @@
         <div class="ed-mini-card">
           <div class="ed-row-inline" style="justify-content:space-between;margin-bottom:8px;">
             <strong>${escHtml(stl.name)}</strong>
-            <button type="button" class="ed-btn ed-btn-soft" style="padding:5px 10px;font-size:12px;" onclick="window.CoursewareEditor.openImageModal('styles.${idx}.image', '画风图：${escAttr(stl.name)}')">🖼️ 换示范图</button>
+            <button type="button" class="ed-btn ed-btn-soft" style="padding:5px 10px;font-size:12px;" onclick="window.CoursewareEditor.openImageModal('styles.${idx}.image', '画风图：${escAttr(stl.name)}')">${ki('photo', 'k-xs')}换示范图</button>
           </div>
           ${fieldInput('风格名称', `styles.${idx}.name`)}
           ${fieldInput('给孩子的比喻说明', `styles.${idx}.desc`)}
@@ -364,7 +372,7 @@
         <div class="ed-group">
           <h4>
             <span>${title}</span>
-            <button type="button" class="ed-btn ed-btn-mint" style="padding:4px 10px;font-size:12px;" onclick="window.CoursewareEditor.addLegoChip('${part}')">➕ 新增积木</button>
+            <button type="button" class="ed-btn ed-btn-mint" style="padding:4px 10px;font-size:12px;" onclick="window.CoursewareEditor.addLegoChip('${part}')">${ki('plus', 'k-xs')}新增积木</button>
           </h4>
           ${(data.lego[part] || []).map((chip, idx) => `
             <div class="ed-mini-card">
@@ -402,36 +410,36 @@
         <div class="ed-img-card">
           <img src="${escAttr(app().getByPath(item.path))}" alt="${escAttr(item.label)}" />
           <div class="ed-img-title">${escHtml(item.label)}</div>
-          <button type="button" class="ed-btn ed-btn-soft ed-btn-full" style="padding:5px;font-size:12px;" onclick="window.CoursewareEditor.openImageModal('${escAttr(item.path)}', '${escAttr(item.label)}')">🖼️ 更换</button>
+          <button type="button" class="ed-btn ed-btn-soft ed-btn-full" style="padding:5px;font-size:12px;" onclick="window.CoursewareEditor.openImageModal('${escAttr(item.path)}', '${escAttr(item.label)}')">${ki('photo', 'k-xs')}更换</button>
         </div>
       `).join('');
 
       body.innerHTML = `
         <div class="ed-group">
-          <h4>🚀 Coze 站 / Git 一键发布配置</h4>
+          <h4><span style="display:inline-flex;align-items:center;gap:6px;">${ki('rocket', 'k-sm')}Coze 站 / Git 一键发布配置</span></h4>
           <div class="ed-tip-note">
             <strong>如何把你修改好的文字和图片部署到 Coze 站给所有家长看？</strong><br/>
             1. 在这里改好所有文字和图片；<br/>
-            2. 点下面 <strong>“📥 导出 courseware-data.js”</strong>，替换项目里的 <code>data/courseware-data.js</code>；<br/>
+            2. 点下面 <strong>“导出 courseware-data.js”</strong>，替换项目里的 <code>data/courseware-data.js</code>；<br/>
             3. 执行 <code>git commit &amp; git push</code> 并部署到 Coze 站点，<strong>全网所有访客立刻看到你的定制版！</strong>
           </div>
           <label class="ed-checkbox-row" style="margin-bottom:12px;">
             <input type="checkbox" ${data.meta.hideEditorForVisitors ? 'checked' : ''} onchange="window.CoursewareEditor.onFieldChange('meta.hideEditorForVisitors', this.checked, true)" />
-            <span>🔐 部署后对普通访客隐藏顶部“编辑内容”按钮<br/><small style="font-weight:600;color:#7B6A94;">（你自己随时可在网址后加 <code>?edit=1</code> 或双击页脚唤出编辑器）</small></span>
+            <span><span style="display:inline-flex;align-items:center;gap:4px;">${ki('lock', 'k-xs')}<strong>部署后对普通访客隐藏顶部“编辑内容”按钮</strong></span><br/><small style="font-weight:600;color:#7B6A94;">（你自己随时可在网址后加 <code>?edit=1</code> 或双击页脚唤出编辑器）</small></span>
           </label>
-          <button type="button" class="ed-btn ed-btn-coral ed-btn-full" style="margin-bottom:10px;padding:12px;" onclick="window.CoursewareEditor.exportDataJs()">📥 导出 courseware-data.js（推荐：覆盖仓库即全网生效）</button>
+          <button type="button" class="ed-btn ed-btn-coral ed-btn-full" style="margin-bottom:10px;padding:12px;" onclick="window.CoursewareEditor.exportDataJs()">${ki('download', 'k-sm')}<span>导出 courseware-data.js（覆盖仓库即全网生效）</span></button>
           <div class="ed-row-inline" style="margin-bottom:10px;">
-            <button type="button" class="ed-btn ed-btn-primary" style="flex:1;" onclick="window.CoursewareEditor.exportJson()">📄 导出 JSON 备份</button>
+            <button type="button" class="ed-btn ed-btn-primary" style="flex:1;" onclick="window.CoursewareEditor.exportJson()">${ki('download', 'k-xs')}<span>导出 JSON</span></button>
             <label class="ed-btn ed-btn-soft" style="flex:1;margin:0;cursor:pointer;">
-              📂 导入 JSON
+              ${ki('folder', 'k-xs')}<span>导入 JSON</span>
               <input type="file" accept=".json" style="display:none;" onchange="window.CoursewareEditor.importJson(this)" />
             </label>
           </div>
-          <button type="button" class="ed-btn ed-btn-danger ed-btn-full" onclick="window.CoursewareEditor.confirmResetAll()">♻️ 一键恢复全部出厂默认内容</button>
+          <button type="button" class="ed-btn ed-btn-danger ed-btn-full" onclick="window.CoursewareEditor.confirmResetAll()">${ki('refresh', 'k-xs')}<span>一键恢复全部出厂默认内容</span></button>
         </div>
 
         <div class="ed-group">
-          <h4>🖼️ 全站 15 处图片一键管理总览</h4>
+          <h4><span style="display:inline-flex;align-items:center;gap:6px;">${ki('photo', 'k-sm')}全站 15 处图片一键管理总览</span></h4>
           <div class="ed-img-grid">${imgGridHtml}</div>
         </div>
       `;
@@ -524,7 +532,7 @@
     modalImgPath = imgPath;
     modalImgLabel = label || imgPath;
     const currentSrc = app().getByPath(imgPath) || '';
-    document.getElementById('img-modal-title').textContent = `🖼️ 更换图片：${modalImgLabel}`;
+    document.getElementById('img-modal-title').textContent = `更换图片：${modalImgLabel}`;
     document.getElementById('img-modal-preview').src = currentSrc;
     document.getElementById('img-url-input').value = currentSrc.startsWith('data:') ? '' : currentSrc;
     document.getElementById('img-file-input').value = '';
@@ -658,6 +666,8 @@
     renderDrawerBody();
     app().showToast('♻️ 已恢复为出厂默认课件内容！');
   }
+
+  document.addEventListener('DOMContentLoaded', hydrateStaticIcons);
 
   window.CoursewareEditor = {
     toggleEditMode,

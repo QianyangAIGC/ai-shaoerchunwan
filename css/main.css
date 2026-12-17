@@ -306,8 +306,18 @@ body {
 }
 
 @media (max-width: 640px) {
-  .star-counter .star-dots-hide-sm { display: none; }
+  .navbar-inner { padding: 8px 10px; gap: 6px; }
+  .brand { gap: 6px; }
+  .brand-badge { width: 32px; height: 32px; padding: 4px; border-radius: 10px; }
+  .brand-name { font-size: 14.5px; }
   .brand-sub { display: none; }
+  .navbar-actions { gap: 5px; }
+  .star-counter { padding: 4px 7px; font-size: 12px; }
+  .star-counter .star-dots-hide-sm { display: none; }
+  .toggle-btn { padding: 5px 8px; font-size: 12px; }
+  .toggle-btn span { display: none; }
+  .btn-editor-launch { padding: 5px 9px; font-size: 12px; gap: 4px; }
+  .mobile-menu-btn { padding: 4px 9px; font-size: 15px; }
 }
 
 /* ==================== MAIN CONTAINER & HERO ==================== */
@@ -639,10 +649,20 @@ body {
 
 .prompt-magic-card { background: linear-gradient(135deg, #F4F9FF, #F6F0FF); border: 3px solid #BFDFFF; border-radius: 20px; padding: 20px; margin: 20px 0; }
 .prompt-magic-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
-.prompt-magic-header h4 { font-size: 17px; font-weight: 900; color: #215B96; }
+.prompt-magic-header h4 { font-size: 17px; font-weight: 900; color: #215B96; display: inline-flex; align-items: center; gap: 7px; flex-wrap: wrap; }
 .prompt-text-box { background: #fff; border: 2px solid #D5E8FA; border-radius: 14px; padding: 15px 18px; font-size: 16px; line-height: 1.7; font-weight: 600; white-space: pre-wrap; }
-.btn-copy { background: var(--sky); color: #fff; border: none; border-radius: var(--radius-pill); padding: 8px 18px; font-size: 14px; font-weight: 800; cursor: pointer; box-shadow: 0 3px 0 var(--sky-dark); font-family: inherit; }
+.btn-copy { display: inline-flex; align-items: center; justify-content: center; gap: 5px; background: var(--sky); color: #fff; border: none; border-radius: var(--radius-pill); padding: 8px 16px; font-size: 14px; font-weight: 800; cursor: pointer; box-shadow: 0 3px 0 var(--sky-dark); font-family: inherit; }
 .btn-copy:active { transform: translateY(2px); }
+
+.parent-hint-pill {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  background: rgba(255, 255, 255, 0.85);
+  border: 1.5px solid #DCE8F5;
+  padding: 2px 10px;
+  border-radius: 999px;
+}
 
 .lego-builder { background: #FFFDF6; border: 3px solid #A9D9FF; border-radius: 22px; padding: 22px; margin: 20px 0; }
 .lego-row { margin-bottom: 14px; }

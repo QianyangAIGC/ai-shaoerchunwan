@@ -16,11 +16,11 @@
   <!-- Floating Visual Edit Mode Status Banner -->
   <div class="edit-mode-banner" id="edit-mode-banner">
     <div class="edit-banner-inner">
-      <span>✏️ 自由编辑模式已开启：直接点击网页任意文字即可改字，点图片右上角【🖼️ 换图】，或在右侧面板精修全部内容与导出发布</span>
+      <span style="display:inline-flex;align-items:center;gap:7px;"><span data-static-ic="edit" data-sz="k-sm"></span><span>自由编辑模式已开启：直接点击网页任意文字即可改字，点图片右上角换图，或在右侧面板精修内容与导出发布</span></span>
       <div class="edit-banner-actions">
-        <button type="button" class="edit-banner-btn" onclick="window.CoursewareEditor.openDrawer('home')">📂 打开内容总控台</button>
-        <button type="button" class="edit-banner-btn solid" onclick="window.CoursewareEditor.openDrawer('publish')">🚀 图库管理 / 导出部署 Coze</button>
-        <button type="button" class="edit-banner-btn" onclick="window.CoursewareEditor.exitEditMode()">✅ 完成退出</button>
+        <button type="button" class="edit-banner-btn" style="display:inline-flex;align-items:center;gap:5px;" onclick="window.CoursewareEditor.openDrawer('home')"><span data-static-ic="folder" data-sz="k-xs"></span><span>打开总控台</span></button>
+        <button type="button" class="edit-banner-btn solid" style="display:inline-flex;align-items:center;gap:5px;" onclick="window.CoursewareEditor.openDrawer('publish')"><span data-static-ic="rocket" data-sz="k-xs"></span><span>图库 / 导出部署 Coze</span></button>
+        <button type="button" class="edit-banner-btn" style="display:inline-flex;align-items:center;gap:5px;" onclick="window.CoursewareEditor.exitEditMode()"><span data-static-ic="check" data-sz="k-xs"></span><span>完成退出</span></button>
       </div>
     </div>
   </div>
@@ -33,8 +33,8 @@
   <!-- Right Slide-In Visual Content Studio Drawer -->
   <aside class="editor-drawer" id="editor-drawer" aria-label="课件可视化内容编辑器">
     <div class="drawer-header">
-      <h3>🛠️ 课件内容总控台</h3>
-      <button type="button" class="drawer-close-btn" title="收起面板（保持页内编辑）" onclick="window.CoursewareEditor.closeDrawer()">✕</button>
+      <h3 style="display:flex;align-items:center;gap:8px;"><span data-static-ic="toolbox" data-sz="k-md"></span><span>课件内容总控台</span></h3>
+      <button type="button" class="drawer-close-btn" title="收起面板（保持页内编辑）" onclick="window.CoursewareEditor.closeDrawer()">&times;</button>
     </div>
     <div class="drawer-tabs" id="drawer-tabs"></div>
     <div class="drawer-body" id="drawer-body"></div>
@@ -44,21 +44,21 @@
   <div class="img-modal-backdrop" id="img-editor-modal" onclick="if(event.target === this) window.CoursewareEditor.closeImageModal()">
     <div class="img-modal">
       <div class="img-modal-head">
-        <h3 id="img-modal-title" style="font-size:18px;font-weight:900;">🖼️ 更换图片</h3>
-        <button type="button" class="drawer-close-btn" style="background:#F3E7FA;color:#56378A;" onclick="window.CoursewareEditor.closeImageModal()">✕</button>
+        <h3 style="font-size:18px;font-weight:900;display:flex;align-items:center;gap:8px;"><span data-static-ic="photo" data-sz="k-md"></span><span id="img-modal-title">更换图片</span></h3>
+        <button type="button" class="drawer-close-btn" style="background:#F3E7FA;color:#56378A;" onclick="window.CoursewareEditor.closeImageModal()">&times;</button>
       </div>
 
       <img id="img-modal-preview" class="img-modal-preview" src="" alt="当前图片预览" />
 
       <label class="upload-dropzone" for="img-file-input">
-        <div style="font-size:28px;margin-bottom:4px;">📁</div>
+        <div style="margin-bottom:6px;"><span data-static-ic="upload" data-sz="k-xl"></span></div>
         <div style="font-weight:900;color:#56378A;font-size:15px;">点击上传本地图片（PNG / JPG / WEBP / SVG）</div>
         <div style="font-size:12.5px;color:#7B6B91;margin-top:4px;">支持自动压缩优化，导出 data.js 后部署到 Coze 无需图床即可展示</div>
         <input type="file" id="img-file-input" accept="image/*" onchange="window.CoursewareEditor.handleImageFileUpload(this)" />
       </label>
 
       <div class="ed-field">
-        <label>🔗 或者粘贴在线图片链接 / 项目相对路径</label>
+        <label style="display:flex;align-items:center;gap:5px;"><span data-static-ic="link" data-sz="k-xs"></span><span>或者粘贴在线图片链接 / 项目相对路径</span></label>
         <div class="ed-row-inline">
           <input type="text" id="img-url-input" placeholder="如 https://... 或 ./assets/images/xxx.jpg" style="flex:1;" />
           <button type="button" class="ed-btn ed-btn-primary" onclick="window.CoursewareEditor.applyImageUrl()">应用</button>
@@ -66,7 +66,7 @@
       </div>
 
       <div class="ed-row-inline" style="justify-content:space-between;margin-top:14px;">
-        <button type="button" class="ed-btn ed-btn-soft" onclick="window.CoursewareEditor.resetCurrentImage()">🔄 恢复默认原图</button>
+        <button type="button" class="ed-btn ed-btn-soft" onclick="window.CoursewareEditor.resetCurrentImage()"><span data-static-ic="refresh" data-sz="k-xs"></span><span>恢复默认原图</span></button>
         <button type="button" class="ed-btn ed-btn-coral" onclick="window.CoursewareEditor.closeImageModal()">关闭</button>
       </div>
     </div>

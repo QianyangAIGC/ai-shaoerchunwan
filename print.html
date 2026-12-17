@@ -33,9 +33,16 @@
       gap: 12px;
       box-shadow: 0 8px 20px rgba(80, 50, 20, 0.08);
     }
+    .k-icon { display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; flex-shrink: 0; }
+    .k-icon svg { width: 100%; height: 100%; display: block; }
+    .k-xs { width: 17px; height: 17px; }
+    .k-sm { width: 20px; height: 20px; }
+    .k-md { width: 26px; height: 26px; }
+    .k-lg { width: 36px; height: 36px; }
+    .k-xl { width: 46px; height: 46px; }
     .toolbar-inputs { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
     .toolbar input { padding: 8px 12px; border: 2px solid #EBD7C0; border-radius: 10px; font-size: 14px; font-family: inherit; font-weight: 700; color: var(--ink); }
-    .btn-print { background: linear-gradient(180deg, #FF7D91, var(--coral)); color: #fff; border: none; border-radius: 999px; padding: 10px 22px; font-size: 15px; font-weight: 900; cursor: pointer; box-shadow: 0 4px 0 #DE4F65; font-family: inherit; }
+    .btn-print { display: inline-flex; align-items: center; gap: 6px; background: linear-gradient(180deg, #FF7D91, var(--coral)); color: #fff; border: none; border-radius: 999px; padding: 10px 22px; font-size: 15px; font-weight: 900; cursor: pointer; box-shadow: 0 4px 0 #DE4F65; font-family: inherit; }
     .btn-back { background: #FFF6E5; color: var(--ink); border: 2px solid #EAD3B6; border-radius: 999px; padding: 9px 16px; font-size: 14px; font-weight: 800; text-decoration: none; }
 
     .sheet {
@@ -58,8 +65,9 @@
     .mission-card { border: 2.5px dashed #BCA99A; border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; justify-content: space-between; background: #FFFEFC; }
     .mission-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
     .mission-badge { font-size: 13px; font-weight: 900; padding: 3px 10px; border-radius: 999px; background: #FFF2CC; color: #8C5300; }
-    .mission-emoji { width: 38px; height: 38px; display: inline-flex; align-items: center; justify-content: center; }
-    .mission-emoji svg { width: 100%; height: 100%; }
+    .mission-emoji { width: 38px; height: 38px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .mission-emoji .k-icon { width: 36px; height: 36px; }
+    .mission-emoji svg { width: 36px; height: 36px; display: block; }
     .cert-trophy-row { display: flex; justify-content: center; align-items: center; gap: 10px; margin-bottom: 4px; }
     .cert-trophy-row .k-icon { display: inline-flex; }
     .cert-trophy-row .k-md { width: 26px; height: 26px; }
@@ -108,11 +116,11 @@
   <div class="toolbar">
     <div class="toolbar-inputs">
       <a href="./index.html" class="btn-back">← 返回互动课件</a>
-      <label style="font-size:14px;font-weight:800;">👶 小导演姓名：<input type="text" id="in-name" value="乐乐" oninput="syncCert()" /></label>
-      <label style="font-size:14px;font-weight:800;">🎬 动画片名：<input type="text" id="in-movie" value="草莓小熊找星星" oninput="syncCert()" /></label>
-      <label style="font-size:14px;font-weight:800;">📅 日期：<input type="text" id="in-date" value="" oninput="syncCert()" /></label>
+      <label style="font-size:14px;font-weight:800;display:inline-flex;align-items:center;gap:5px;"><span data-pic="star" data-sz="k-xs"></span>小导演姓名：<input type="text" id="in-name" value="乐乐" oninput="syncCert()" /></label>
+      <label style="font-size:14px;font-weight:800;display:inline-flex;align-items:center;gap:5px;"><span data-pic="clapper" data-sz="k-xs"></span>动画片名：<input type="text" id="in-movie" value="草莓小熊找星星" oninput="syncCert()" /></label>
+      <label style="font-size:14px;font-weight:800;">日期：<input type="text" id="in-date" value="" oninput="syncCert()" /></label>
     </div>
-    <button class="btn-print" onclick="window.print()">🖨️ 一键打印这 3 页 A4 物料</button>
+    <button class="btn-print" onclick="window.print()"><span data-pic="print" data-sz="k-sm"></span><span>一键打印这 3 页 A4 物料</span></button>
   </div>
 
   <!-- PAGE 1: 6 Mission Cards (Auto-Synced from Courseware Data!) -->
@@ -140,22 +148,22 @@
       </div>
       <div class="draw-grid">
         <div class="draw-frame">
-          <div class="draw-frame-head"><span>🪪 框 1：主角身份证（画主角长啥样）</span><span>🐻</span></div>
+          <div class="draw-frame-head"><span>框 1：主角身份证（画主角长啥样）</span><span data-pic="dress" data-sz="k-md"></span></div>
           <div class="draw-canvas-space"></div>
           <div class="draw-caption-line">3个招牌记号：</div>
         </div>
         <div class="draw-frame" style="border-color:#9AD6FF;">
-          <div class="draw-frame-head"><span>🍱 框 2：镜头 1（谁在哪里发现了啥）</span><span>🌈</span></div>
+          <div class="draw-frame-head"><span>框 2：镜头 1（谁在哪里发现了啥）</span><span data-pic="rainbow" data-sz="k-md"></span></div>
           <div class="draw-canvas-space"></div>
           <div class="draw-caption-line">小导演口述台词：</div>
         </div>
         <div class="draw-frame" style="border-color:#9AECE1;">
-          <div class="draw-frame-head"><span>🚀 框 3：镜头 2（一起去好玩冒险）</span><span>✨</span></div>
+          <div class="draw-frame-head"><span>框 3：镜头 2（一起去好玩冒险）</span><span data-pic="rocket" data-sz="k-md"></span></div>
           <div class="draw-canvas-space"></div>
           <div class="draw-caption-line">想变什么动动魔法：</div>
         </div>
         <div class="draw-frame" style="border-color:#FFB3C6;">
-          <div class="draw-frame-head"><span>🎉 框 4：镜头 3（大团圆开心庆祝）</span><span>⭐</span></div>
+          <div class="draw-frame-head"><span>框 4：镜头 3（大团圆开心庆祝）</span><span data-pic="party" data-sz="k-md"></span></div>
           <div class="draw-canvas-space"></div>
           <div class="draw-caption-line">最后大家欢呼说：</div>
         </div>
@@ -185,8 +193,8 @@
         </div>
         <div class="cert-stars-row" id="p3-stars-row"></div>
         <div class="cert-motto">
-          <div id="p3-motto">🌟 “AI 点点是我的魔法画笔，真正的魔法师是我自己！” 🌟</div>
-          <div style="font-size:13.5px;color:#0D6E62;margin-top:4px;">🛡️ 安全小侦探约定：真实照片不乱传，魔法动作不模仿！</div>
+          <div id="p3-motto">“AI 点点是我的魔法画笔，真正的魔法师是我自己！”</div>
+          <div style="font-size:13.5px;color:#0D6E62;margin-top:5px;display:inline-flex;align-items:center;gap:5px;"><span data-pic="shield" data-sz="k-xs"></span><span>安全小侦探约定：真实照片不乱传，魔法动作不模仿！</span></div>
         </div>
       </div>
       <div class="cert-sign-row">
@@ -207,6 +215,9 @@
   <script src="./data/courseware-data.js"></script>
   <script>
     const kIcon = (name, cls) => (window.KawaiiIcons ? window.KawaiiIcons.render(name, cls) : '');
+    document.querySelectorAll('[data-pic]').forEach(el => {
+      el.innerHTML = kIcon(el.dataset.pic, el.dataset.sz || 'k-xs');
+    });
     const stageKeys = ['gift', 'dress', 'brush', 'wand', 'music', 'popcorn'];
     document.getElementById('p3-trophy-row').innerHTML = kIcon('star', 'k-md') + kIcon('trophy', 'k-xl') + kIcon('star', 'k-md');
     document.getElementById('p3-stars-row').innerHTML = Array(6).fill(0).map(() => kIcon('star', 'k-md')).join('');
@@ -240,7 +251,7 @@
           <div>
             <div class="mission-head">
               <span class="mission-badge" style="${badgeThemes[idx % badgeThemes.length]}">${st.tabNum} · ${st.tabName}</span>
-              <span class="mission-emoji">${kIcon(st.iconKey || stageKeys[idx] || 'sparkle', '')}</span>
+              <span class="mission-emoji">${kIcon(st.iconKey || stageKeys[idx] || 'sparkle', 'k-lg')}</span>
             </div>
             <h2>${st.tabName}</h2>
             <div class="mission-metaphor">💡 ${st.metaphorTitle}</div>

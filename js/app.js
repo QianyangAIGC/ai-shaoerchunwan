@@ -9,13 +9,64 @@
     return JSON.parse(JSON.stringify(obj));
   }
 
+  function stripLeadingEmoji(str) {
+    return String(str == null ? '' : str).replace(/^[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F\u200D]+\s*/u, '');
+  }
+
+  function migrateSavedData(parsed) {
+    // 1. Ensure all default nav items exist (e.g. newly added 'report' link) & preserve user edits
+    const defaultNav = DEFAULT_SNAPSHOT.nav || [];
+    if (!Array.isArray(parsed.nav)) {
+      parsed.nav = deepClone(defaultNav);
+    } else {
+      defaultNav.forEach(defItem => {
+        const existing = parsed.nav.find(n => n.id === defItem.id);
+        if (!existing) {
+          parsed.nav.push(deepClone(defItem));
+        } else {
+          if (!existing.iconKey) existing.iconKey = defItem.iconKey;
+          existing.label = stripLeadingEmoji(existing.label);
+        }
+      });
+    }
+    // 2. Ensure stage iconKeys, sound iconKeys, and clean leading emojis on SVG-prefixed fields
+    if (Array.isArray(parsed.stages)) {
+      parsed.stages.forEach((st, idx) => {
+        const defSt = DEFAULT_SNAPSHOT.stages[idx];
+        if (!defSt) return;
+        if (!st.iconKey) st.iconKey = defSt.iconKey;
+        ['metaphorTag', 'parentTitle', 'completeBtn', 'doodleTitle', 'safetyTitle', 'certHeading'].forEach(f => {
+          if (typeof st[f] === 'string') st[f] = stripLeadingEmoji(st[f]);
+        });
+        if (Array.isArray(st.sounds) && Array.isArray(defSt.sounds)) {
+          st.sounds.forEach((snd, sIdx) => {
+            if (!snd.iconKey && defSt.sounds[sIdx]) snd.iconKey = defSt.sounds[sIdx].iconKey;
+          });
+        }
+      });
+    }
+    if (parsed.warmup) {
+      if (typeof parsed.warmup.heading === 'string') parsed.warmup.heading = stripLeadingEmoji(parsed.warmup.heading);
+      if (parsed.warmup.flipbook) {
+        parsed.warmup.flipbook.title = stripLeadingEmoji(parsed.warmup.flipbook.title);
+        parsed.warmup.flipbook.tag = stripLeadingEmoji(parsed.warmup.flipbook.tag);
+      }
+      if (parsed.warmup.icebreaker) {
+        parsed.warmup.icebreaker.title = stripLeadingEmoji(parsed.warmup.icebreaker.title);
+        parsed.warmup.icebreaker.tag = stripLeadingEmoji(parsed.warmup.icebreaker.tag);
+      }
+    }
+    if (typeof parsed.journeyTitle === 'string') parsed.journeyTitle = stripLeadingEmoji(parsed.journeyTitle);
+    return parsed;
+  }
+
   function loadInitialData() {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
         if (parsed && parsed.meta && Array.isArray(parsed.stages) && Array.isArray(parsed.stories)) {
-          return parsed;
+          return migrateSavedData(parsed);
         }
       }
     } catch (e) {
@@ -399,7 +450,7 @@
     return `
       <div class="parent-coach ${state.globalParentOpen ? 'open' : ''}">
         <div class="parent-coach-header" onclick="window.CoursewareApp.toggleParentCoach(this)">
-          <span data-edit-path="stages.${stageIdx}.parentTitle">${escHtml(stage.parentTitle)}</span>
+          <span style="display:inline-flex;align-items:center;gap:8px;">${kIcon('parent', 'k-sm')}<span data-edit-path="stages.${stageIdx}.parentTitle">${escHtml(stripLeadingEmoji(stage.parentTitle))}</span></span>
           <span class="coach-arrow">${state.globalParentOpen ? '收起 ▲' : '展开辅导秘籍 ▼'}</span>
         </div>
         <div class="parent-coach-body">
@@ -475,8 +526,8 @@
           </div>
           <div class="prompt-magic-card">
             <div class="prompt-magic-header">
-              <h4>🪄 第 1 关魔法咒语（复制发给豆包 / Kimi / 通义千问，让 AI 帮孩子编童谣故事）</h4>
-              <button type="button" class="btn-copy" onclick="window.CoursewareApp.copyById('prompt-stage-1')">📋 一键复制咒语</button>
+              <h4>${kIcon('wand', 'k-sm')}<span>第 1 关魔法咒语</span><span class="parent-hint-pill">发给豆包 / Kimi / 通义千问帮孩子编童谣故事</span></h4>
+              <button type="button" class="btn-copy" onclick="window.CoursewareApp.copyById('prompt-stage-1')">${kIcon('copy', 'k-xs')}<span>一键复制咒语</span></button>
             </div>
             <div class="prompt-text-box" id="prompt-stage-1" data-edit-path="stories.${storyIdx}.prompt1">${escHtml(story.prompt1)}</div>
           </div>
@@ -507,8 +558,8 @@
           </div>
           <div class="prompt-magic-card">
             <div class="prompt-magic-header">
-              <h4>🪄 第 2 关画画咒语：拍一张“主角变身照”（无客套词，直接贴进即梦 / 豆包生图！）</h4>
-              <button type="button" class="btn-copy" onclick="window.CoursewareApp.copyById('prompt-stage-2')">📋 一键复制咒语</button>
+              <h4>${kIcon('brush', 'k-sm')}<span>第 2 关画画咒语：拍一张“主角变身照”</span><span class="parent-hint-pill">直接粘贴到即梦 / 豆包生图</span></h4>
+              <button type="button" class="btn-copy" onclick="window.CoursewareApp.copyById('prompt-stage-2')">${kIcon('copy', 'k-xs')}<span>一键复制咒语</span></button>
             </div>
             <div class="prompt-text-box" id="prompt-stage-2"><span data-edit-path="stories.${storyIdx}.portraitBase">${escHtml(story.portraitBase)}</span>，<span data-edit-path="styles.${styleIdx}.prompt">${escHtml(styleObj.prompt)}</span>。</div>
           </div>
@@ -526,23 +577,23 @@
               <h5 data-edit-path="stories.${storyIdx}.shots.${shIdx}.t">${escHtml(sh.t)}</h5>
               <p id="shot-${shIdx + 1}-txt"><span data-edit-path="stories.${storyIdx}.shots.${shIdx}.p">${escHtml(sh.p)}</span>。<span data-edit-path="styles.${styleIdx}.prompt">${escHtml(styleObj.prompt)}</span>。</p>
             </div>
-            <button type="button" class="btn-copy" onclick="window.CoursewareApp.copyById('shot-${shIdx + 1}-txt')">📋 复制画卡 ${shIdx + 1}</button>
+            <button type="button" class="btn-copy" onclick="window.CoursewareApp.copyById('shot-${shIdx + 1}-txt')">${kIcon('copy', 'k-xs')}<span>复制画卡 ${shIdx + 1}</span></button>
           </div>
         `).join('');
 
         stageUniqueHtml = `
           <div class="lego-builder">
-            <h3 style="margin-bottom:14px;">🧩 互动玩具：魔法咒语积木盒（点一点或自由填空，咒语自动拼好！）</h3>
-            <div class="lego-row"><div class="lego-label">🔭 积木 0：魔法望远镜（画面远近）</div><div class="lego-options">${mkChips('shot', '')}</div></div>
-            <div class="lego-row"><div class="lego-label">🟥 积木 1：主角是谁（带身份证记号）</div><div class="lego-options">${mkChips('who', 'c-pink')}</div></div>
-            <div class="lego-row"><div class="lego-label">🟨 积木 2：在什么漂亮地方</div><div class="lego-options">${mkChips('where', 'c-sun')}</div></div>
-            <div class="lego-row"><div class="lego-label">🟩 积木 3：正在做什么开心动作</div><div class="lego-options">${mkChips('what', 'c-mint')}</div></div>
-            <div class="lego-row"><div class="lego-label">🟪 积木 4：穿什么画风魔法外套</div><div class="lego-options">${styleChips}</div></div>
+            <h3 style="margin-bottom:14px;display:flex;align-items:center;gap:8px;">${kIcon('lego', 'k-md')}<span>互动玩具：魔法咒语积木盒（点一点或自由填空，咒语自动拼好！）</span></h3>
+            <div class="lego-row"><div class="lego-label" style="display:flex;align-items:center;gap:6px;">${kIcon('telescope', 'k-sm')}<span>积木 0：魔法望远镜（画面远近）</span></div><div class="lego-options">${mkChips('shot', '')}</div></div>
+            <div class="lego-row"><div class="lego-label">积木 1：主角是谁（带身份证记号）</div><div class="lego-options">${mkChips('who', 'c-pink')}</div></div>
+            <div class="lego-row"><div class="lego-label">积木 2：在什么漂亮地方</div><div class="lego-options">${mkChips('where', 'c-sun')}</div></div>
+            <div class="lego-row"><div class="lego-label">积木 3：正在做什么开心动作</div><div class="lego-options">${mkChips('what', 'c-mint')}</div></div>
+            <div class="lego-row"><div class="lego-label">积木 4：穿什么画风魔法外套</div><div class="lego-options">${styleChips}</div></div>
 
             <div class="custom-idea-box">
               <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-                <strong>✏️ 想换宝贝自己的野生脑洞？（家长帮打字，留空则继续用上面选好的积木！）</strong>
-                <button type="button" class="pill-choice" style="padding:4px 12px;font-size:13px;" onclick="window.CoursewareApp.clearCustomBrainstorm()">🔄 清空自由词</button>
+                <strong style="display:inline-flex;align-items:center;gap:6px;">${kIcon('edit', 'k-sm')}<span>想换宝贝自己的野生脑洞？（家长帮打字，留空则继续用上面选好的积木！）</span></strong>
+                <button type="button" class="pill-choice" style="padding:4px 12px;font-size:13px;display:inline-flex;align-items:center;gap:5px;" onclick="window.CoursewareApp.clearCustomBrainstorm()">${kIcon('refresh', 'k-xs')}<span>清空自由词</span></button>
               </div>
               <div class="custom-idea-inputs">
                 <input type="text" id="custom-who" value="${escHtml(state.customBrainstorm.who)}" placeholder="自定义主角（如：穿红披风的卷毛小狗）" oninput="window.CoursewareApp.updateCustomBrainstorm('who', this.value)" />
@@ -553,8 +604,8 @@
 
             <div class="prompt-magic-card" style="margin-bottom:0;">
               <div class="prompt-magic-header">
-                <h4>✨ 拼好的神奇画画咒语（复制贴进即梦 / 可灵 / 豆包生图，比例按钮选 16:9！）</h4>
-                <button type="button" class="btn-copy" onclick="window.CoursewareApp.copyById('lego-output')">📋 一键复制拼好的咒语</button>
+                <h4>${kIcon('sparkle', 'k-sm')}<span>拼好的神奇画画咒语</span><span class="parent-hint-pill">家长操作：粘贴到即梦/豆包生图并点选横屏画幅</span></h4>
+                <button type="button" class="btn-copy" onclick="window.CoursewareApp.copyById('lego-output')">${kIcon('copy', 'k-xs')}<span>一键复制拼好的咒语</span></button>
               </div>
               <div class="prompt-text-box" id="lego-output">${escHtml(buildLegoOutputText())}</div>
             </div>
@@ -562,14 +613,14 @@
 
           <div class="doodle-magic-box">
             <div class="prompt-magic-header" style="margin-bottom:8px;">
-              <h4 style="color:#B82648;" data-edit-path="stages.2.doodleTitle">${escHtml(st.doodleTitle)}</h4>
-              <button type="button" class="btn-copy" style="background:var(--coral);box-shadow:0 3px 0 var(--coral-dark);" onclick="window.CoursewareApp.copyById('doodle-prompt-box')">📋 复制涂鸦变立体咒语</button>
+              <h4 style="color:#B82648;">${kIcon('brush', 'k-sm')}<span data-edit-path="stages.2.doodleTitle">${escHtml(stripLeadingEmoji(st.doodleTitle))}</span></h4>
+              <button type="button" class="btn-copy" style="background:var(--coral);box-shadow:0 3px 0 var(--coral-dark);" onclick="window.CoursewareApp.copyById('doodle-prompt-box')">${kIcon('copy', 'k-xs')}<span>复制涂鸦变立体咒语</span></button>
             </div>
             <p style="font-size:15px;color:#5D444A;margin-bottom:10px;" data-edit-path="stages.2.doodleDesc">${escHtml(st.doodleDesc)}</p>
             <div class="prompt-text-box" id="doodle-prompt-box" data-edit-path="styles.${styleIdx}.doodlePrompt" style="border-color:#FFC4D2;">${escHtml(styleObj.doodlePrompt)}</div>
           </div>
 
-          <h4 style="margin-top:20px;">🎞️ 直接抄作业：《${escHtml(story.title)}》完整 3 张故事小画卡咒语</h4>
+          <h4 style="margin-top:20px;display:flex;align-items:center;gap:7px;">${kIcon('photo', 'k-sm')}<span>直接抄作业：《${escHtml(story.title)}》完整 3 张故事小画卡咒语</span></h4>
           <div class="shot-cards-grid">${shotCards}</div>
         `;
       } else if (st.num === 4) {
@@ -585,12 +636,12 @@
               <img id="motion-bear-img" src="${escHtml(styleObj.image)}" class="${escHtml(activeMotion.cls || 'anim-tilt')}" alt="动起来的小主角预览" />
             </div>
             <div>
-              <h3 style="margin-bottom:8px;">🎮 点一点先看小熊表演，再一键复制当前故事的动动咒语！</h3>
+              <h3 style="margin-bottom:8px;display:flex;align-items:center;gap:7px;">${kIcon('wand', 'k-sm')}<span>点一点先看小熊表演，再一键复制当前故事的动动咒语！</span></h3>
               <div class="lego-options" style="margin-bottom:14px;">${motionBtns}</div>
               <div class="prompt-magic-card" style="margin:0;">
                 <div class="prompt-magic-header">
-                  <h4>🪄 《${escHtml(story.title)}》动动魔法咒语（上传画卡到即梦 / 可灵视频生成后粘贴）</h4>
-                  <button type="button" class="btn-copy" onclick="window.CoursewareApp.copyById('motion-prompt-box')">📋 一键复制动作咒语</button>
+                  <h4>${kIcon('sparkle', 'k-sm')}<span>《${escHtml(story.title)}》动动魔法咒语</span><span class="parent-hint-pill">上传画卡到即梦 / 可灵视频生成后粘贴</span></h4>
+                  <button type="button" class="btn-copy" onclick="window.CoursewareApp.copyById('motion-prompt-box')">${kIcon('copy', 'k-xs')}<span>一键复制动作咒语</span></button>
                 </div>
                 <div class="prompt-text-box" id="motion-prompt-box" data-edit-path="stories.${storyIdx}.motions.${safeIdx}.p">${escHtml(activeMotion.p)}</div>
               </div>
@@ -613,14 +664,14 @@
           </div>
         `).join('');
         stageUniqueHtml = `
-          <h3 style="margin-bottom:6px;">🎹 互动玩具：点一点试听“声音糖果屋”可爱音效！</h3>
+          <h3 style="margin-bottom:6px;display:flex;align-items:center;gap:8px;">${kIcon('xylophone', 'k-md')}<span>互动玩具：点一点试听“声音糖果屋”可爱音效！</span></h3>
           <div class="sound-board">${soundsHtml}</div>
-          <h3 style="margin:14px 0 8px;">🎙️ 《${escHtml(story.title)}》亲子配音小剧本（只要 3 句短话，4 岁娃张口就来！）</h3>
+          <h3 style="margin:14px 0 8px;display:flex;align-items:center;gap:8px;">${kIcon('speaker', 'k-md')}<span>《${escHtml(story.title)}》亲子配音小剧本（只要 3 句短话，4 岁娃张口就来！）</span></h3>
           <div class="voice-lines">${voicesHtml}</div>
           <div class="prompt-magic-card">
             <div class="prompt-magic-header">
-              <h4>🎵 AI 快乐背景音乐咒语（复制到海绵音乐 / 天工音乐 / Suno）</h4>
-              <button type="button" class="btn-copy" onclick="window.CoursewareApp.copyById('prompt-stage-5')">📋 一键复制音乐咒语</button>
+              <h4>${kIcon('music', 'k-sm')}<span>AI 快乐背景音乐咒语</span><span class="parent-hint-pill">复制到海绵音乐 / 天工音乐 / Suno</span></h4>
+              <button type="button" class="btn-copy" onclick="window.CoursewareApp.copyById('prompt-stage-5')">${kIcon('copy', 'k-xs')}<span>一键复制音乐咒语</span></button>
             </div>
             <div class="prompt-text-box" id="prompt-stage-5" data-edit-path="stories.${storyIdx}.music">${escHtml(story.music)}</div>
           </div>
@@ -629,30 +680,30 @@
         const beads = story.beads || ['片段 1', '片段 2', '片段 3'];
         stageUniqueHtml = `
           <div class="necklace-flow">
-            <div class="bead"><strong>🎬 片头名牌</strong><br/><span style="font-size:13px;">导演：${escHtml(state.certKidName)}</span></div>
+            <div class="bead"><strong style="display:inline-flex;align-items:center;gap:5px;">${kIcon('clapper', 'k-xs')}片头名牌</strong><br/><span style="font-size:13px;">导演：${escHtml(state.certKidName)}</span></div>
             <span class="bead-arrow">➔</span>
-            <div class="bead"><strong>🟡 彩珠 1</strong><br/><span style="font-size:13px;" data-edit-path="stories.${storyIdx}.beads.0">${escHtml(beads[0])}</span></div>
+            <div class="bead"><strong>彩珠 1</strong><br/><span style="font-size:13px;" data-edit-path="stories.${storyIdx}.beads.0">${escHtml(beads[0])}</span></div>
             <span class="bead-arrow">➔</span>
-            <div class="bead"><strong>🔵 彩珠 2</strong><br/><span style="font-size:13px;" data-edit-path="stories.${storyIdx}.beads.1">${escHtml(beads[1])}</span></div>
+            <div class="bead"><strong>彩珠 2</strong><br/><span style="font-size:13px;" data-edit-path="stories.${storyIdx}.beads.1">${escHtml(beads[1])}</span></div>
             <span class="bead-arrow">➔</span>
-            <div class="bead"><strong>🩷 彩珠 3</strong><br/><span style="font-size:13px;" data-edit-path="stories.${storyIdx}.beads.2">${escHtml(beads[2])}</span></div>
+            <div class="bead"><strong>彩珠 3</strong><br/><span style="font-size:13px;" data-edit-path="stories.${storyIdx}.beads.2">${escHtml(beads[2])}</span></div>
             <span class="bead-arrow">+</span>
-            <div class="bead" style="border-color:var(--purple);"><strong>🎵 声音糖果</strong><br/><span style="font-size:13px;">配音 + 木琴音乐</span></div>
+            <div class="bead" style="border-color:var(--purple);"><strong style="display:inline-flex;align-items:center;gap:5px;">${kIcon('music', 'k-xs')}声音糖果</strong><br/><span style="font-size:13px;">配音 + 木琴音乐</span></div>
           </div>
 
           <div class="safety-banner">
-            <h4 style="color:#0D6E62;margin-bottom:6px;display:flex;align-items:center;gap:8px;">${kIcon('shield', 'k-md')}<span data-edit-path="stages.5.safetyTitle">${escHtml(st.safetyTitle)}</span></h4>
+            <h4 style="color:#0D6E62;margin-bottom:6px;display:flex;align-items:center;gap:8px;">${kIcon('shield', 'k-md')}<span data-edit-path="stages.5.safetyTitle">${escHtml(stripLeadingEmoji(st.safetyTitle))}</span></h4>
             <p style="font-size:15.5px;color:#2D4E4A;margin-bottom:4px;" data-edit-path="stages.5.safetyLine1">${escHtml(st.safetyLine1)}</p>
             <p style="font-size:15.5px;color:#2D4E4A;" data-edit-path="stages.5.safetyLine2">${escHtml(st.safetyLine2)}</p>
           </div>
 
           <div class="cert-builder">
-            <h3 style="display:flex;align-items:center;gap:8px;" data-edit-path="stages.5.certHeading">${kIcon('trophy', 'k-md')}<span>${escHtml(st.certHeading)}</span></h3>
+            <h3 style="display:flex;align-items:center;gap:8px;">${kIcon('trophy', 'k-md')}<span data-edit-path="stages.5.certHeading">${escHtml(stripLeadingEmoji(st.certHeading))}</span></h3>
             <p style="font-size:15px;color:var(--ink-muted);margin-top:4px;" data-edit-path="stages.5.certSubtitle">${escHtml(st.certSubtitle)}</p>
             <div class="cert-inputs">
               <input type="text" id="cert-kid-name" placeholder="输入小朋友的昵称" value="${escHtml(state.certKidName)}" oninput="window.CoursewareApp.updateCertInputs()" />
               <input type="text" id="cert-movie-name" placeholder="输入动画片名字" value="${escHtml(state.certMovieName)}" oninput="window.CoursewareApp.updateCertInputs(true)" />
-              <button type="button" class="btn-candy btn-coral" style="padding:10px 22px;font-size:15px;" onclick="window.CoursewareApp.celebrateBig()">${kIcon('party', 'k-sm')} 放烟花颁奖！</button>
+              <button type="button" class="btn-candy btn-coral" style="padding:10px 22px;font-size:15px;" onclick="window.CoursewareApp.celebrateBig()">${kIcon('party', 'k-sm')}<span>放烟花颁奖！</span></button>
             </div>
             <div class="cert-preview">
               <div style="display:flex;justify-content:center;gap:10px;margin-bottom:8px;">${kIcon('star', 'k-md')}${kIcon('trophy', 'k-xl')}${kIcon('star', 'k-md')}</div>
@@ -667,9 +718,9 @@
                 与 AI 小画师点点合作创作了人生第一部原创动画片
                 《<span class="cert-movie-highlight" id="out-movie-name">${escHtml(state.certMovieName)}</span>》！
               </p>
-              <p style="font-size:15px;font-weight:800;color:#B86300;" data-edit-path="stages.5.certMotto">${escHtml(st.certMotto)}</p>
+              <p style="font-size:15px;font-weight:800;color:#B86300;display:inline-flex;align-items:center;gap:6px;">${kIcon('star', 'k-xs')}<span data-edit-path="stages.5.certMotto">${escHtml(st.certMotto)}</span>${kIcon('star', 'k-xs')}</p>
               <div style="margin-top:16px;display:flex;justify-content:center;gap:14px;flex-wrap:wrap;">
-                <a id="print-cert-link" href="${escHtml(getPrintUrl())}" target="_blank" class="btn-candy btn-mint" style="padding:10px 20px;font-size:15px;">🖨️ 打开 A4 精美打印版奖状</a>
+                <a id="print-cert-link" href="${escHtml(getPrintUrl())}" target="_blank" class="btn-candy btn-mint" style="padding:10px 20px;font-size:15px;">${kIcon('print', 'k-sm')}<span>打开 A4 精美打印版奖状</span></a>
               </div>
             </div>
           </div>
@@ -756,8 +807,8 @@
         <!-- Lesson 0 Flipbook Experiment -->
         <div class="flipbook-box">
           <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-            <h3 data-edit-path="warmup.flipbook.title">${escHtml(data.warmup.flipbook.title)}</h3>
-            <span style="font-size:14px;font-weight:800;color:#215B96;" data-edit-path="warmup.flipbook.tag">${escHtml(data.warmup.flipbook.tag)}</span>
+            <h3 style="display:flex;align-items:center;gap:8px;">${kIcon('clapper', 'k-md')}<span data-edit-path="warmup.flipbook.title">${escHtml(stripLeadingEmoji(data.warmup.flipbook.title))}</span></h3>
+            <span style="font-size:14px;font-weight:800;color:#215B96;display:inline-flex;align-items:center;gap:5px;">${kIcon('bulb', 'k-xs')}<span data-edit-path="warmup.flipbook.tag">${escHtml(stripLeadingEmoji(data.warmup.flipbook.tag))}</span></span>
           </div>
           <p style="margin-top:6px;color:#4E465E;" data-edit-path="warmup.flipbook.desc">${escHtml(data.warmup.flipbook.desc)}</p>
           <div class="flipbook-grid">
@@ -780,8 +831,8 @@
         <!-- Icebreaker 2 -->
         <div class="icebreaker-box">
           <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
-            <h3 data-edit-path="warmup.icebreaker.title">${escHtml(data.warmup.icebreaker.title)}</h3>
-            <span style="font-size:14px;font-weight:800;color:#B05E00;" data-edit-path="warmup.icebreaker.tag">${escHtml(data.warmup.icebreaker.tag)}</span>
+            <h3 style="display:flex;align-items:center;gap:8px;">${kIcon('sparkle', 'k-md')}<span data-edit-path="warmup.icebreaker.title">${escHtml(stripLeadingEmoji(data.warmup.icebreaker.title))}</span></h3>
+            <span style="font-size:14px;font-weight:800;color:#B05E00;display:inline-flex;align-items:center;gap:5px;">${kIcon('bulb', 'k-xs')}<span data-edit-path="warmup.icebreaker.tag">${escHtml(stripLeadingEmoji(data.warmup.icebreaker.tag))}</span></span>
           </div>
           <p style="margin-top:6px;color:#634D44;" data-edit-path="warmup.icebreaker.desc">${escHtml(data.warmup.icebreaker.desc)}</p>
           <div class="icebreaker-grid">
