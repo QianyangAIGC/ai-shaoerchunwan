@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🖨️ 可打印亲子任务卡、手绘涂鸦纸与大导演结业奖状</title>
+  <style>
+    :root {
+      --ink: #3A2B26;
+      --muted: #6E5B53;
+      --gold: #FFB830;
+      --coral: #FF6B81;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: #F4EDE4;
+      color: var(--ink);
+      padding: 20px;
+      overflow-x: hidden;
+    }
+    .toolbar {
+      max-width: 210mm;
+      margin: 0 auto 20px;
+      background: #fff;
+      border: 3px solid #FFD88A;
+      border-radius: 18px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: 0 8px 20px rgba(80, 50, 20, 0.08);
+    }
+    .toolbar-inputs { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .toolbar input { padding: 8px 12px; border: 2px solid #EBD7C0; border-radius: 10px; font-size: 14px; font-family: inherit; font-weight: 700; color: var(--ink); }
+    .btn-print { background: linear-gradient(180deg, #FF7D91, var(--coral)); color: #fff; border: none; border-radius: 999px; padding: 10px 22px; font-size: 15px; font-weight: 900; cursor: pointer; box-shadow: 0 4px 0 #DE4F65; font-family: inherit; }
+    .btn-back { background: #FFF6E5; color: var(--ink); border: 2px solid #EAD3B6; border-radius: 999px; padding: 9px 16px; font-size: 14px; font-weight: 800; text-decoration: none; }
+
+    .sheet {
+      width: 210mm;
+      min-height: 296mm;
+      margin: 0 auto 24px;
+      background: #fff;
+      padding: 14mm 14mm 12mm;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .sheet-title { text-align: center; margin-bottom: 10mm; }
+    .sheet-title h1 { font-size: 24px; font-weight: 900; margin-bottom: 4px; }
+    .sheet-title p { font-size: 13.5px; color: var(--muted); }
+
+    .cards-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; flex: 1; }
+    .mission-card { border: 2.5px dashed #BCA99A; border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; justify-content: space-between; background: #FFFEFC; }
+    .mission-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+    .mission-badge { font-size: 13px; font-weight: 900; padding: 3px 10px; border-radius: 999px; background: #FFF2CC; color: #8C5300; }
+    .mission-emoji { font-size: 28px; }
+    .mission-card h2 { font-size: 18px; margin-bottom: 6px; }
+    .mission-metaphor { font-size: 13.5px; background: #FFF8EE; border-left: 4px solid var(--gold); padding: 6px 10px; border-radius: 6px; margin-bottom: 8px; }
+    .mission-task { font-size: 13px; color: #4F3E37; margin-bottom: 10px; line-height: 1.55; }
+    .star-stamp-row { border-top: 1.5px dashed #E5D6C7; padding-top: 8px; display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 800; color: #A06400; }
+    .big-outline-star { font-size: 26px; color: #D49A2A; }
+
+    .storyboard-meta { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 8mm; font-size: 15px; font-weight: 800; }
+    .blank-line { display: inline-block; min-width: 140px; border-bottom: 2px solid #BCA99A; text-align: center; }
+    .draw-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; flex: 1; }
+    .draw-frame { border: 3px solid #FFD180; border-radius: 16px; padding: 10px 12px; display: flex; flex-direction: column; }
+    .draw-frame-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; font-weight: 900; font-size: 15px; }
+    .draw-canvas-space { flex: 1; min-height: 76mm; border: 2px dashed #E6D8C8; border-radius: 12px; background: #FFFDFB; }
+    .draw-caption-line { margin-top: 8px; font-size: 13px; color: var(--muted); border-bottom: 1.5px dashed #D1C0B0; padding-bottom: 4px; }
+    .style-check-bar { margin-top: 8mm; background: #FFF7E8; border: 2px solid #FFD685; border-radius: 12px; padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 14px; font-weight: 800; }
+
+    .cert-sheet { justify-content: center; }
+    .cert-frame { border: 10px double #FFB830; border-radius: 26px; padding: 14mm 14mm 12mm; background: linear-gradient(180deg, #FFFDF5 0%, #FFF7E6 100%); text-align: center; height: 266mm; display: flex; flex-direction: column; justify-content: space-between; }
+    .cert-banner-img { width: 100%; max-height: 74mm; object-fit: cover; border-radius: 18px; border: 4px solid #FFE2A8; margin: 6px 0 12px; }
+    .cert-main-title { font-size: 34px; font-weight: 900; color: #C75214; letter-spacing: 3px; }
+    .cert-sub { font-size: 15px; font-weight: 800; color: #A06400; margin-top: 4px; }
+    .cert-body-text { font-size: 18px; line-height: 2; margin: 8px 0; }
+    .cert-name { display: inline-block; font-size: 30px; font-weight: 900; color: #D93855; border-bottom: 3px solid #FF6B81; padding: 0 18px; margin: 0 6px; }
+    .cert-movie { font-size: 22px; font-weight: 900; color: #6D3EB5; }
+    .cert-motto { background: #fff; border: 2.5px dashed #FFB830; border-radius: 16px; padding: 12px 18px; font-size: 16.5px; font-weight: 900; color: #B35E00; margin: 8px auto; max-width: 94%; }
+    .cert-stars-row { font-size: 28px; letter-spacing: 8px; margin: 4px 0; }
+    .cert-sign-row { display: flex; justify-content: space-between; align-items: flex-end; padding: 0 10mm; margin-top: 10px; font-size: 16px; font-weight: 800; }
+    .seal { width: 82px; height: 82px; border-radius: 50%; border: 4px double #FF6B81; color: #D93855; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 13px; font-weight: 900; transform: rotate(-12deg); background: rgba(255, 240, 243, 0.8); }
+    .sheet-footer { text-align: center; font-size: 11.5px; color: #9A867A; margin-top: 6mm; }
+
+    @page { size: A4 portrait; margin: 0; }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .toolbar { display: none !important; }
+      .sheet { box-shadow: none; margin: 0; border-radius: 0; page-break-after: always; break-after: page; }
+      .sheet:last-child { page-break-after: auto; break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div class="toolbar-inputs">
+      <a href="./index.html" class="btn-back">← 返回互动课件</a>
+      <label style="font-size:14px;font-weight:800;">👶 小导演姓名：<input type="text" id="in-name" value="乐乐" oninput="syncCert()" /></label>
+      <label style="font-size:14px;font-weight:800;">🎬 动画片名：<input type="text" id="in-movie" value="草莓小熊找星星" oninput="syncCert()" /></label>
+      <label style="font-size:14px;font-weight:800;">📅 日期：<input type="text" id="in-date" value="" oninput="syncCert()" /></label>
+    </div>
+    <button class="btn-print" onclick="window.print()">🖨️ 一键打印这 3 页 A4 物料</button>
+  </div>
+
+  <!-- PAGE 1: 6 Mission Cards (Auto-Synced from Courseware Data!) -->
+  <section class="sheet">
+    <div>
+      <div class="sheet-title">
+        <h1 id="p1-heading">✂️ 《魔法小导演》6 关亲子任务打卡卡</h1>
+        <p>沿虚线剪下来！每闯过 1 关，请小朋友用金色或红色彩笔把右下角的 ☆ 涂满颜色吧！</p>
+      </div>
+      <div class="cards-grid" id="mission-cards-grid"></div>
+    </div>
+    <div class="sheet-footer" id="p1-footer">🌟 魔法小导演 · 4–8岁 AI 动画启蒙全套课件（第 1 页 / 共 3 页）</div>
+  </section>
+
+  <!-- PAGE 2: 4-Panel Storyboard Drawing Sheet -->
+  <section class="sheet">
+    <div style="display:flex;flex-direction:column;flex:1;">
+      <div class="sheet-title" style="margin-bottom:6mm;">
+        <h1>🖍️ 我的第一部 AI 动画 · 四格手绘涂鸦纸（拍照就能变 3D！）</h1>
+        <p>护眼+王牌玩法：先离开屏幕用彩笔画草图（哪怕只是圆圈和线条也超棒），再手机拍照传给 AI 变成立体动画！</p>
+      </div>
+      <div class="storyboard-meta">
+        <span>🎬 动画片名：《<span class="blank-line" id="sb-movie" style="color:#6D3EB5;"></span>》</span>
+        <span>👶 小小导演：<span class="blank-line" id="sb-name" style="min-width:110px;color:#D93855;"></span></span>
+      </div>
+      <div class="draw-grid">
+        <div class="draw-frame">
+          <div class="draw-frame-head"><span>🪪 框 1：主角身份证（画主角长啥样）</span><span>🐻</span></div>
+          <div class="draw-canvas-space"></div>
+          <div class="draw-caption-line">3个招牌记号：</div>
+        </div>
+        <div class="draw-frame" style="border-color:#9AD6FF;">
+          <div class="draw-frame-head"><span>🍱 框 2：镜头 1（谁在哪里发现了啥）</span><span>🌈</span></div>
+          <div class="draw-canvas-space"></div>
+          <div class="draw-caption-line">小导演口述台词：</div>
+        </div>
+        <div class="draw-frame" style="border-color:#9AECE1;">
+          <div class="draw-frame-head"><span>🚀 框 3：镜头 2（一起去好玩冒险）</span><span>✨</span></div>
+          <div class="draw-canvas-space"></div>
+          <div class="draw-caption-line">想变什么动动魔法：</div>
+        </div>
+        <div class="draw-frame" style="border-color:#FFB3C6;">
+          <div class="draw-frame-head"><span>🎉 框 4：镜头 3（大团圆开心庆祝）</span><span>⭐</span></div>
+          <div class="draw-canvas-space"></div>
+          <div class="draw-caption-line">最后大家欢呼说：</div>
+        </div>
+      </div>
+      <div class="style-check-bar" id="style-check-bar"></div>
+    </div>
+    <div class="sheet-footer">🌟 魔法小导演 · 先纸笔创作、再 AI 变魔术，保护想象力与小眼睛（第 2 页 / 共 3 页）</div>
+  </section>
+
+  <!-- PAGE 3: Certificate (Auto-Synced Banner & Motto!) -->
+  <section class="sheet cert-sheet">
+    <div class="cert-frame">
+      <div>
+        <div style="font-size:32px;margin-bottom:4px;">🏆 ✨ 🎬 ✨ 🏆</div>
+        <div class="cert-main-title" id="p3-cert-title">小小 AI 动画大导演</div>
+        <div class="cert-sub">LITTLE AI ANIMATION DIRECTOR · 结业荣誉奖状</div>
+      </div>
+      <img class="cert-banner-img" id="p3-banner" src="./assets/images/00-cover-mascot.jpg" alt="魔法小导演卡通伙伴" />
+      <div>
+        <div class="cert-body-text">
+          特此隆重表扬充满奇思妙想的
+          <span class="cert-name" id="p-name">乐乐</span>
+          小朋友！<br/>
+          成功集齐 6 颗魔法星，通关全套魔法动画大冒险，<br/>
+          与 AI 魔法小画师联手创作了人生第一部原创动画作品：<br/>
+          《<span class="cert-movie" id="p-movie">草莓小熊找星星</span>》！
+        </div>
+        <div class="cert-stars-row">⭐⭐⭐⭐⭐⭐</div>
+        <div class="cert-motto">
+          <div id="p3-motto">🌟 “AI 点点是我的魔法画笔，真正的魔法师是我自己！” 🌟</div>
+          <div style="font-size:13.5px;color:#0D6E62;margin-top:4px;">🛡️ 安全小侦探约定：真实照片不乱传，魔法动作不模仿！</div>
+        </div>
+      </div>
+      <div class="cert-sign-row">
+        <div style="text-align:left;">
+          <div>首席制片人（家长签字）：_______________</div>
+          <div style="margin-top:8px;">颁发日期：<span id="p-date"></span></div>
+        </div>
+        <div class="seal">
+          <span>魔法动画</span>
+          <span style="font-size:15px;">特级认证</span>
+          <span>★★★</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="./data/courseware-data.js"></script>
+  <script>
+    function loadCoursewareData() {
+      try {
+        const saved = localStorage.getItem('ai_kids_courseware_custom_v1');
+        if (saved) return JSON.parse(saved);
+      } catch (e) {}
+      return window.DEFAULT_COURSEWARE_DATA;
+    }
+
+    const cw = loadCoursewareData();
+    const badgeThemes = [
+      'background:#FFF2CC;color:#8C5300;',
+      'background:#FFE4EC;color:#A82442;',
+      'background:#DEF2FF;color:#1D5C94;',
+      'background:#DFFAF4;color:#0F6E61;',
+      'background:#EFE6FF;color:#5B2E9E;',
+      'background:#FFEAD2;color:#A85000;'
+    ];
+
+    if (cw) {
+      document.getElementById('p1-heading').textContent = `✂️ 《${cw.meta.brandName}》6 关亲子任务打卡卡`;
+      document.getElementById('p3-banner').src = cw.hero.coverImage || './assets/images/00-cover-mascot.jpg';
+      if (cw.stages && cw.stages[5]) {
+        document.getElementById('p3-cert-title').textContent = (cw.stages[5].certTitle || '小小 AI 动画大导演').replace(/·.*$/, '').trim();
+        document.getElementById('p3-motto').textContent = cw.stages[5].certMotto;
+      }
+      document.getElementById('mission-cards-grid').innerHTML = (cw.stages || []).slice(0, 6).map((st, idx) => `
+        <div class="mission-card">
+          <div>
+            <div class="mission-head">
+              <span class="mission-badge" style="${badgeThemes[idx % badgeThemes.length]}">${st.tabNum} · ${st.tabName}</span>
+              <span class="mission-emoji">${st.icon}</span>
+            </div>
+            <h2>${st.tabName}</h2>
+            <div class="mission-metaphor">💡 ${st.metaphorTitle}</div>
+            <div class="mission-task">${(st.kidQuote || '').replace(/<[^>]+>/g, '')}</div>
+          </div>
+          <div class="star-stamp-row">
+            <span>涂满这颗星表示通关 →</span>
+            <span class="big-outline-star">☆</span>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('style-check-bar').innerHTML =
+        `<span>👗 我想给这部动画片穿的“魔法外套”（请打勾 ✓）：</span>` +
+        (cw.styles || []).map(s => `<span>☐ ${s.name}</span>`).join('');
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const today = new Date();
+    const defaultDate = `${today.getFullYear()} 年 ${today.getMonth() + 1} 月 ${today.getDate()} 日`;
+    document.getElementById('in-name').value = params.get('name') || (cw && cw.stages[5] && cw.stages[5].certDefaultKid) || '乐乐';
+    document.getElementById('in-movie').value = params.get('movie') || (cw && cw.stories[0] && cw.stories[0].title) || '草莓小熊找星星';
+    document.getElementById('in-date').value = defaultDate;
+
+    function syncCert() {
+      const nameVal = document.getElementById('in-name').value.trim() || '小小魔法师';
+      const movieVal = document.getElementById('in-movie').value.trim() || '草莓小熊找星星';
+      document.getElementById('p-name').textContent = nameVal;
+      document.getElementById('p-movie').textContent = movieVal;
+      document.getElementById('p-date').textContent = document.getElementById('in-date').value.trim() || defaultDate;
+      document.getElementById('sb-name').textContent = nameVal;
+      document.getElementById('sb-movie').textContent = movieVal;
+    }
+    syncCert();
+  </script>
+</body>
+</html>

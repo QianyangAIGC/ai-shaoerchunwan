@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <!-- Authentic waxy crayon stroke texture filter -->
+    <filter id="crayonTex" x="-8%" y="-8%" width="116%" height="116%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="3" seed="7" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="5.5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <pattern id="paperGrain" width="24" height="24" patternUnits="userSpaceOnUse">
+      <rect width="24" height="24" fill="#FFFDF5"/>
+      <circle cx="5" cy="8" r="0.8" fill="#E8DFCE" opacity="0.55"/>
+      <circle cx="17" cy="18" r="0.9" fill="#E5D9C5" opacity="0.5"/>
+      <circle cx="19" cy="5" r="0.7" fill="#EDE4D5" opacity="0.5"/>
+    </pattern>
+  </defs>
+
+  <!-- Sketchbook cream paper -->
+  <rect width="600" height="600" fill="url(#paperGrain)"/>
+
+  <g filter="url(#crayonTex)">
+    <!-- Crayon background pastel scribbles -->
+    <path d="M40 120 Q140 60 240 120 T440 110 T570 130" fill="none" stroke="#BCE4FF" stroke-width="34" stroke-linecap="round" opacity="0.55"/>
+    <path d="M55 180 Q180 140 310 190 T545 170" fill="none" stroke="#FFE89E" stroke-width="28" stroke-linecap="round" opacity="0.5"/>
+    <path d="M45 505 Q180 465 300 500 T560 495" fill="none" stroke="#B7E89E" stroke-width="46" stroke-linecap="round" opacity="0.65"/>
+
+    <!-- Kid-drawn smiling sun & doodles -->
+    <g transform="translate(95, 92)">
+      <circle cx="0" cy="0" r="32" fill="#FFD94D" stroke="#F4A11A" stroke-width="5"/>
+      <g stroke="#F4A11A" stroke-width="5" stroke-linecap="round">
+        <line x1="0" y1="-44" x2="0" y2="-56"/>
+        <line x1="0" y1="44" x2="0" y2="56"/>
+        <line x1="-44" y1="0" x2="-56" y2="0"/>
+        <line x1="44" y1="0" x2="56" y2="0"/>
+        <line x1="-32" y1="-32" x2="-42" y2="-42"/>
+        <line x1="32" y1="-32" x2="42" y2="-42"/>
+        <line x1="-32" y1="32" x2="-42" y2="42"/>
+        <line x1="32" y1="32" x2="42" y2="42"/>
+      </g>
+    </g>
+
+    <!-- Doodled colorful spirals, hearts, stars -->
+    <path d="M495 110 C495 92 522 92 522 112 C522 132 486 136 484 112 C482 86 534 78 538 112" fill="none" stroke="#FF85A1" stroke-width="6" stroke-linecap="round"/>
+    <path d="M510 245 L517 262 L536 264 L521 276 L526 294 L510 284 L494 294 L499 276 L484 264 L503 262 Z" fill="#FFE055" stroke="#EB9C14" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M90 280 C76 262 56 280 74 298 L90 314 L106 298 C124 280 104 262 90 280 Z" fill="#FF92A8" stroke="#E04E6C" stroke-width="4"/>
+    <path d="M515 410 C505 396 488 410 502 424 L515 436 L528 424 C542 410 525 396 515 410 Z" fill="#7CD4FF" stroke="#399BD4" stroke-width="4"/>
+
+    <!-- CRAYON STRAWBERRY BEAR -->
+    <!-- Ears -->
+    <circle cx="205" cy="195" r="36" fill="#E3A468" stroke="#8C5328" stroke-width="6"/>
+    <circle cx="207" cy="197" r="18" fill="#F8D2A7"/>
+    <circle cx="395" cy="195" r="36" fill="#E3A468" stroke="#8C5328" stroke-width="6"/>
+    <circle cx="393" cy="197" r="18" fill="#F8D2A7"/>
+
+    <!-- Body -->
+    <ellipse cx="300" cy="414" rx="94" ry="92" fill="#E3A468" stroke="#8C5328" stroke-width="6"/>
+    <ellipse cx="300" cy="422" rx="56" ry="56" fill="#FBE1BE"/>
+    <!-- Crayon hatch shading lines on belly -->
+    <g stroke="#CC884B" stroke-width="4" stroke-linecap="round" opacity="0.55">
+      <line x1="224" y1="395" x2="236" y2="412"/>
+      <line x1="220" y1="420" x2="234" y2="438"/>
+      <line x1="376" y1="395" x2="364" y2="412"/>
+      <line x1="380" y1="420" x2="366" y2="438"/>
+    </g>
+
+    <!-- Legs -->
+    <ellipse cx="222" cy="482" rx="42" ry="34" fill="#E3A468" stroke="#8C5328" stroke-width="6" transform="rotate(-15 222 482)"/>
+    <ellipse cx="220" cy="484" rx="22" ry="18" fill="#FBE1BE" transform="rotate(-15 220 484)"/>
+    <ellipse cx="378" cy="482" rx="42" ry="34" fill="#E3A468" stroke="#8C5328" stroke-width="6" transform="rotate(15 378 482)"/>
+    <ellipse cx="380" cy="484" rx="22" ry="18" fill="#FBE1BE" transform="rotate(15 380 484)"/>
+
+    <!-- Head -->
+    <ellipse cx="300" cy="268" rx="108" ry="92" fill="#E8AC72" stroke="#8C5328" stroke-width="6"/>
+    <!-- Snout -->
+    <ellipse cx="300" cy="292" rx="42" ry="30" fill="#FFF4DE" stroke="#C58B55" stroke-width="3"/>
+    <ellipse cx="300" cy="280" rx="13" ry="9" fill="#5D351E"/>
+    <path d="M282 296 Q300 315 318 296" fill="none" stroke="#5D351E" stroke-width="5" stroke-linecap="round"/>
+
+    <!-- Eyes & Cheeks -->
+    <circle cx="255" cy="266" r="11" fill="#3B2316"/>
+    <circle cx="252" cy="262" r="3.5" fill="#FFFFFF"/>
+    <circle cx="345" cy="266" r="11" fill="#3B2316"/>
+    <circle cx="342" cy="262" r="3.5" fill="#FFFFFF"/>
+    <!-- Scribbled rosy crayon cheeks -->
+    <path d="M214 286 L236 280 M216 293 L238 287 M220 299 L238 294" stroke="#FF7E96" stroke-width="5" stroke-linecap="round"/>
+    <path d="M362 280 L384 286 M362 287 L384 293 M362 294 L380 299" stroke="#FF7E96" stroke-width="5" stroke-linecap="round"/>
+
+    <!-- Strawberry Crayon Hat -->
+    <path d="M188 228 C194 134 246 108 300 108 C354 108 406 134 412 228 Q300 198 188 228 Z" fill="#FF6678" stroke="#C73447" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M180 228 Q300 194 420 228 Q420 248 402 246 Q300 214 198 246 Q180 248 180 228 Z" fill="#FF7C8B" stroke="#C73447" stroke-width="5"/>
+    <!-- Crayon seeds -->
+    <g fill="#FFEE6B" stroke="#D99C0F" stroke-width="2">
+      <circle cx="242" cy="175" r="6"/>
+      <circle cx="276" cy="156" r="6"/>
+      <circle cx="310" cy="176" r="6"/>
+      <circle cx="346" cy="158" r="6"/>
+      <circle cx="372" cy="184" r="6"/>
+      <circle cx="270" cy="196" r="5"/>
+      <circle cx="338" cy="196" r="5"/>
+    </g>
+    <!-- Green crayon leaves -->
+    <path d="M258 118 Q282 102 300 116 Q318 102 342 118 Q318 134 300 124 Q282 134 258 118 Z" fill="#82D65C" stroke="#468C29" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M298 112 Q296 86 308 78" fill="none" stroke="#468C29" stroke-width="8" stroke-linecap="round"/>
+
+    <!-- Cream Crayon Scarf -->
+    <rect x="220" y="336" width="160" height="32" rx="14" fill="#FFF8E8" stroke="#C7A97C" stroke-width="5"/>
+    <rect x="242" y="352" width="36" height="62" rx="10" fill="#FFF8E8" stroke="#C7A97C" stroke-width="5"/>
+
+    <!-- Arms & Bright Hand-Drawn Yellow Star -->
+    <ellipse cx="236" cy="404" rx="34" ry="24" fill="#E3A468" stroke="#8C5328" stroke-width="6" transform="rotate(24 236 404)"/>
+    <ellipse cx="364" cy="404" rx="34" ry="24" fill="#E3A468" stroke="#8C5328" stroke-width="6" transform="rotate(-24 364 404)"/>
+    <g transform="translate(300, 405)">
+      <path d="M0 -48 L14 -16 L49 -12 L22 12 L30 46 L0 28 L-30 46 L-22 12 L-49 -12 L-14 -16 Z"
+            fill="#FFE44D" stroke="#E5920A" stroke-width="6" stroke-linejoin="round"/>
+    </g>
+  </g>
+</svg>

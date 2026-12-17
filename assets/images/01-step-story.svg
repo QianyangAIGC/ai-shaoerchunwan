@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="s1Sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#CBEAFF"/>
+      <stop offset="55%" stop-color="#FFF2D6"/>
+      <stop offset="100%" stop-color="#FFE4EC"/>
+    </linearGradient>
+    <radialGradient id="boxGlow" cx="50%" cy="60%" r="55%">
+      <stop offset="0%" stop-color="#FFF5A8" stop-opacity="0.95"/>
+      <stop offset="50%" stop-color="#FFD466" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#FFD466" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bearGrad" cx="40%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#E7B781"/>
+      <stop offset="70%" stop-color="#C68952"/>
+      <stop offset="100%" stop-color="#A66B3B"/>
+    </radialGradient>
+    <radialGradient id="cloudFairy" cx="38%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#CBEFFF"/>
+      <stop offset="100%" stop-color="#8FD4FF"/>
+    </radialGradient>
+    <filter id="ds" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#7B5233" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#s1Sky)"/>
+
+  <!-- Dreamy background sparkles -->
+  <g fill="#FFFDF5" opacity="0.85">
+    <circle cx="95" cy="90" r="4"/><circle cx="215" cy="65" r="5"/><circle cx="695" cy="95" r="5"/>
+    <circle cx="735" cy="195" r="4"/><circle cx="65" cy="255" r="5"/><circle cx="420" cy="48" r="4"/>
+  </g>
+
+  <!-- Giant Fluffy Cream Cloud Seat -->
+  <g filter="url(#ds)" fill="#FFFDF9">
+    <circle cx="155" cy="485" r="88"/>
+    <circle cx="275" cy="460" r="102"/>
+    <circle cx="410" cy="458" r="108"/>
+    <circle cx="545" cy="468" r="98"/>
+    <circle cx="655" cy="495" r="84"/>
+    <rect x="80" y="475" width="640" height="140" rx="60"/>
+  </g>
+
+  <!-- Magic golden light rising from story box -->
+  <ellipse cx="400" cy="275" rx="220" ry="185" fill="url(#boxGlow)"/>
+
+  <!-- 3 Floating Dream Story Bubbles (Rocket, Rainbow Slide, Smiling Star) -->
+  <!-- Bubble 1: Friendly Mini Rocket -->
+  <g transform="translate(225, 165)" filter="url(#ds)">
+    <circle cx="0" cy="0" r="64" fill="#FFFFFF" fill-opacity="0.72" stroke="#FFFFFF" stroke-width="4"/>
+    <ellipse cx="-22" cy="-24" rx="16" ry="8" fill="#FFFFFF" opacity="0.8" transform="rotate(-30 -22 -24)"/>
+    <!-- Cute rocket -->
+    <g transform="rotate(-24)">
+      <path d="M0 -34 C16 -18 18 8 12 24 L-12 24 C-18 8 -16 -18 0 -34 Z" fill="#FF6B81"/>
+      <path d="M-12 10 L-24 26 L-10 22 Z" fill="#FFB830"/>
+      <path d="M12 10 L24 26 L10 22 Z" fill="#FFB830"/>
+      <circle cx="0" cy="-4" r="9" fill="#9EE8FF" stroke="#FFFFFF" stroke-width="3"/>
+      <path d="M-7 25 Q0 42 7 25 Z" fill="#FFE066"/>
+    </g>
+  </g>
+
+  <!-- Bubble 2: Smiling Golden Star & Rainbow -->
+  <g transform="translate(400, 112)" filter="url(#ds)">
+    <circle cx="0" cy="0" r="72" fill="#FFFFFF" fill-opacity="0.78" stroke="#FFFFFF" stroke-width="4"/>
+    <path d="M-42 22 A42 42 0 0 1 42 22" fill="none" stroke="#FF8FA3" stroke-width="9" stroke-linecap="round"/>
+    <path d="M-33 22 A33 33 0 0 1 33 22" fill="none" stroke="#FFD66B" stroke-width="9" stroke-linecap="round"/>
+    <path d="M-24 22 A24 24 0 0 1 24 22" fill="none" stroke="#7FE2D4" stroke-width="9" stroke-linecap="round"/>
+    <path d="M0 -42 L10 -17 L37 -14 L16 4 L22 30 L0 17 L-22 30 L-16 4 L-37 -14 L-10 -17 Z" fill="#FFD94D" stroke="#F4A316" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="-7" cy="-6" r="2.8" fill="#4A2E1A"/>
+    <circle cx="7" cy="-6" r="2.8" fill="#4A2E1A"/>
+    <path d="M-5 2 Q0 7 5 2" fill="none" stroke="#4A2E1A" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Bubble 3: Cute Strawberry Cupcake -->
+  <g transform="translate(575, 165)" filter="url(#ds)">
+    <circle cx="0" cy="0" r="62" fill="#FFFFFF" fill-opacity="0.72" stroke="#FFFFFF" stroke-width="4"/>
+    <path d="M-24 6 L24 6 L18 32 L-18 32 Z" fill="#FFD180" stroke="#E09A3E" stroke-width="3"/>
+    <path d="M-28 8 C-30 -16 -12 -24 0 -22 C12 -24 30 -16 28 8 Z" fill="#FF9EB5"/>
+    <circle cx="0" cy="-22" r="9" fill="#FF4D6D"/>
+    <circle cx="-12" cy="-6" r="3" fill="#FFF275"/>
+    <circle cx="10" cy="-10" r="3" fill="#7CE8FF"/>
+    <circle cx="4" cy="0" r="3" fill="#A5F2A0"/>
+  </g>
+
+  <!-- Cloud Sprite Diandian hovering top-right -->
+  <g transform="translate(655, 295)" filter="url(#ds)">
+    <!-- Wings -->
+    <ellipse cx="42" cy="-2" rx="34" ry="18" fill="#FFFDF9" opacity="0.78" transform="rotate(-24 42 -2)"/>
+    <ellipse cx="38" cy="18" rx="26" ry="13" fill="#E6F6FF" opacity="0.75" transform="rotate(14 38 18)"/>
+    <!-- Golden star antennae -->
+    <path d="M-18 -46 Q-24 -66 -32 -76" fill="none" stroke="#F2AE2E" stroke-width="4" stroke-linecap="round"/>
+    <path d="M18 -46 Q24 -66 32 -76" fill="none" stroke="#F2AE2E" stroke-width="4" stroke-linecap="round"/>
+    <polygon points="-32,-92 -28,-80 -16,-78 -25,-70 -23,-58 -32,-64 -41,-58 -39,-70 -48,-78 -36,-80" fill="#FFE066" stroke="#E59B14" stroke-width="2"/>
+    <polygon points="32,-92 36,-80 48,-78 39,-70 41,-58 32,-64 23,-58 25,-70 16,-78 28,-80" fill="#FFE066" stroke="#E59B14" stroke-width="2"/>
+    <!-- Body -->
+    <ellipse cx="0" cy="40" rx="24" ry="26" fill="url(#cloudFairy)"/>
+    <!-- Cloud Head -->
+    <circle cx="-28" cy="-8" r="24" fill="url(#cloudFairy)"/>
+    <circle cx="28" cy="-8" r="24" fill="url(#cloudFairy)"/>
+    <circle cx="0" cy="-22" r="30" fill="url(#cloudFairy)"/>
+    <ellipse cx="0" cy="2" rx="44" ry="28" fill="url(#cloudFairy)"/>
+    <!-- Face -->
+    <circle cx="-15" cy="-6" r="6.5" fill="#2B1C17"/><circle cx="-17" cy="-8" r="2.2" fill="#FFF"/>
+    <circle cx="15" cy="-6" r="6.5" fill="#2B1C17"/><circle cx="13" cy="-8" r="2.2" fill="#FFF"/>
+    <ellipse cx="-26" cy="5" rx="8" ry="4.5" fill="#FF92A8" opacity="0.6"/>
+    <ellipse cx="26" cy="5" rx="8" ry="4.5" fill="#FF92A8" opacity="0.6"/>
+    <path d="M-6 5 Q0 14 6 5 Z" fill="#D9536F"/>
+  </g>
+
+  <!-- Glowing Open Magic Story Box in center -->
+  <g transform="translate(400, 395)" filter="url(#ds)">
+    <!-- Open lid -->
+    <path d="M-92 -22 L-114 -72 L114 -72 L92 -22 Z" fill="#FF8AA0" stroke="#D94A67" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Golden inner light -->
+    <ellipse cx="0" cy="-24" rx="76" ry="22" fill="#FFF6B3"/>
+    <!-- Box body -->
+    <rect x="-92" y="-24" width="184" height="96" rx="18" fill="#FF6B81" stroke="#D94A67" stroke-width="4"/>
+    <!-- Yellow ribbon -->
+    <rect x="-18" y="-24" width="36" height="96" fill="#FFD65C"/>
+    <rect x="-92" y="12" width="184" height="22" fill="#FFD65C"/>
+    <circle cx="0" cy="23" r="16" fill="#FFF0A8" stroke="#E59B14" stroke-width="3"/>
+  </g>
+
+  <!-- Strawberry Bear Tuantuan on Left looking excitedly -->
+  <g transform="translate(205, 405)" filter="url(#ds)">
+    <ellipse cx="0" cy="55" rx="56" ry="52" fill="url(#bearGrad)"/>
+    <circle cx="-48" cy="-42" r="22" fill="url(#bearGrad)"/>
+    <circle cx="48" cy="-42" r="22" fill="url(#bearGrad)"/>
+    <ellipse cx="0" cy="-6" rx="64" ry="54" fill="url(#bearGrad)"/>
+    <ellipse cx="10" cy="8" rx="26" ry="19" fill="#FFF2DC"/>
+    <ellipse cx="14" cy="1" rx="8" ry="6" fill="#4E2D1B"/>
+    <path d="M4 11 Q14 22 24 11" fill="#C94557" stroke="#4E2D1B" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="-14" cy="-8" r="8" fill="#2E1B12"/><circle cx="-16" cy="-10" r="3" fill="#FFF"/>
+    <circle cx="32" cy="-8" r="8" fill="#2E1B12"/><circle cx="30" cy="-10" r="3" fill="#FFF"/>
+    <ellipse cx="-28" cy="6" rx="10" ry="6" fill="#FF8C9B" opacity="0.55"/>
+    <!-- Strawberry hat -->
+    <path d="M-62 -22 C-58 -78 -24 -94 0 -94 C24 -94 58 -78 62 -22 Q0 -40 -62 -22 Z" fill="#EC5363"/>
+    <path d="M-66 -22 Q0 -44 66 -22 Q66 -10 56 -10 Q0 -30 -56 -10 Q-66 -10 -66 -22 Z" fill="#F46C7A"/>
+    <circle cx="-26" cy="-54" r="4" fill="#FFE675"/><circle cx="0" cy="-62" r="4" fill="#FFE675"/><circle cx="28" cy="-52" r="4" fill="#FFE675"/>
+    <path d="M-24 -90 Q0 -106 24 -90 Q0 -80 -24 -90 Z" fill="#7AC752"/>
+    <!-- Cream scarf -->
+    <rect x="-46" y="34" width="92" height="22" rx="11" fill="#FFF6E5" stroke="#DFCBB0" stroke-width="2"/>
+    <ellipse cx="52" cy="48" rx="22" ry="15" fill="url(#bearGrad)" transform="rotate(-20 52 48)"/>
+  </g>
+
+  <!-- Marshmallow Bunny Tangtang on Right looking excitedly -->
+  <g transform="translate(580, 420)" filter="url(#ds)">
+    <!-- Floppy bunny ears -->
+    <ellipse cx="-48" cy="-18" rx="18" ry="48" fill="#FFFFFF" stroke="#E8E2DC" stroke-width="3" transform="rotate(24 -48 -18)"/>
+    <ellipse cx="-48" cy="-16" rx="9" ry="32" fill="#FFC5D3" transform="rotate(24 -48 -16)"/>
+    <ellipse cx="48" cy="-18" rx="18" ry="48" fill="#FFFFFF" stroke="#E8E2DC" stroke-width="3" transform="rotate(-24 48 -18)"/>
+    <ellipse cx="48" cy="-16" rx="9" ry="32" fill="#FFC5D3" transform="rotate(-24 48 -16)"/>
+    <!-- Body & Head -->
+    <ellipse cx="0" cy="48" rx="48" ry="44" fill="#FFFFFF" stroke="#EFE8E1" stroke-width="3"/>
+    <ellipse cx="0" cy="-14" rx="56" ry="48" fill="#FFFFFF" stroke="#EFE8E1" stroke-width="3"/>
+    <!-- Sky-blue bow -->
+    <g transform="translate(26, -54) rotate(18)">
+      <ellipse cx="-14" cy="0" rx="14" ry="10" fill="#6BC0FF" stroke="#429CE0" stroke-width="2"/>
+      <ellipse cx="14" cy="0" rx="14" ry="10" fill="#6BC0FF" stroke="#429CE0" stroke-width="2"/>
+      <circle cx="0" cy="0" r="6" fill="#99D6FF" stroke="#429CE0" stroke-width="2"/>
+    </g>
+    <!-- Cute face -->
+    <circle cx="-20" cy="-16" r="7.5" fill="#3B251B"/><circle cx="-22" cy="-18" r="2.6" fill="#FFF"/>
+    <circle cx="14" cy="-16" r="7.5" fill="#3B251B"/><circle cx="12" cy="-18" r="2.6" fill="#FFF"/>
+    <ellipse cx="-3" cy="-6" rx="5" ry="3.5" fill="#FF9EB5"/>
+    <path d="M-11 0 Q-3 7 5 0" fill="none" stroke="#6B4A3E" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="-34" cy="-4" rx="9" ry="5" fill="#FFB3C6" opacity="0.6"/>
+    <ellipse cx="26" cy="-4" rx="9" ry="5" fill="#FFB3C6" opacity="0.6"/>
+  </g>
+</svg>

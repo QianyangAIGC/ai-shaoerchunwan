@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <linearGradient id="claySky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D9F1FF"/>
+      <stop offset="58%" stop-color="#FFF5DF"/>
+      <stop offset="100%" stop-color="#FFE6C7"/>
+    </linearGradient>
+    <radialGradient id="clayFur" cx="38%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#E7B781"/>
+      <stop offset="65%" stop-color="#C98D56"/>
+      <stop offset="100%" stop-color="#A66B3B"/>
+    </radialGradient>
+    <radialGradient id="clayHat" cx="38%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#FF7F8A"/>
+      <stop offset="62%" stop-color="#E54D5D"/>
+      <stop offset="100%" stop-color="#BA3040"/>
+    </radialGradient>
+    <radialGradient id="clayScarf" cx="40%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FFFDF8"/>
+      <stop offset="70%" stop-color="#F0E2CC"/>
+      <stop offset="100%" stop-color="#D7C3A5"/>
+    </radialGradient>
+    <radialGradient id="clayStar" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FFF6A8"/>
+      <stop offset="55%" stop-color="#FFD045"/>
+      <stop offset="100%" stop-color="#E89E15"/>
+    </radialGradient>
+    <radialGradient id="clayCloud" cx="40%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="75%" stop-color="#F1F6FA"/>
+      <stop offset="100%" stop-color="#D7E6F2"/>
+    </radialGradient>
+    <radialGradient id="clayHill" cx="50%" cy="25%" r="75%">
+      <stop offset="0%" stop-color="#BCE89C"/>
+      <stop offset="70%" stop-color="#92CE73"/>
+      <stop offset="100%" stop-color="#6FAD54"/>
+    </radialGradient>
+    <filter id="clayShadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#7B5030" flood-opacity="0.22"/>
+    </filter>
+    <filter id="softGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Tabletop diorama background -->
+  <rect width="600" height="600" fill="url(#claySky)"/>
+
+  <!-- Sculpted polymer clay clouds -->
+  <g filter="url(#clayShadow)">
+    <g fill="url(#clayCloud)">
+      <circle cx="115" cy="115" r="42"/>
+      <circle cx="155" cy="100" r="48"/>
+      <circle cx="198" cy="118" r="36"/>
+      <ellipse cx="155" cy="130" rx="76" ry="26"/>
+    </g>
+    <g fill="url(#clayCloud)" transform="translate(310, 28) scale(0.86)">
+      <circle cx="115" cy="115" r="42"/>
+      <circle cx="155" cy="100" r="48"/>
+      <circle cx="198" cy="118" r="36"/>
+      <ellipse cx="155" cy="130" rx="76" ry="26"/>
+    </g>
+  </g>
+
+  <!-- Clay rainbow arch -->
+  <g fill="none" stroke-linecap="round" opacity="0.72">
+    <path d="M55 445 A245 245 0 0 1 545 445" stroke="#FF9AA8" stroke-width="22"/>
+    <path d="M77 445 A223 223 0 0 1 523 445" stroke="#FFD97D" stroke-width="22"/>
+    <path d="M99 445 A201 201 0 0 1 501 445" stroke="#9EE8D8" stroke-width="22"/>
+  </g>
+
+  <!-- Miniature clay hills & flowers -->
+  <ellipse cx="140" cy="540" rx="220" ry="115" fill="url(#clayHill)" filter="url(#clayShadow)"/>
+  <ellipse cx="470" cy="545" rx="235" ry="120" fill="#A5DA83" filter="url(#clayShadow)"/>
+  <ellipse cx="300" cy="565" rx="340" ry="100" fill="url(#clayHill)"/>
+
+  <!-- Little polymer clay flowers -->
+  <g filter="url(#clayShadow)">
+    <g transform="translate(95, 488)">
+      <circle cx="0" cy="-14" r="10" fill="#FFB3C6"/>
+      <circle cx="13" cy="-4" r="10" fill="#FFB3C6"/>
+      <circle cx="8" cy="11" r="10" fill="#FFB3C6"/>
+      <circle cx="-8" cy="11" r="10" fill="#FFB3C6"/>
+      <circle cx="-13" cy="-4" r="10" fill="#FFB3C6"/>
+      <circle cx="0" cy="0" r="8" fill="#FFE066"/>
+    </g>
+    <g transform="translate(505, 495) scale(0.9)">
+      <circle cx="0" cy="-14" r="10" fill="#A2DBFF"/>
+      <circle cx="13" cy="-4" r="10" fill="#A2DBFF"/>
+      <circle cx="8" cy="11" r="10" fill="#A2DBFF"/>
+      <circle cx="-8" cy="11" r="10" fill="#A2DBFF"/>
+      <circle cx="-13" cy="-4" r="10" fill="#A2DBFF"/>
+      <circle cx="0" cy="0" r="8" fill="#FFE066"/>
+    </g>
+  </g>
+
+  <!-- Ground contact shadow -->
+  <ellipse cx="300" cy="522" rx="135" ry="26" fill="#5A8B42" opacity="0.35"/>
+
+  <!-- CLAY STRAWBERRY BEAR TUANTUAN -->
+  <g filter="url(#clayShadow)">
+    <!-- Chunky clay body -->
+    <ellipse cx="300" cy="410" rx="95" ry="96" fill="url(#clayFur)"/>
+    <ellipse cx="300" cy="418" rx="56" ry="60" fill="#F2D1A6" opacity="0.78"/>
+    <!-- Highlight sheen for sculpted polymer clay feel -->
+    <ellipse cx="265" cy="378" rx="16" ry="28" fill="#FFF7EB" opacity="0.24" transform="rotate(-15 265 378)"/>
+
+    <!-- Chunky sitting clay legs -->
+    <ellipse cx="222" cy="480" rx="44" ry="38" fill="url(#clayFur)" transform="rotate(-18 222 480)"/>
+    <ellipse cx="218" cy="484" rx="25" ry="22" fill="#E8C296" transform="rotate(-18 218 484)"/>
+    <circle cx="204" cy="472" r="5" fill="#9E6235"/>
+    <circle cx="216" cy="466" r="5.5" fill="#9E6235"/>
+    <circle cx="229" cy="470" r="5" fill="#9E6235"/>
+    <ellipse cx="218" cy="488" rx="12" ry="9" fill="#9E6235"/>
+
+    <ellipse cx="378" cy="480" rx="44" ry="38" fill="url(#clayFur)" transform="rotate(18 378 480)"/>
+    <ellipse cx="382" cy="484" rx="25" ry="22" fill="#E8C296" transform="rotate(18 382 484)"/>
+    <circle cx="371" cy="470" r="5" fill="#9E6235"/>
+    <circle cx="384" cy="466" r="5.5" fill="#9E6235"/>
+    <circle cx="396" cy="472" r="5" fill="#9E6235"/>
+    <ellipse cx="382" cy="488" rx="12" ry="9" fill="#9E6235"/>
+
+    <!-- Ears -->
+    <circle cx="202" cy="186" r="38" fill="url(#clayFur)"/>
+    <circle cx="204" cy="188" r="22" fill="#E9BD90"/>
+    <circle cx="398" cy="186" r="38" fill="url(#clayFur)"/>
+    <circle cx="396" cy="188" r="22" fill="#E9BD90"/>
+
+    <!-- Head -->
+    <ellipse cx="300" cy="264" rx="112" ry="98" fill="url(#clayFur)"/>
+    <!-- Clay specular highlight on forehead -->
+    <ellipse cx="255" cy="222" rx="24" ry="12" fill="#FFF6E8" opacity="0.25" transform="rotate(-20 255 222)"/>
+
+    <!-- Cream snout -->
+    <ellipse cx="300" cy="288" rx="44" ry="33" fill="#FFF3E0"/>
+    <!-- Chocolate clay nose -->
+    <ellipse cx="300" cy="276" rx="15" ry="11" fill="#522F1C"/>
+    <ellipse cx="295" cy="273" rx="5" ry="3" fill="#FFFFFF" opacity="0.55"/>
+    <!-- Happy smile -->
+    <path d="M282 292 Q300 314 318 292" fill="#B83B4A" stroke="#522F1C" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M291 301 Q300 307 309 301" fill="#FF8C9B"/>
+
+    <!-- Glossy clay bead eyes -->
+    <circle cx="252" cy="262" r="14" fill="#2E1B12"/>
+    <circle cx="247" cy="257" r="5" fill="#FFFFFF"/>
+    <circle cx="256" cy="267" r="2.5" fill="#FFFFFF" opacity="0.7"/>
+    <circle cx="348" cy="262" r="14" fill="#2E1B12"/>
+    <circle cx="343" cy="257" r="5" fill="#FFFFFF"/>
+    <circle cx="352" cy="267" r="2.5" fill="#FFFFFF" opacity="0.7"/>
+
+    <!-- Rosy clay cheeks -->
+    <ellipse cx="226" cy="285" rx="18" ry="11" fill="#FF8C9B" opacity="0.52"/>
+    <ellipse cx="374" cy="285" rx="18" ry="11" fill="#FF8C9B" opacity="0.52"/>
+
+    <!-- Clay Strawberry Hat -->
+    <path d="M186 226 C188 134 242 104 300 104 C358 104 412 134 414 226 C375 202 225 202 186 226 Z" fill="url(#clayHat)"/>
+    <!-- Thick rolled clay hat brim -->
+    <path d="M178 228 Q300 190 422 228 Q426 248 408 248 Q300 212 192 248 Q174 248 178 228 Z" fill="#F05968"/>
+    <!-- Clay hat specular reflection -->
+    <ellipse cx="255" cy="145" rx="28" ry="11" fill="#FFB8C0" opacity="0.45" transform="rotate(-18 255 145)"/>
+    <!-- Sculpted yellow strawberry seeds -->
+    <g fill="#FFE675">
+      <ellipse cx="236" cy="176" rx="5.5" ry="9" transform="rotate(-18 236 176)"/>
+      <ellipse cx="272" cy="158" rx="5.5" ry="9" transform="rotate(-8 272 158)"/>
+      <ellipse cx="305" cy="174" rx="5.5" ry="9"/>
+      <ellipse cx="342" cy="158" rx="5.5" ry="9" transform="rotate(10 342 158)"/>
+      <ellipse cx="372" cy="180" rx="5.5" ry="9" transform="rotate(18 372 180)"/>
+      <ellipse cx="264" cy="196" rx="5" ry="8" transform="rotate(-10 264 196)"/>
+      <ellipse cx="336" cy="196" rx="5" ry="8" transform="rotate(10 336 196)"/>
+    </g>
+    <!-- Green clay leafy stem -->
+    <g fill="#73BC4E" stroke="#4D8A31" stroke-width="2">
+      <ellipse cx="270" cy="114" rx="24" ry="10" transform="rotate(-18 270 114)"/>
+      <ellipse cx="330" cy="114" rx="24" ry="10" transform="rotate(18 330 114)"/>
+      <ellipse cx="300" cy="118" rx="18" ry="11"/>
+      <path d="M294 114 Q292 84 306 76 Q314 78 308 114 Z" fill="#88D15F"/>
+    </g>
+
+    <!-- Chunky Clay Cream Scarf -->
+    <rect x="218" y="334" width="164" height="36" rx="18" fill="url(#clayScarf)"/>
+    <rect x="242" y="352" width="38" height="66" rx="14" fill="url(#clayScarf)"/>
+    <path d="M242 356 Q300 374 358 356" fill="none" stroke="#E0CEB3" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Chunky clay paws holding a glowing clay star -->
+    <ellipse cx="238" cy="404" rx="34" ry="26" fill="url(#clayFur)" transform="rotate(24 238 404)"/>
+    <ellipse cx="362" cy="404" rx="34" ry="26" fill="url(#clayFur)" transform="rotate(-24 362 404)"/>
+
+    <!-- Chunky Yellow Clay Star -->
+    <g filter="url(#softGlow)" transform="translate(300, 405)">
+      <path d="M0 -50 L15 -17 L51 -12 L24 13 L31 48 L0 31 L-31 48 L-24 13 L-51 -12 L-15 -17 Z"
+            fill="url(#clayStar)" stroke="#FFF4B0" stroke-width="4" stroke-linejoin="round"/>
+      <ellipse cx="-12" cy="-12" rx="10" ry="6" fill="#FFFFFF" opacity="0.55" transform="rotate(-25 -12 -12)"/>
+    </g>
+  </g>
+</svg>
