@@ -17,6 +17,7 @@ window.DEFAULT_COURSEWARE_DATA = {
     { id: 'home', iconKey: 'home', label: '封面', target: 'home', action: 'view', visible: true },
     { id: 'warmup', iconKey: 'rainbow', label: '热身玩具', target: 'warmup', action: 'view', visible: true },
     { id: 'journey', iconKey: 'map', label: '6步闯关', target: 'stage', action: 'view', visible: true },
+    { id: 'anim', iconKey: 'film', label: '动画剧场', target: './animation-steps.html', action: 'link', visible: true },
     { id: 'styles', iconKey: 'dress', label: '画风衣橱', target: '2', action: 'step', visible: false },
     { id: 'lego', iconKey: 'lego', label: '魔法积木', target: '3', action: 'step', visible: false },
     { id: 'print', iconKey: 'print', label: '打印物料', target: './print.html', action: 'link', visible: true },
@@ -32,12 +33,14 @@ window.DEFAULT_COURSEWARE_DATA = {
     subtitle: '不用识字、不用懂电脑！点一点大图、听点点讲故事，像搭乐高一样 6 步变出会动会说话的小动画！',
     ctaPrimary: '马上开始 6 关大冒险',
     ctaSpeak: '点点欢迎你（语音听故事）',
-    welcomeSpeech: '欢迎来到魔法小导演AI动画游乐园！我是住在电脑里的云朵魔法小画师点点。今天只要你像搭乐高一样告诉我你的奇思妙想，我挥挥彩虹画笔，就能帮你变出一部会动、会说话的可爱动画片哦！'
+    welcomeSpeech: '欢迎来到魔法小导演AI动画游乐园！我是住在电脑里的云朵魔法小画师点点。今天只要你像搭乐高一样告诉我你的奇思妙想，我挥挥彩虹画笔，就能帮你变出一部会动、会说话的可爱动画片哦！',
+    welcomeAudio: ''
   },
 
   warmup: {
     heading: '课前热身：认识小伙伴 + 两个 30 秒小魔术！',
     speech: '来认识三位好朋友吧！第一位是云朵小画师点点，他画画飞快，但需要你把话说清楚。第二位是戴红草莓毛线帽的小熊团团。第三位是棉花糖小兔糖糖！先玩下面的手翻书魔术，看看动画片是怎么活过来的吧！',
+    audio: '',
     mascots: [
       {
         id: 'diandian',
@@ -45,7 +48,8 @@ window.DEFAULT_COURSEWARE_DATA = {
         avatar: './assets/images/avatar-diandian.jpg',
         name: 'AI 小精灵“点点”',
         role: '魔法画笔小帮手',
-        bio: '软绵绵的云朵小精灵，画画快如闪电！小缺点是猜不到你的心思，只要你说清楚，他什么都变得出来！'
+        bio: '软绵绵的云朵小精灵，画画快如闪电！小缺点是猜不到你的心思，只要你说清楚，他什么都变得出来！',
+        audio: ''
       },
       {
         id: 'tuantuan',
@@ -53,7 +57,8 @@ window.DEFAULT_COURSEWARE_DATA = {
         avatar: './assets/images/style-3d-plush.jpg',
         name: '草莓小熊“团团”',
         role: '示范动画小主角',
-        bio: '戴着红草莓毛线帽、围着奶油色小围巾的胖胖小熊，今天他要带你拍《草莓小熊找星星》！'
+        bio: '戴着红草莓毛线帽、围着奶油色小围巾的胖胖小熊，今天他要带你拍《草莓小熊找星星》！',
+        audio: ''
       },
       {
         id: 'tangtang',
@@ -61,7 +66,8 @@ window.DEFAULT_COURSEWARE_DATA = {
         avatar: './assets/images/avatar-tangtang.jpg',
         name: '棉花糖小兔“糖糖”',
         role: '最棒好朋友 & 音乐小能手',
-        bio: '长着粉红垂耳朵的小白兔，喜欢和团团一起冒险、敲彩虹木琴，给动画片加上好听的音乐！'
+        bio: '长着粉红垂耳朵的小白兔，喜欢和团团一起冒险、敲彩虹木琴，给动画片加上好听的音乐！',
+        audio: ''
       }
     ],
     flipbook: {
@@ -97,6 +103,7 @@ window.DEFAULT_COURSEWARE_DATA = {
       badge: '第 1 关 · 想一个 3 句话的小故事',
       title: '魔法故事盒子：装满“三格小餐盘”！',
       speech: '第一关，魔法故事盒子！拍动画片不用写长长的作文，只要像幼儿园吃饭的三格小餐盘一样：第一格装谁在哪里遇见了啥，第二格装怎么一起去冒险，第三格装最后开心地庆祝！',
+      audio: '',
       image: './assets/images/01-step-story.svg',
       metaphorTag: '超级形象比喻',
       metaphorTitle: '故事就像幼儿园的“三格小餐盘” 🍱',
@@ -119,6 +126,7 @@ window.DEFAULT_COURSEWARE_DATA = {
       badge: '第 2 关 · 选魔法外套 & 主角变身照',
       title: '魔法换装衣橱：给动画片挑一件“魔法外套”！',
       speech: '第二关，魔法换装衣橱！同一只小熊，换上不同的魔法外套，就会变成毛绒玩具、暖暖水彩书、捏捏橡皮泥，或者蜡笔涂鸦！快来点点下面的四只小熊，挑你最想摸的一只吧！',
+      audio: '',
       image: './assets/images/02-step-style.jpg',
       metaphorTag: '超级形象比喻',
       metaphorTitle: '动画画风 = 给世界穿上不同玩具材质的“魔法外套” 🧥',
@@ -141,6 +149,7 @@ window.DEFAULT_COURSEWARE_DATA = {
       badge: '第 3 关 · 说话变画画（画出 3 张故事小画卡）',
       title: '彩虹魔法画笔：搭积木变出连环画卡片！',
       speech: '第三关，彩虹魔法画笔！点点的魔法画笔画啥啥就能变真！只要像搭乐高一样拼好魔法望远镜、主角是谁、在哪里、正在干嘛、还有画风外套，超美的故事小画卡立刻就变出来啦！',
+      audio: '',
       image: './assets/images/03-step-draw.svg',
       metaphorTag: '超级形象比喻',
       metaphorTitle: '搭魔法积木 + 举起“魔法望远镜” 🧱🔭',
@@ -165,6 +174,7 @@ window.DEFAULT_COURSEWARE_DATA = {
       badge: '第 4 关 · 让静止画卡活过来',
       title: '施展“动动魔法”：123，木头人不许不动啦！',
       speech: '第四关，施展动动魔法！把刚才画好的故事小画卡，放进点点的动动魔法框里，大喊一声一二三，木头人不许不动啦！记住一个小秘密：一次只变一个慢悠悠的小动作，主角才不会转晕哦！',
+      audio: '',
       image: './assets/images/04-step-animate.svg',
       metaphorTag: '超级形象比喻',
       metaphorTitle: '施展动动魔法 = 大喊“123，木头人不许不动啦！” 🪄',
@@ -187,6 +197,7 @@ window.DEFAULT_COURSEWARE_DATA = {
       badge: '第 5 关 · 亲子配音 + 音效 + 快乐音乐',
       title: '声音糖果屋：给静音动画撒三颗魔法糖！',
       speech: '第五关，欢迎来到声音糖果屋！动画片动起来啦，可现在像被按了静音键一样安安静静的。快来撒上三颗魔法声音糖：宝贝亲自念台词的说话糖、叮咚音效糖，还有小木琴音乐糖！',
+      audio: '',
       image: './assets/images/05-step-sound.svg',
       metaphorTag: '超级形象比喻',
       metaphorTitle: '给被按了“静音键”的动画片撒三颗声音糖果 🍭',
@@ -215,6 +226,7 @@ window.DEFAULT_COURSEWARE_DATA = {
       badge: '第 6 关 · 穿成动画项链 & 家庭首映颁奖',
       title: '穿珠子与家庭星光首映礼！',
       speech: '最后一关啦！穿珠子与家庭首映礼！把三段会动的小视频像彩色珠子一样按顺序穿成一条项链，贴上大导演的名字，拉上窗帘捧好爆米花，咱们的新动画大功告成、马上上映啦！',
+      audio: '',
       image: './assets/images/06-step-premiere.svg',
       metaphorTag: '超级形象比喻',
       metaphorTitle: '把视频连起来 = 用“魔法金丝线”把动画彩珠穿成项链 📿',
@@ -297,9 +309,9 @@ window.DEFAULT_COURSEWARE_DATA = {
         { label: '🫧 软绵绵招手（万能）', cls: 'anim-float', p: '可爱的小主角软绵绵地轻轻晃动，对着镜头开心地招手微笑，周围透明小泡泡和金色小星星慢慢往上飘，画面柔和流畅。' }
       ],
       voices: [
-        { role: '🐻 镜头 1 · 小熊惊喜地说', line: '“哇！迷路的小星星，别怕呀，我送你回家！”' },
-        { role: '🐰 镜头 2 · 小兔加油地说', line: '“一二一，一二一，踩着棉花糖云朵往上爬咯！”' },
-        { role: '🐻🐰 镜头 3 · 一起大喊', line: '“耶！再见啦小星星！金色星星雨真漂亮！”' }
+        { role: '🐻 镜头 1 · 小熊惊喜地说', line: '“哇！迷路的小星星，别怕呀，我送你回家！”', audio: '' },
+        { role: '🐰 镜头 2 · 小兔加油地说', line: '“一二一，一二一，踩着棉花糖云朵往上爬咯！”', audio: '' },
+        { role: '🐻🐰 镜头 3 · 一起大喊', line: '“耶！再见啦小星星！金色星星雨真漂亮！”', audio: '' }
       ],
       music: '一首给5岁小朋友听的超开心童话动画背景音乐，清脆可爱的小木琴、叮叮咚咚的八音盒、轻快活泼的小手鼓演奏，像草莓小熊在彩虹草地上蹦蹦跳跳，阳光治愈，纯音乐，不要歌词人声。',
       beads: ['遇见小星星 (5秒)', '爬云朵梯子 (5秒)', '星星雨欢呼 (5秒)']
@@ -327,9 +339,9 @@ window.DEFAULT_COURSEWARE_DATA = {
         { label: '🫧 软绵绵招手（万能）', cls: 'anim-float', p: '可爱的小恐龙摇着短尾巴对着镜头招手微笑，周围彩色透明泡泡慢悠悠飘浮，画面柔和流畅。' }
       ],
       voices: [
-        { role: '🦕 镜头 1 · 小恐龙哼着歌说', line: '“搅一搅，搅拌香喷喷的魔法大蛋糕！”' },
-        { role: '🫧 镜头 2 · 小恐龙惊讶大喊', line: '“阿嚏！呀，我的泡泡把蛋糕托飞起来啦！”' },
-        { role: '🎉 镜头 3 · 大家欢呼', line: '“耶！一起来抓彩虹泡泡、吃草莓蛋糕咯！”' }
+        { role: '🦕 镜头 1 · 小恐龙哼着歌说', line: '“搅一搅，搅拌香喷喷的魔法大蛋糕！”', audio: '' },
+        { role: '🫧 镜头 2 · 小恐龙惊讶大喊', line: '“阿嚏！呀，我的泡泡把蛋糕托飞起来啦！”', audio: '' },
+        { role: '🎉 镜头 3 · 大家欢呼', line: '“耶！一起来抓彩虹泡泡、吃草莓蛋糕咯！”', audio: '' }
       ],
       music: '一首给5岁小朋友听的超俏皮搞笑动画背景音乐，弹跳感十足的小木琴、可爱的泡泡叮咚音效、欢快的小手鼓节奏，像胖乎乎的小恐龙在甜品店跳舞，纯音乐，不要歌词人声。',
       beads: ['搅魔法蛋糕 (5秒)', '喷嚏吐泡泡 (5秒)', '蛋糕泡泡派对 (5秒)']
@@ -357,9 +369,9 @@ window.DEFAULT_COURSEWARE_DATA = {
         { label: '🫧 软绵绵招手（万能）', cls: 'anim-float', p: '太空小奶猫在梦幻星空里软绵绵地飘浮招手，周围金色小星星和彩色泡泡温柔闪烁。' }
       ],
       voices: [
-        { role: '🐱 镜头 1 · 小猫咪倒计时', line: '“三、二、一，香蕉火箭发射咯！”' },
-        { role: '🚀 镜头 2 · 小猫咪哇地叫', line: '“嗖——快看，月亮好像一块大奶酪呀！”' },
-        { role: '🚩 镜头 3 · 小猫咪挥手喊', line: '“耶！小鱼干小红旗插好啦，地球朋友你好！”' }
+        { role: '🐱 镜头 1 · 小猫咪倒计时', line: '“三、二、一，香蕉火箭发射咯！”', audio: '' },
+        { role: '🚀 镜头 2 · 小猫咪哇地叫', line: '“嗖——快看，月亮好像一块大奶酪呀！”', audio: '' },
+        { role: '🚩 镜头 3 · 小猫咪挥手喊', line: '“耶！小鱼干小红旗插好啦，地球朋友你好！”', audio: '' }
       ],
       music: '一首给6岁小朋友听的梦幻欢快太空童话背景音乐，清脆闪亮的八音盒、叮咚电子琴音和轻快节奏，像小猫咪坐着香蕉火箭在星星之间快乐飞翔，纯音乐，不要歌词人声。',
       beads: ['香蕉火箭发射 (5秒)', '飞向奶酪月亮 (5秒)', '插小鱼干红旗 (5秒)']
@@ -387,9 +399,9 @@ window.DEFAULT_COURSEWARE_DATA = {
         { label: '🫧 软绵绵招手（万能）', cls: 'anim-float', p: '粉红小章鱼在清澈海水中软绵绵地轻轻摆动触手招手微笑，透明小泡泡咕噜噜往上升。' }
       ],
       voices: [
-        { role: '🐙 镜头 1 · 小章鱼开心巡逻', line: '“呜哇呜哇！海底章鱼消防车出发巡逻咯！”' },
-        { role: '🐢 镜头 2 · 小章鱼温柔帮忙', line: '“小海龟别怕，气泡梯子马上来救你啦！”' },
-        { role: '🌊 镜头 3 · 大家欢呼', line: '“耶！谢谢你的海星小红花，喷彩虹水花庆祝咯！”' }
+        { role: '🐙 镜头 1 · 小章鱼开心巡逻', line: '“呜哇呜哇！海底章鱼消防车出发巡逻咯！”', audio: '' },
+        { role: '🐢 镜头 2 · 小章鱼温柔帮忙', line: '“小海龟别怕，气泡梯子马上来救你啦！”', audio: '' },
+        { role: '🌊 镜头 3 · 大家欢呼', line: '“耶！谢谢你的海星小红花，喷彩虹水花庆祝咯！”', audio: '' }
       ],
       music: '一首给5岁小朋友听的清澈欢快海洋童话背景音乐，叮咚可爱的小木琴、水滴泡泡般清脆的八音盒和轻快节奏，像小章鱼在五彩珊瑚海底快乐巡逻，纯音乐，不要歌词人声。',
       beads: ['珊瑚公路巡逻 (5秒)', '气泡梯救海龟 (5秒)', '彩虹水花庆祝 (5秒)']

@@ -1,0 +1,2 @@
+# 放置导出到 Coze 静态站点时使用的自定义本地音频（如 stage1.mp3 / bear-hello.mp3）
+# 并在网页编辑器“上传语音”弹窗中填入相对路径：./assets/audio/文件名.mp3

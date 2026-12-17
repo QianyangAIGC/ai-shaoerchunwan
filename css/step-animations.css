@@ -1,0 +1,339 @@
+/* ============================================================================
+ * 《魔法小导演》6 步插画级网页代码动画样式表
+ * ============================================================================ */
+
+.step-anim-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: inherit;
+  background: linear-gradient(180deg, #FFFDF7 0%, #FFF4E6 100%);
+  cursor: pointer;
+  user-select: none;
+}
+
+.step-anim-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.step-anim-stage.is-compact .sa-hide-compact {
+  display: none;
+}
+
+/* Interactive Click Burst Ring */
+.sa-burst-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.step-anim-stage.bursting .sa-burst-layer {
+  animation: saBurstFade 0.75s ease-out forwards;
+}
+
+.step-anim-stage.bursting .step-anim-svg {
+  animation: saStagePop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes saStagePop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.03); }
+  100% { transform: scale(1); }
+}
+
+@keyframes saBurstFade {
+  0% { opacity: 0; transform: scale(0.7); }
+  25% { opacity: 1; transform: scale(1.04); }
+  100% { opacity: 0; transform: scale(1.22); }
+}
+
+/* Common Ambient Animations */
+.sa-twinkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: saTwinkle 2.2s ease-in-out infinite;
+}
+.sa-twinkle.d2 { animation-delay: 0.7s; }
+.sa-twinkle.d3 { animation-delay: 1.3s; }
+
+@keyframes saTwinkle {
+  0%, 100% { transform: scale(0.85) rotate(0deg); opacity: 0.65; }
+  50% { transform: scale(1.18) rotate(14deg); opacity: 1; }
+}
+
+.sa-float-slow {
+  animation: saFloatSlow 3.4s ease-in-out infinite;
+}
+.sa-float-slow.d2 { animation-delay: 1.1s; }
+
+@keyframes saFloatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-7px); }
+}
+
+/* ==================== STEP 1: MAGIC STORY GIFT BOX + 3 BENTO PLATES ==================== */
+.sa1-lid {
+  transform-box: fill-box;
+  transform-origin: 18% 92%;
+  animation: sa1LidOpen 6.4s cubic-bezier(0.34, 1.45, 0.64, 1) infinite;
+}
+@keyframes sa1LidOpen {
+  0%, 8% { transform: rotate(0deg) translateY(0); }
+  20%, 86% { transform: rotate(-28deg) translateY(-10px); }
+  96%, 100% { transform: rotate(0deg) translateY(0); }
+}
+
+.sa1-plate {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+}
+.sa1-p1 { animation: sa1PlateIn1 6.4s cubic-bezier(0.22, 1.25, 0.36, 1) infinite; }
+.sa1-p2 { animation: sa1PlateIn2 6.4s cubic-bezier(0.22, 1.25, 0.36, 1) infinite; }
+.sa1-p3 { animation: sa1PlateIn3 6.4s cubic-bezier(0.22, 1.25, 0.36, 1) infinite; }
+
+@keyframes sa1PlateIn1 {
+  0%, 14% { opacity: 0; transform: translate(110px, 90px) scale(0.45); }
+  28%, 86% { opacity: 1; transform: translate(0px, 0px) scale(1); }
+  95%, 100% { opacity: 0; transform: translate(0px, -12px) scale(0.85); }
+}
+@keyframes sa1PlateIn2 {
+  0%, 26% { opacity: 0; transform: translate(0px, 110px) scale(0.45); }
+  40%, 86% { opacity: 1; transform: translate(0px, 0px) scale(1); }
+  95%, 100% { opacity: 0; transform: translate(0px, -12px) scale(0.85); }
+}
+@keyframes sa1PlateIn3 {
+  0%, 38% { opacity: 0; transform: translate(-110px, 90px) scale(0.45); }
+  52%, 86% { opacity: 1; transform: translate(0px, 0px) scale(1); }
+  95%, 100% { opacity: 0; transform: translate(0px, -12px) scale(0.85); }
+}
+
+.sa1-star-drop {
+  animation: sa1StarRain 2.8s ease-in-out infinite;
+}
+@keyframes sa1StarRain {
+  0% { transform: translateY(-6px); opacity: 0.7; }
+  50% { transform: translateY(6px); opacity: 1; }
+  100% { transform: translateY(-6px); opacity: 0.7; }
+}
+
+/* ==================== STEP 2: STYLE WARDROBE + MAGIC MIRROR SWEEP ==================== */
+.sa2-coat { opacity: 0; }
+.sa2-c1 { animation: sa2Coat1 8s ease-in-out infinite; }
+.sa2-c2 { animation: sa2Coat2 8s ease-in-out infinite; }
+.sa2-c3 { animation: sa2Coat3 8s ease-in-out infinite; }
+.sa2-c4 { animation: sa2Coat4 8s ease-in-out infinite; }
+
+@keyframes sa2Coat1 { 0%, 22%, 97%, 100% { opacity: 1; } 26%, 95% { opacity: 0; } }
+@keyframes sa2Coat2 { 0%, 22% { opacity: 0; } 26%, 47% { opacity: 1; } 51%, 100% { opacity: 0; } }
+@keyframes sa2Coat3 { 0%, 47% { opacity: 0; } 51%, 72% { opacity: 1; } 76%, 100% { opacity: 0; } }
+@keyframes sa2Coat4 { 0%, 72% { opacity: 0; } 76%, 96% { opacity: 1; } 99%, 100% { opacity: 0; } }
+
+.sa2-ring-sweep {
+  animation: sa2MirrorSweep 2s ease-in-out infinite;
+}
+@keyframes sa2MirrorSweep {
+  0% { transform: translateY(95px); opacity: 0; }
+  20% { opacity: 0.95; }
+  80% { opacity: 0.95; }
+  100% { transform: translateY(-120px); opacity: 0; }
+}
+
+.sa2-id-tag {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sa2TagBob 2.6s ease-in-out infinite;
+}
+.sa2-id-tag.t2 { animation-delay: 0.45s; }
+.sa2-id-tag.t3 { animation-delay: 0.9s; }
+@keyframes sa2TagBob {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-6px) scale(1.04); }
+}
+
+/* ==================== STEP 3: LEGO BLOCKS SNAP -> PAINTER -> 3 CARDS ==================== */
+.sa3-lego-l {
+  animation: sa3SnapL 6.6s cubic-bezier(0.22, 1.28, 0.36, 1) infinite;
+}
+.sa3-lego-r {
+  animation: sa3SnapR 6.6s cubic-bezier(0.22, 1.28, 0.36, 1) infinite;
+}
+@keyframes sa3SnapL {
+  0%, 6% { transform: translateX(-60px); opacity: 0.4; }
+  20%, 86% { transform: translateX(0px); opacity: 1; }
+  96%, 100% { transform: translateX(-60px); opacity: 0.4; }
+}
+@keyframes sa3SnapR {
+  0%, 6% { transform: translateX(60px); opacity: 0.4; }
+  20%, 86% { transform: translateX(0px); opacity: 1; }
+  96%, 100% { transform: translateX(60px); opacity: 0.4; }
+}
+
+.sa3-painter {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sa3BrushWave 2.4s ease-in-out infinite;
+}
+@keyframes sa3BrushWave {
+  0%, 100% { transform: translateY(0px) rotate(-3deg); }
+  50% { transform: translateY(-8px) rotate(4deg); }
+}
+
+.sa3-card {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+}
+.sa3-card.c1 { animation: sa3Card1 6.6s cubic-bezier(0.22, 1.25, 0.36, 1) infinite; }
+.sa3-card.c2 { animation: sa3Card2 6.6s cubic-bezier(0.22, 1.25, 0.36, 1) infinite; }
+.sa3-card.c3 { animation: sa3Card3 6.6s cubic-bezier(0.22, 1.25, 0.36, 1) infinite; }
+
+@keyframes sa3Card1 {
+  0%, 22% { opacity: 0; transform: translateY(45px) scale(0.65) rotate(-8deg); }
+  34%, 88% { opacity: 1; transform: translateY(0) scale(1) rotate(-3deg); }
+  96%, 100% { opacity: 0; transform: translateY(-10px) scale(0.85); }
+}
+@keyframes sa3Card2 {
+  0%, 34% { opacity: 0; transform: translateY(45px) scale(0.65); }
+  46%, 88% { opacity: 1; transform: translateY(-6px) scale(1.03); }
+  96%, 100% { opacity: 0; transform: translateY(-10px) scale(0.85); }
+}
+@keyframes sa3Card3 {
+  0%, 46% { opacity: 0; transform: translateY(45px) scale(0.65) rotate(8deg); }
+  58%, 88% { opacity: 1; transform: translateY(0) scale(1) rotate(3deg); }
+  96%, 100% { opacity: 0; transform: translateY(-10px) scale(0.85); }
+}
+
+/* ==================== STEP 4: MAGIC WAND MAKES STATIC CARD ALIVE ==================== */
+.sa4-wand {
+  transform-box: fill-box;
+  transform-origin: bottom left;
+  animation: sa4WandWave 2.8s ease-in-out infinite;
+}
+@keyframes sa4WandWave {
+  0%, 100% { transform: rotate(-10deg) translate(0px, 0px); }
+  50% { transform: rotate(12deg) translate(12px, -10px); }
+}
+
+.sa4-bear-live {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: sa4BearHop 1.35s ease-in-out infinite;
+}
+@keyframes sa4BearHop {
+  0%, 100% { transform: translateY(0px) scaleY(1); }
+  45% { transform: translateY(-18px) scaleY(1.04) rotate(2deg); }
+  65% { transform: translateY(2px) scaleY(0.95) scaleX(1.04); }
+}
+
+.sa4-star-live {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sa4StarOrb 2.2s ease-in-out infinite;
+}
+@keyframes sa4StarOrb {
+  0%, 100% { transform: translateY(0px) rotate(-6deg) scale(1); }
+  50% { transform: translateY(-14px) rotate(12deg) scale(1.12); }
+}
+
+/* ==================== STEP 5: XYLOPHONE BUNNY + SPEECH BUBBLES ==================== */
+.sa5-mallet-l {
+  transform-box: fill-box;
+  transform-origin: bottom left;
+  animation: sa5TapL 0.8s ease-in-out infinite;
+}
+.sa5-mallet-r {
+  transform-box: fill-box;
+  transform-origin: bottom right;
+  animation: sa5TapR 0.8s ease-in-out infinite;
+}
+@keyframes sa5TapL {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(18deg); }
+}
+@keyframes sa5TapR {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-18deg); }
+}
+
+.sa5-note {
+  animation: sa5NoteRise 2.4s ease-out infinite;
+}
+.sa5-note.n2 { animation-delay: 0.7s; }
+.sa5-note.n3 { animation-delay: 1.4s; }
+@keyframes sa5NoteRise {
+  0% { transform: translateY(14px) scale(0.7); opacity: 0; }
+  25% { opacity: 1; }
+  85% { opacity: 0.9; }
+  100% { transform: translateY(-38px) scale(1.12); opacity: 0; }
+}
+
+.sa5-wave-bar {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: sa5WavePulse 0.95s ease-in-out infinite;
+}
+.sa5-wave-bar.b2 { animation-delay: 0.15s; }
+.sa5-wave-bar.b3 { animation-delay: 0.3s; }
+.sa5-wave-bar.b4 { animation-delay: 0.45s; }
+.sa5-wave-bar.b5 { animation-delay: 0.6s; }
+@keyframes sa5WavePulse {
+  0%, 100% { transform: scaleY(0.45); }
+  50% { transform: scaleY(1.15); }
+}
+
+.sa5-bubble {
+  transform-box: fill-box;
+  transform-origin: bottom left;
+  animation: sa5BubblePop 3.2s ease-in-out infinite;
+}
+.sa5-bubble.b2 { animation-delay: 1.5s; transform-origin: bottom right; }
+@keyframes sa5BubblePop {
+  0%, 12% { transform: scale(0.86); opacity: 0.7; }
+  28%, 78% { transform: scale(1.03); opacity: 1; }
+  100% { transform: scale(0.86); opacity: 0.7; }
+}
+
+/* ==================== STEP 6: BEADS NECKLACE + CURTAINS + TROPHY ==================== */
+.sa6-curtain-l {
+  animation: sa6CurtainL 7s ease-in-out infinite;
+}
+.sa6-curtain-r {
+  animation: sa6CurtainR 7s ease-in-out infinite;
+}
+@keyframes sa6CurtainL {
+  0%, 12% { transform: translateX(0px); }
+  28%, 88% { transform: translateX(-88px); }
+  100% { transform: translateX(0px); }
+}
+@keyframes sa6CurtainR {
+  0%, 12% { transform: translateX(0px); }
+  28%, 88% { transform: translateX(88px); }
+  100% { transform: translateX(0px); }
+}
+
+.sa6-bead {
+  animation: sa6BeadSlide 7s cubic-bezier(0.22, 1.25, 0.36, 1) infinite;
+}
+.sa6-bead.b2 { animation-delay: 0.12s; }
+.sa6-bead.b3 { animation-delay: 0.24s; }
+.sa6-bead.b4 { animation-delay: 0.36s; }
+@keyframes sa6BeadSlide {
+  0%, 6% { transform: translateX(-28px); opacity: 0.4; }
+  22%, 86% { transform: translateX(0px); opacity: 1; }
+  100% { transform: translateX(-14px); opacity: 0.5; }
+}
+
+.sa6-trophy {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: sa6TrophyBounce 2.2s ease-in-out infinite;
+}
+@keyframes sa6TrophyBounce {
+  0%, 100% { transform: translateY(0px) rotate(-2deg); }
+  50% { transform: translateY(-9px) rotate(3deg); }
+}

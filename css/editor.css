@@ -450,3 +450,111 @@ body.drawer-open .mobile-menu-btn {
 }
 .upload-dropzone:hover { background: #EFE6FF; }
 .upload-dropzone input { display: none; }
+
+/* Inline Audio Replace Button & Modal / Drawer Controls */
+.audio-replace-btn {
+  display: none;
+  align-items: center;
+  gap: 4px;
+  background: #F4ECFF;
+  color: #56378A;
+  border: 1.5px solid #C8B0F5;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  font-family: var(--font-ui);
+  box-shadow: 0 2px 8px rgba(136, 84, 208, 0.16);
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.audio-replace-btn:hover { background: #8854D0; color: #fff; border-color: #6D3EB5; }
+body.edit-mode-active .audio-replace-btn { display: inline-flex; }
+
+.audio-status-pill {
+  background: #F6F0FF;
+  border: 1.5px solid #DECFFF;
+  color: #56378A;
+  border-radius: 12px;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 800;
+  margin-bottom: 10px;
+  text-align: center;
+}
+.audio-status-pill.custom {
+  background: #E7FCF7;
+  border-color: #8DECE0;
+  color: #09685C;
+}
+.audio-modal-player {
+  width: 100%;
+  margin-bottom: 12px;
+  display: none;
+}
+.audio-rec-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: #FFF6F8;
+  border: 1.5px solid #FFD0DC;
+  border-radius: 14px;
+  padding: 10px 12px;
+}
+.audio-rec-timer {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #8A4B58;
+}
+#btn-audio-record.recording {
+  background: #D92647;
+  animation: pulseRec 1s infinite;
+}
+@keyframes pulseRec {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(217, 38, 71, 0.45); }
+  50% { box-shadow: 0 0 0 7px rgba(217, 38, 71, 0); }
+}
+
+.ed-audio-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ed-audio-row {
+  background: #FAF7FF;
+  border: 1.5px solid #E8DCFC;
+  border-radius: 12px;
+  padding: 9px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.ed-audio-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 120px;
+  flex: 1;
+}
+.ed-audio-meta strong { font-size: 12.5px; color: var(--ink-main); }
+.ed-audio-badge {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #EFE7FA;
+  color: #6B5194;
+}
+.ed-audio-badge.custom {
+  background: #DDFBF5;
+  color: #096E61;
+}
+

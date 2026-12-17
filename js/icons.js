@@ -287,6 +287,35 @@
       <rect x="6" y="17" width="36" height="23" rx="6" fill="#C49CFF" ${S}/>
       <path d="M6 27 H42" ${S}/>
       <rect x="20" y="23" width="8" height="7" rx="2" fill="#FFE066" ${S}/>
+    </svg>`,
+
+    mic: `<svg viewBox="0 0 48 48" fill="none">
+      <rect x="17" y="7" width="14" height="21" rx="7" fill="#FF8599" ${S}/>
+      <path d="M19 14 H29 M19 19 H29" stroke="#FFF4F6" stroke-width="2" stroke-linecap="round"/>
+      <path d="M11 22 C11 29.5 16.8 35 24 35 C31.2 35 37 29.5 37 22" ${S}/>
+      <path d="M24 35 V41 M17 41 H31" ${S}/>
+      <circle cx="38" cy="11" r="2.2" fill="#FFE066"/>
+    </svg>`,
+
+    play: `<svg viewBox="0 0 48 48" fill="none">
+      <circle cx="24" cy="24" r="18" fill="#FF7D91" ${S}/>
+      <path d="M19.5 15.5 L34 24 L19.5 32.5 Z" fill="#FFF8E7" ${S}/>
+      <ellipse cx="17" cy="14" rx="4" ry="2" transform="rotate(-25 17 14)" fill="#FFFFFF" opacity="0.6"/>
+    </svg>`,
+
+    pause: `<svg viewBox="0 0 48 48" fill="none">
+      <circle cx="24" cy="24" r="18" fill="#FFD97D" ${S}/>
+      <rect x="16.5" y="15.5" width="5.5" height="17" rx="2.5" fill="#4E342E"/>
+      <rect x="26" y="15.5" width="5.5" height="17" rx="2.5" fill="#4E342E"/>
+      <ellipse cx="17" cy="13.5" rx="4" ry="1.8" transform="rotate(-25 17 13.5)" fill="#FFFFFF" opacity="0.65"/>
+    </svg>`,
+
+    film: `<svg viewBox="0 0 48 48" fill="none">
+      <rect x="7" y="11" width="34" height="26" rx="6" fill="#9EE8FF" ${S}/>
+      <rect x="13" y="15" width="22" height="18" rx="3" fill="#FFF9E6" ${S}/>
+      <path d="M21 19.5 L29.5 24 L21 28.5 Z" fill="#FF6B81" stroke="#4E342E" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="10" cy="17" r="1.5" fill="#4E342E"/><circle cx="10" cy="24" r="1.5" fill="#4E342E"/><circle cx="10" cy="31" r="1.5" fill="#4E342E"/>
+      <circle cx="38" cy="17" r="1.5" fill="#4E342E"/><circle cx="38" cy="24" r="1.5" fill="#4E342E"/><circle cx="38" cy="31" r="1.5" fill="#4E342E"/>
     </svg>`
   };
 

@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.loli.net" crossorigin />
   <link rel="stylesheet" href="https://fonts.loli.net/css2?family=Fredoka:wght@500;600;700&family=ZCOOL+KuaiLe&display=swap" />
   <link rel="stylesheet" href="./css/main.css" />
+  <link rel="stylesheet" href="./css/step-animations.css" />
   <link rel="stylesheet" href="./css/editor.css" />
 </head>
 <body>
@@ -74,11 +75,52 @@
     </div>
   </div>
 
+  <!-- Audio Upload / Voice Recording / URL Replacement Modal -->
+  <div class="img-modal-backdrop" id="audio-editor-modal" onclick="if(event.target === this) window.CoursewareEditor.closeAudioModal()">
+    <div class="img-modal">
+      <div class="img-modal-head">
+        <h3 style="font-size:18px;font-weight:900;display:flex;align-items:center;gap:8px;"><span data-static-ic="mic" data-sz="k-md"></span><span id="audio-modal-title">上传 / 更换语音</span></h3>
+        <button type="button" class="drawer-close-btn" style="background:#F3E7FA;color:#56378A;" onclick="window.CoursewareEditor.closeAudioModal()">&times;</button>
+      </div>
+
+      <div class="audio-status-pill" id="audio-modal-status">当前使用：默认系统语音朗读</div>
+      <audio id="audio-modal-preview" controls class="audio-modal-player"></audio>
+
+      <label class="upload-dropzone" for="audio-file-input">
+        <div style="margin-bottom:6px;"><span data-static-ic="upload" data-sz="k-xl"></span></div>
+        <div style="font-weight:900;color:#56378A;font-size:15px;">点击上传本地配音音频（MP3 / WAV / M4A / OGG）</div>
+        <div style="font-size:12.5px;color:#7B6B91;margin-top:4px;">建议每段 1.5MB 以内；大文件也可放进 assets/audio/ 并填相对路径</div>
+        <input type="file" id="audio-file-input" accept="audio/*" onchange="window.CoursewareEditor.handleAudioFileUpload(this)" />
+      </label>
+
+      <div class="audio-rec-row" id="audio-rec-row">
+        <button type="button" class="ed-btn ed-btn-coral" id="btn-audio-record" onclick="window.CoursewareEditor.toggleVoiceRecording()">
+          <span data-static-ic="mic" data-sz="k-xs"></span><span id="audio-rec-btn-label">开始现场录音</span>
+        </button>
+        <span class="audio-rec-timer" id="audio-rec-timer">用麦克风现录一段甜美讲解</span>
+      </div>
+
+      <div class="ed-field" style="margin-top:10px;">
+        <label style="display:flex;align-items:center;gap:5px;"><span data-static-ic="link" data-sz="k-xs"></span><span>或者粘贴音频链接 / 项目相对路径</span></label>
+        <div class="ed-row-inline">
+          <input type="text" id="audio-url-input" placeholder="如 https://...mp3 或 ./assets/audio/stage1.mp3" style="flex:1;" />
+          <button type="button" class="ed-btn ed-btn-primary" onclick="window.CoursewareEditor.applyAudioUrl()">应用</button>
+        </div>
+      </div>
+
+      <div class="ed-row-inline" style="justify-content:space-between;margin-top:14px;">
+        <button type="button" class="ed-btn ed-btn-soft" onclick="window.CoursewareEditor.resetCurrentAudio()"><span data-static-ic="refresh" data-sz="k-xs"></span><span>恢复默认系统朗读</span></button>
+        <button type="button" class="ed-btn ed-btn-coral" onclick="window.CoursewareEditor.closeAudioModal()">关闭</button>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast">已保存！</div>
 
   <!-- Scripts (Classic script tags: works on both file:// local double-click & Coze HTTPS static hosting!) -->
   <script src="./js/icons.js"></script>
   <script src="./data/courseware-data.js"></script>
+  <script src="./js/step-animations.js"></script>
   <script src="./js/app.js"></script>
   <script src="./js/editor.js"></script>
 </body>

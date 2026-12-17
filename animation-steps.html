@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎬 《魔法小导演》6 步插画动画演示剧场</title>
+  <link rel="preconnect" href="https://fonts.loli.net" crossorigin />
+  <link rel="stylesheet" href="https://fonts.loli.net/css2?family=Fredoka:wght@500;600;700&family=ZCOOL+KuaiLe&display=swap" />
+  <link rel="stylesheet" href="./css/step-animations.css" />
+  <style>
+    :root {
+      --cream: #FFFBF4;
+      --card: #FFFFFF;
+      --ink: #3A2B26;
+      --muted: #6E5B53;
+      --coral: #FF6B81;
+      --coral-dark: #E85269;
+      --sky: #45AAF2;
+      --sun: #FFB830;
+      --mint: #2BCBBA;
+      --purple: #8854D0;
+      --font-cute: "ZCOOL KuaiLe", "Fredoka", "YouYuan", "幼圆", "Yuanti SC", "STYuanti-SC", "Arial Rounded MT Bold", "Hiragino Maru Gothic ProN", sans-serif;
+      --font-body: "Fredoka", "YouYuan", "幼圆", "Yuanti SC", "STYuanti-SC", "Hiragino Maru Gothic ProN", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--cream);
+      background-image:
+        radial-gradient(circle at 12% 14%, rgba(255, 224, 130, 0.25) 0%, transparent 32%),
+        radial-gradient(circle at 88% 12%, rgba(133, 212, 255, 0.24) 0%, transparent 32%),
+        radial-gradient(circle at 82% 85%, rgba(255, 179, 198, 0.2) 0%, transparent 34%);
+      color: var(--ink);
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .k-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      vertical-align: middle;
+      flex-shrink: 0;
+      filter: drop-shadow(0 2px 3px rgba(78, 52, 46, 0.12));
+    }
+    .k-icon svg { width: 100%; height: 100%; display: block; }
+    .k-xs { width: 17px; height: 17px; }
+    .k-sm { width: 20px; height: 20px; }
+    .k-md { width: 26px; height: 26px; }
+    .k-lg { width: 34px; height: 34px; }
+
+    .cute-font,
+    .brand-title,
+    .step-title,
+    .scrubber-label,
+    .ctrl-btn.primary {
+      font-family: var(--font-cute);
+      font-weight: 400;
+      letter-spacing: 0.3px;
+    }
+
+    /* Top Theater Navbar */
+    .theater-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 252, 247, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid #F5E8D8;
+      padding: 10px 18px;
+    }
+    .theater-bar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #FFF0B3, #FFD6DF);
+      border: 1.5px solid #FFE2A8;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .brand-title { font-size: 19px; }
+
+    .bar-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1.5px solid #EAD7C0;
+      background: #fff;
+      color: var(--ink);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      font-family: inherit;
+      transition: all 0.16s;
+      white-space: nowrap;
+    }
+    .ctrl-btn:hover { background: #FFF4E0; border-color: var(--sun); }
+    .ctrl-btn.active { background: #FFEBEF; border-color: #FFACC0; color: #B82644; }
+    .ctrl-btn.primary {
+      background: linear-gradient(180deg, #FF7D91, var(--coral));
+      color: #fff;
+      border: none;
+      box-shadow: 0 3px 0 var(--coral-dark);
+      font-size: 14.5px;
+      padding: 8px 17px;
+    }
+    .ctrl-btn.sunny {
+      background: linear-gradient(180deg, #FFE282, #FFC640);
+      color: #5C3600;
+      border: 1.5px solid #FFB830;
+      box-shadow: 0 3px 0 #DF950F;
+    }
+    .ctrl-btn.sunny.speaking {
+      background: var(--coral);
+      color: #fff;
+      border-color: var(--coral-dark);
+    }
+
+    /* Main Theater Stage */
+    .theater-main {
+      max-width: 1020px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px 18px 40px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .stage-card {
+      background: #fff;
+      border: 2px solid #F3E5D4;
+      border-radius: 26px;
+      padding: 18px;
+      box-shadow: 0 14px 34px rgba(96, 67, 45, 0.08);
+    }
+
+    .theater-stage {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 2px solid #FFE2B2;
+      position: relative;
+      background: #FFF9EE;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: #F4EAE0;
+      overflow: hidden;
+      margin-top: 12px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #FF7D91, #FFB830, #2BCBBA);
+      border-radius: 999px;
+      transition: width 0.12s linear;
+    }
+
+    .caption-bar {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .caption-info { flex: 1; min-width: 240px; }
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #FFF2CC;
+      color: #8C5300;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 5px;
+    }
+    .step-title { font-size: clamp(21px, 2.8vw, 28px); margin-bottom: 4px; color: var(--ink); }
+    .step-caption { font-size: 15px; color: var(--muted); line-height: 1.55; }
+    .caption-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    /* 6-Step Visual Scrubber */
+    .scrubber-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+    }
+    @media (max-width: 860px) { .scrubber-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 520px) { .scrubber-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    .scrubber-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 8px;
+      border-radius: 16px;
+      border: 1.5px solid #EFE0CE;
+      background: #fff;
+      color: var(--muted);
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.18s;
+      min-width: 0;
+    }
+    .scrubber-pill:hover { border-color: #FFD082; color: var(--ink); transform: translateY(-2px); }
+    .scrubber-pill.active {
+      background: linear-gradient(180deg, #FFF7DC, #FFE7A3);
+      border-color: var(--sun);
+      color: var(--ink);
+      box-shadow: 0 4px 12px rgba(255, 184, 48, 0.22);
+    }
+    .scrubber-num {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #F4EAE0;
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .scrubber-pill.active .scrubber-num { background: var(--coral); color: #fff; }
+    .scrubber-label { font-size: 13.5px; white-space: nowrap; }
+
+    .pager-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    #confetti-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 100; }
+
+    @media (max-width: 640px) {
+      .theater-bar { padding: 8px 10px; }
+      .brand-title { font-size: 16px; }
+      .theater-main { padding: 12px 10px 28px; }
+      .stage-card { padding: 12px; border-radius: 20px; }
+      .ctrl-btn { padding: 6px 10px; font-size: 12.5px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+
+  <header class="theater-bar">
+    <div class="theater-bar-inner">
+      <a href="./index.html" class="brand-wrap">
+        <span class="brand-badge" data-tic="film" data-sz="k-md"></span>
+        <span class="brand-title">6 步动画魔法演示剧场</span>
+      </a>
+      <div class="bar-controls">
+        <button type="button" class="ctrl-btn primary" id="btn-autoplay" onclick="TheaterApp.toggleAutoPlay()">
+          <span data-tic="play" data-sz="k-sm"></span><span id="autoplay-label">一键连播 6 步</span>
+        </button>
+        <button type="button" class="ctrl-btn active" id="btn-voice-toggle" onclick="TheaterApp.toggleVoiceMode()">
+          <span data-tic="speaker" data-sz="k-xs"></span><span id="voice-label">语音朗读：开</span>
+        </button>
+        <button type="button" class="ctrl-btn active" id="btn-sfx-toggle" onclick="TheaterApp.toggleSfxMode()">
+          <span data-tic="music" data-sz="k-xs"></span><span id="sfx-label">音效：开</span>
+        </button>
+        <a href="./index.html" class="ctrl-btn">
+          <span data-tic="home" data-sz="k-xs"></span><span>返回主课件</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="theater-main">
+    <section class="stage-card">
+      <div class="theater-stage" id="theater-stage" onclick="TheaterApp.handleStageClick()"></div>
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+
+      <div class="caption-bar">
+        <div class="caption-info">
+          <div class="step-badge" id="step-badge"></div>
+          <h1 class="step-title" id="step-title"></h1>
+          <p class="step-caption" id="step-caption"></p>
+        </div>
+        <div class="caption-actions">
+          <button type="button" class="ctrl-btn" onclick="TheaterApp.replayCurrent()">
+            <span data-tic="refresh" data-sz="k-xs"></span><span>重播本步动画</span>
+          </button>
+          <button type="button" class="ctrl-btn sunny" id="btn-speak-step" onclick="TheaterApp.speakCurrent(this)">
+            <span data-tic="speaker" data-sz="k-xs"></span><span>听点点说</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <div class="scrubber-grid" id="scrubber-grid"></div>
+
+    <div class="pager-row">
+      <button type="button" class="ctrl-btn" onclick="TheaterApp.prevStep()">← 上一步</button>
+      <span style="font-size:13px;color:var(--muted);font-weight:700;">提示：点击画面任意处会施放星星魔法 · 键盘左右键可切换步骤</span>
+      <button type="button" class="ctrl-btn" onclick="TheaterApp.nextStep()">下一步 →</button>
+    </div>
+  </main>
+
+  <script src="./js/icons.js"></script>
+  <script src="./data/courseware-data.js"></script>
+  <script src="./js/step-animations.js"></script>
+  <script>
+    (function () {
+      const STORAGE_KEY = 'ai_kids_courseware_custom_v1';
+      let activeStep = 1;
+      let autoPlaying = false;
+      let voiceEnabled = true;
+      let sfxEnabled = true;
+      let autoTimer = null;
+      let progressTimer = null;
+      let stepStartedAt = 0;
+      const AUTO_STEP_MS = 7000;
+
+      let audioCtx = null;
+      let currentAudio = null;
+
+      function loadMergedData() {
+        const def = window.DEFAULT_COURSEWARE_DATA || { stages: [] };
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            if (parsed && Array.isArray(parsed.stages)) return parsed;
+          }
+        } catch (e) {}
+        return def;
+      }
+
+      const cwData = loadMergedData();
+      const ki = (name, sz) => (window.KawaiiIcons ? window.KawaiiIcons.render(name, sz || 'k-xs') : '');
+
+      function hydrateStatic() {
+        document.querySelectorAll('[data-tic]').forEach(el => {
+          el.innerHTML = ki(el.dataset.tic, el.dataset.sz || 'k-xs');
+        });
+      }
+
+      function playChime() {
+        if (!sfxEnabled) return;
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+          const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + i * 0.06);
+          gain.gain.setValueAtTime(0.001, now + i * 0.06);
+          gain.gain.exponentialRampToValueAtTime(0.14, now + i * 0.06 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.06 + 0.3);
+          osc.connect(gain).connect(audioCtx.destination);
+          osc.start(now + i * 0.06);
+          osc.stop(now + i * 0.06 + 0.34);
+        });
+      }
+
+      function stopVoices() {
+        if (currentAudio) {
+          try { currentAudio.pause(); currentAudio.currentTime = 0; } catch (e) {}
+          currentAudio = null;
+        }
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        const btn = document.getElementById('btn-speak-step');
+        if (btn) btn.classList.remove('speaking');
+      }
+
+      function speakStep(stepNum, onFinishCallback) {
+        stopVoices();
+        const st = (cwData.stages || [])[stepNum - 1];
+        const meta = window.StepAnimations.STEPS_META[stepNum - 1];
+        const audioSrc = st && st.audio ? String(st.audio).trim() : '';
+        const speechText = (st && st.speech) || (meta && meta.caption) || '';
+        const btn = document.getElementById('btn-speak-step');
+
+        if (audioSrc) {
+          const audio = new Audio(audioSrc);
+          currentAudio = audio;
+          if (btn) btn.classList.add('speaking');
+          audio.onended = () => {
+            if (btn) btn.classList.remove('speaking');
+            currentAudio = null;
+            if (onFinishCallback) onFinishCallback();
+          };
+          audio.onerror = () => {
+            if (btn) btn.classList.remove('speaking');
+            currentAudio = null;
+            speakTts(speechText, btn, onFinishCallback);
+          };
+          audio.play().catch(() => {
+            if (btn) btn.classList.remove('speaking');
+            speakTts(speechText, btn, onFinishCallback);
+          });
+          return;
+        }
+        speakTts(speechText, btn, onFinishCallback);
+      }
+
+      function speakTts(text, btn, onFinishCallback) {
+        if (!text || !('speechSynthesis' in window)) {
+          if (onFinishCallback) onFinishCallback();
+          return;
+        }
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'zh-CN';
+        utter.rate = 0.96;
+        utter.pitch = 1.15;
+        if (btn) btn.classList.add('speaking');
+        utter.onend = utter.onerror = () => {
+          if (btn) btn.classList.remove('speaking');
+          if (onFinishCallback) onFinishCallback();
+        };
+        window.speechSynthesis.speak(utter);
+      }
+
+      let confettiPieces = [], confettiRunning = false;
+      function launchConfetti(count) {
+        const canvas = document.getElementById('confetti-canvas');
+        if (!canvas) return;
+        const colors = ['#FF6B81', '#FFB830', '#45AAF2', '#2BCBBA', '#8854D0', '#FFE66D'];
+        for (let i = 0; i < count; i++) {
+          confettiPieces.push({
+            x: Math.random() * canvas.width, y: -15 - Math.random() * 120,
+            w: 8 + Math.random() * 6, h: 6 + Math.random() * 6,
+            vx: (Math.random() - 0.5) * 4, vy: 2.8 + Math.random() * 4,
+            rot: Math.random() * Math.PI * 2, vrot: (Math.random() - 0.5) * 0.16,
+            color: colors[Math.floor(Math.random() * colors.length)], alpha: 1
+          });
+        }
+        if (!confettiRunning) {
+          confettiRunning = true;
+          requestAnimationFrame(tickConfetti);
+        }
+      }
+      function tickConfetti() {
+        const canvas = document.getElementById('confetti-canvas');
+        if (!canvas) return;
+        const cctx = canvas.getContext('2d');
+        cctx.clearRect(0, 0, canvas.width, canvas.height);
+        confettiPieces.forEach(p => {
+          p.x += p.vx; p.y += p.vy; p.rot += p.vrot;
+          if (p.y > canvas.height * 0.78) p.alpha -= 0.025;
+          cctx.save(); cctx.globalAlpha = Math.max(0, p.alpha);
+          cctx.translate(p.x, p.y); cctx.rotate(p.rot); cctx.fillStyle = p.color;
+          cctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); cctx.restore();
+        });
+        confettiPieces = confettiPieces.filter(p => p.alpha > 0 && p.y < canvas.height + 30);
+        if (confettiPieces.length > 0) requestAnimationFrame(tickConfetti);
+        else confettiRunning = false;
+      }
+
+      function renderTheater() {
+        const meta = window.StepAnimations.STEPS_META[activeStep - 1];
+        const st = (cwData.stages || [])[activeStep - 1];
+        const stageEl = document.getElementById('theater-stage');
+        if (stageEl) stageEl.innerHTML = window.StepAnimations.render(activeStep, { compact: false });
+
+        const badgeEl = document.getElementById('step-badge');
+        const titleEl = document.getElementById('step-title');
+        const capEl = document.getElementById('step-caption');
+        if (badgeEl) badgeEl.innerHTML = `${ki(meta.iconKey, 'k-xs')}<span>${meta.badge}</span>`;
+        if (titleEl) titleEl.textContent = (st && st.tabName ? `第 ${activeStep} 步 · ${st.tabName}` : meta.title);
+        if (capEl) capEl.textContent = meta.caption;
+
+        const scrubEl = document.getElementById('scrubber-grid');
+        if (scrubEl) {
+          scrubEl.innerHTML = window.StepAnimations.STEPS_META.map((m, idx) => {
+            const customStage = (cwData.stages || [])[idx];
+            const label = (customStage && customStage.tabName) || m.title.split('：')[0];
+            return `
+              <button type="button" class="scrubber-pill ${activeStep === m.num ? 'active' : ''}" onclick="TheaterApp.goStep(${m.num})">
+                <span class="scrubber-num">${m.num}</span>
+                ${ki(m.iconKey, 'k-sm')}
+                <span class="scrubber-label">${label}</span>
+              </button>
+            `;
+          }).join('');
+        }
+      }
+
+      function scheduleNextAutoStep() {
+        clearTimeout(autoTimer);
+        clearInterval(progressTimer);
+        if (!autoPlaying) {
+          document.getElementById('progress-fill').style.width = '0%';
+          return;
+        }
+        stepStartedAt = Date.now();
+        progressTimer = setInterval(() => {
+          const pct = Math.min(100, ((Date.now() - stepStartedAt) / AUTO_STEP_MS) * 100);
+          document.getElementById('progress-fill').style.width = pct + '%';
+        }, 100);
+
+        autoTimer = setTimeout(() => {
+          if (!autoPlaying) return;
+          if (activeStep < 6) {
+            goStep(activeStep + 1);
+          } else {
+            launchConfetti(140);
+            autoPlaying = false;
+            updateAutoBtn();
+            document.getElementById('progress-fill').style.width = '100%';
+          }
+        }, AUTO_STEP_MS);
+      }
+
+      function updateAutoBtn() {
+        const btn = document.getElementById('btn-autoplay');
+        const lbl = document.getElementById('autoplay-label');
+        const ic = btn ? btn.querySelector('[data-tic]') : null;
+        if (ic) ic.innerHTML = ki(autoPlaying ? 'pause' : 'play', 'k-sm');
+        if (lbl) lbl.textContent = autoPlaying ? '暂停连播' : '一键连播 6 步';
+      }
+
+      function goStep(stepNum) {
+        activeStep = Math.max(1, Math.min(6, Number(stepNum) || 1));
+        stopVoices();
+        renderTheater();
+        playChime();
+        if (voiceEnabled) speakStep(activeStep);
+        if (activeStep === 6) launchConfetti(70);
+        scheduleNextAutoStep();
+      }
+
+      function toggleAutoPlay() {
+        autoPlaying = !autoPlaying;
+        updateAutoBtn();
+        if (autoPlaying) {
+          if (activeStep === 6) activeStep = 1;
+          goStep(activeStep);
+        } else {
+          clearTimeout(autoTimer);
+          clearInterval(progressTimer);
+          stopVoices();
+        }
+      }
+
+      function toggleVoiceMode() {
+        voiceEnabled = !voiceEnabled;
+        const btn = document.getElementById('btn-voice-toggle');
+        const lbl = document.getElementById('voice-label');
+        if (btn) btn.classList.toggle('active', voiceEnabled);
+        if (lbl) lbl.textContent = voiceEnabled ? '语音朗读：开' : '语音朗读：关';
+        if (!voiceEnabled) stopVoices();
+      }
+
+      function toggleSfxMode() {
+        sfxEnabled = !sfxEnabled;
+        const btn = document.getElementById('btn-sfx-toggle');
+        const lbl = document.getElementById('sfx-label');
+        if (btn) btn.classList.toggle('active', sfxEnabled);
+        if (lbl) lbl.textContent = sfxEnabled ? '音效：开' : '音效：关';
+      }
+
+      function handleStageClick() {
+        const stageEl = document.getElementById('theater-stage');
+        window.StepAnimations.triggerBurst(stageEl);
+        playChime();
+      }
+
+      function replayCurrent() {
+        const stageEl = document.getElementById('theater-stage');
+        window.StepAnimations.replay(stageEl);
+        playChime();
+        if (voiceEnabled) speakStep(activeStep);
+      }
+
+      function speakCurrent(btn) {
+        if (btn && btn.classList.contains('speaking')) {
+          stopVoices();
+          return;
+        }
+        speakStep(activeStep);
+      }
+
+      function prevStep() { goStep(activeStep > 1 ? activeStep - 1 : 6); }
+      function nextStep() { goStep(activeStep < 6 ? activeStep + 1 : 1); }
+
+      window.TheaterApp = {
+        goStep,
+        prevStep,
+        nextStep,
+        toggleAutoPlay,
+        toggleVoiceMode,
+        toggleSfxMode,
+        handleStageClick,
+        replayCurrent,
+        speakCurrent
+      };
+
+      document.addEventListener('DOMContentLoaded', () => {
+        const canvas = document.getElementById('confetti-canvas');
+        const resize = () => { if (canvas) { canvas.width = window.innerWidth; canvas.height = window.innerHeight; } };
+        window.addEventListener('resize', resize);
+        resize();
+        hydrateStatic();
+        renderTheater();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') nextStep();
+        else if (e.key === 'ArrowLeft') prevStep();
+        else if (e.key === ' ') { e.preventDefault(); toggleAutoPlay(); }
+      });
+    })();
+  </script>
+</body>
+</html>

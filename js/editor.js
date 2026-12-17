@@ -9,6 +9,14 @@
   let selectedStoryIdx = 0;
   let modalImgPath = '';
   let modalImgLabel = '';
+  let modalAudioPath = '';
+  let modalAudioLabel = '';
+  let modalAudioFallbackPath = '';
+  let mediaRecorder = null;
+  let recStream = null;
+  let recChunks = [];
+  let recTimer = null;
+  let recSeconds = 0;
 
   function app() {
     return window.CoursewareApp;
@@ -112,6 +120,23 @@
     document.body.classList.remove('drawer-open');
   }
 
+  function audioSlotRowHtml(audioPath, label, fallbackTextPath) {
+    const val = String(app().getByPath(audioPath) || '').trim();
+    const isCustom = Boolean(val);
+    return `
+      <div class="ed-audio-row">
+        <div class="ed-audio-meta">
+          <strong>${escHtml(label)}</strong>
+          <span class="ed-audio-badge ${isCustom ? 'custom' : ''}">${isCustom ? '已上传自定义语音' : '默认系统朗读'}</span>
+        </div>
+        <div class="ed-row-inline" style="gap:6px;">
+          <button type="button" class="ed-btn ed-btn-soft" style="padding:5px 10px;font-size:12px;" onclick="window.CoursewareEditor.previewAudioSlot('${escAttr(audioPath)}', '${escAttr(fallbackTextPath || '')}', this)">${ki('speaker', 'k-xs')}试听</button>
+          <button type="button" class="ed-btn ed-btn-primary" style="padding:5px 10px;font-size:12px;" onclick="window.CoursewareEditor.openAudioModal('${escAttr(audioPath)}', '${escAttr(label)}', '${escAttr(fallbackTextPath || '')}')">${ki('mic', 'k-xs')}${isCustom ? '更换语音' : '上传语音'}</button>
+        </div>
+      </div>
+    `;
+  }
+
   function switchTab(tab) {
     activeTab = tab;
     if (tab === 'home') app().goView('home', false);
@@ -209,6 +234,7 @@
           ${fieldInput('主按钮文字', 'hero.ctaPrimary')}
           ${fieldInput('语音欢迎按钮文字', 'hero.ctaSpeak')}
           ${fieldInput('语音欢迎朗读稿', 'hero.welcomeSpeech', true)}
+          ${audioSlotRowHtml('hero.welcomeAudio', '封面欢迎自定义语音', 'hero.welcomeSpeech')}
         </div>
       `;
     } else if (activeTab === 'warmup') {
@@ -221,6 +247,7 @@
           ${fieldInput('昵称', `warmup.mascots.${idx}.name`)}
           ${fieldInput('角色定位', `warmup.mascots.${idx}.role`)}
           ${fieldInput('简介', `warmup.mascots.${idx}.bio`, true)}
+          ${audioSlotRowHtml(`warmup.mascots.${idx}.audio`, `打招呼语音：${m.name}`, `warmup.mascots.${idx}.bio`)}
         </div>
       `).join('');
 
@@ -229,6 +256,7 @@
           <h4><span style="display:inline-flex;align-items:center;gap:6px;">${ki('rainbow', 'k-sm')}三位卡通小伙伴</span></h4>
           ${fieldInput('热身区总标题', 'warmup.heading')}
           ${fieldInput('热身区语音朗读稿', 'warmup.speech', true)}
+          ${audioSlotRowHtml('warmup.audio', '课前热身总语音', 'warmup.speech')}
           ${mascotCards}
         </div>
         <div class="ed-group">
@@ -294,6 +322,7 @@
           ${fieldInput('顶部徽章文字', `stages.${selectedStageIdx}.badge`)}
           ${fieldInput('关卡大标题', `stages.${selectedStageIdx}.title`)}
           ${fieldInput('语音朗读逐字稿', `stages.${selectedStageIdx}.speech`, true)}
+          ${audioSlotRowHtml(`stages.${selectedStageIdx}.audio`, `第 ${st.num} 关自定义配音`, `stages.${selectedStageIdx}.speech`)}
           ${fieldInput('比喻标题', `stages.${selectedStageIdx}.metaphorTitle`)}
           ${fieldInput('比喻正文', `stages.${selectedStageIdx}.metaphorBody`, true)}
           ${fieldInput('卡通对话引导句', `stages.${selectedStageIdx}.kidQuote`, true)}
@@ -351,6 +380,7 @@
               ${fieldInput(`镜头 ${i + 1} 动动咒语`, `stories.${selectedStoryIdx}.motions.${i}.p`, true)}
               ${fieldInput(`镜头 ${i + 1} 配音角色`, `stories.${selectedStoryIdx}.voices.${i}.role`)}
               ${fieldInput(`镜头 ${i + 1} 配音台词`, `stories.${selectedStoryIdx}.voices.${i}.line`)}
+              ${audioSlotRowHtml(`stories.${selectedStoryIdx}.voices.${i}.audio`, `镜头 ${i + 1} 配音录音`, `stories.${selectedStoryIdx}.voices.${i}.line`)}
               ${fieldInput(`第 6 关彩珠 ${i + 1} 标签`, `stories.${selectedStoryIdx}.beads.${i}`)}
             </div>
           `).join('')}
@@ -417,6 +447,14 @@
         </div>
       `).join('');
 
+      const allAudios = [
+        { path: 'hero.welcomeAudio', label: '封面欢迎语（点点欢迎你）', fb: 'hero.welcomeSpeech' },
+        { path: 'warmup.audio', label: '课前热身总语音', fb: 'warmup.speech' },
+        ...(data.warmup.mascots || []).map((m, i) => ({ path: `warmup.mascots.${i}.audio`, label: `小伙伴打招呼：${m.name}`, fb: `warmup.mascots.${i}.bio` })),
+        ...(data.stages || []).map((st, i) => ({ path: `stages.${i}.audio`, label: `第 ${st.num} 关：${st.tabName}`, fb: `stages.${i}.speech` }))
+      ];
+      const audioListHtml = allAudios.map(item => audioSlotRowHtml(item.path, item.label, item.fb)).join('');
+
       body.innerHTML = `
         <div class="ed-group">
           <h4><span style="display:inline-flex;align-items:center;gap:6px;">${ki('rocket', 'k-sm')}Coze 站 / Git 一键发布配置</span></h4>
@@ -439,6 +477,11 @@
             </label>
           </div>
           <button type="button" class="ed-btn ed-btn-danger ed-btn-full" onclick="window.CoursewareEditor.confirmResetAll()">${ki('refresh', 'k-xs')}<span>一键恢复全部出厂默认内容</span></button>
+        </div>
+
+        <div class="ed-group">
+          <h4><span style="display:inline-flex;align-items:center;gap:6px;">${ki('mic', 'k-sm')}全站 ${allAudios.length} 处主语音一键上传与试听</span></h4>
+          <div class="ed-audio-list">${audioListHtml}</div>
         </div>
 
         <div class="ed-group">
@@ -488,9 +531,9 @@
         { label: '🫧 万能招手动作', cls: 'anim-float', p: '小主角软绵绵地晃动招手微笑，周围小星星闪闪发光。' }
       ],
       voices: [
-        { role: '🐶 镜头 1 · 小狗惊喜说', line: '“哇！草地上有一把会发光的彩虹钥匙！”' },
-        { role: '🎈 镜头 2 · 小狗大喊', line: '“热气球飞高高，去云朵城堡咯！”' },
-        { role: '🎉 镜头 3 · 一起欢呼', line: '“耶！魔法糖果雨太漂亮啦！”' }
+        { role: '🐶 镜头 1 · 小狗惊喜说', line: '“哇！草地上有一把会发光的彩虹钥匙！”', audio: '' },
+        { role: '🎈 镜头 2 · 小狗大喊', line: '“热气球飞高高，去云朵城堡咯！”', audio: '' },
+        { role: '🎉 镜头 3 · 一起欢呼', line: '“耶！魔法糖果雨太漂亮啦！”', audio: '' }
       ],
       music: '一首给5岁小朋友听的超开心童话背景音乐，小木琴、八音盒和轻快节奏，阳光活泼，纯音乐无歌词。',
       beads: ['发现彩虹钥匙 (5秒)', '坐热气球出发 (5秒)', '糖果雨欢呼 (5秒)']
@@ -550,6 +593,10 @@
   function applyImageSrc(src) {
     if (!src || !modalImgPath) return;
     app().setByPath(modalImgPath, src);
+    const stageMatch = modalImgPath.match(/^stages\.(\d+)\.image$/);
+    if (stageMatch && typeof app().setStageVisualMode === 'function') {
+      app().setStageVisualMode(Number(stageMatch[1]) + 1, 'image');
+    }
     document.getElementById('img-modal-preview').src = src;
     app().renderAll();
     if (drawerOpen) renderDrawerBody();
@@ -613,6 +660,174 @@
       img.src = e.target.result;
     };
     reader.readAsDataURL(file);
+  }
+
+  // ==================== AUDIO MODAL (UPLOAD + RECORD + URL + RESET) ====================
+  function updateAudioModalUi(src) {
+    const clean = String(src || '').trim();
+    const statusEl = document.getElementById('audio-modal-status');
+    const playerEl = document.getElementById('audio-modal-preview');
+    const urlInput = document.getElementById('audio-url-input');
+    if (statusEl) {
+      statusEl.textContent = clean ? '当前使用：已上传自定义语音（点击上方按钮即优先播放）' : '当前使用：默认系统甜美朗读（尚未上传自定义音频）';
+      statusEl.classList.toggle('custom', Boolean(clean));
+    }
+    if (playerEl) {
+      if (clean) {
+        playerEl.src = clean;
+        playerEl.style.display = 'block';
+      } else {
+        playerEl.pause();
+        playerEl.removeAttribute('src');
+        playerEl.style.display = 'none';
+      }
+    }
+    if (urlInput) {
+      urlInput.value = clean.startsWith('data:') ? '' : clean;
+    }
+  }
+
+  function stopRecordingCleanup() {
+    clearInterval(recTimer);
+    recTimer = null;
+    if (mediaRecorder && mediaRecorder.state === 'recording') {
+      try { mediaRecorder.stop(); } catch (e) {}
+    }
+    if (recStream) {
+      recStream.getTracks().forEach(t => t.stop());
+      recStream = null;
+    }
+    const lbl = document.getElementById('audio-rec-btn-label');
+    const btn = document.getElementById('btn-audio-record');
+    const tmr = document.getElementById('audio-rec-timer');
+    if (lbl) lbl.textContent = '开始现场录音';
+    if (btn) btn.classList.remove('recording');
+    if (tmr) tmr.textContent = '用麦克风现录一段甜美讲解';
+  }
+
+  function openAudioModal(audioPath, label, fallbackTextPath) {
+    modalAudioPath = audioPath;
+    modalAudioLabel = label || audioPath;
+    modalAudioFallbackPath = fallbackTextPath || '';
+    const currentSrc = app().getByPath(audioPath) || '';
+    const titleEl = document.getElementById('audio-modal-title');
+    if (titleEl) titleEl.textContent = `语音设置：${modalAudioLabel}`;
+    const fileInput = document.getElementById('audio-file-input');
+    if (fileInput) fileInput.value = '';
+
+    const recRow = document.getElementById('audio-rec-row');
+    if (recRow) {
+      recRow.style.display = (navigator.mediaDevices && window.MediaRecorder) ? 'flex' : 'none';
+    }
+    updateAudioModalUi(currentSrc);
+    const backdrop = document.getElementById('audio-editor-modal');
+    if (backdrop) backdrop.classList.add('open');
+  }
+
+  function closeAudioModal() {
+    stopRecordingCleanup();
+    const playerEl = document.getElementById('audio-modal-preview');
+    if (playerEl) playerEl.pause();
+    const backdrop = document.getElementById('audio-editor-modal');
+    if (backdrop) backdrop.classList.remove('open');
+  }
+
+  function applyAudioSrc(src) {
+    if (!modalAudioPath) return;
+    app().setByPath(modalAudioPath, src);
+    updateAudioModalUi(src);
+    app().renderAll();
+    if (drawerOpen) renderDrawerBody();
+    app().showToast(src ? '🎙️ 自定义语音已保存！点播朗读将优先使用这段录音' : '🔊 已切回默认系统朗读！');
+  }
+
+  function applyAudioUrl() {
+    const el = document.getElementById('audio-url-input');
+    const url = el ? el.value.trim() : '';
+    if (!url) {
+      app().showToast('请先输入音频链接或 ./assets/audio/ 相对路径！');
+      return;
+    }
+    applyAudioSrc(url);
+  }
+
+  function resetCurrentAudio() {
+    applyAudioSrc('');
+  }
+
+  function handleAudioFileUpload(inputEl) {
+    const file = inputEl.files && inputEl.files[0];
+    if (!file) return;
+    if (file.size > 8 * 1024 * 1024) {
+      app().showToast('❌ 音频文件超过 8MB！建议压缩成 MP3 或放到 assets/audio/ 填相对路径');
+      inputEl.value = '';
+      return;
+    }
+    if (file.size > 1.5 * 1024 * 1024) {
+      app().showToast('ℹ️ 音频大于 1.5MB：当前会话可直接试听，发布建议放进 assets/audio/ 并填相对路径');
+    }
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      applyAudioSrc(e.target.result);
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function toggleVoiceRecording() {
+    if (!navigator.mediaDevices || !window.MediaRecorder) {
+      app().showToast('当前环境不支持网页录音，请直接上传 MP3/WAV 音频文件！');
+      return;
+    }
+    if (mediaRecorder && mediaRecorder.state === 'recording') {
+      mediaRecorder.stop();
+      return;
+    }
+    recChunks = [];
+    recSeconds = 0;
+    navigator.mediaDevices.getUserMedia({ audio: true }).then((stream) => {
+      recStream = stream;
+      mediaRecorder = new MediaRecorder(stream);
+      const lbl = document.getElementById('audio-rec-btn-label');
+      const btn = document.getElementById('btn-audio-record');
+      const tmr = document.getElementById('audio-rec-timer');
+      if (lbl) lbl.textContent = '停止并保存录音';
+      if (btn) btn.classList.add('recording');
+      if (tmr) tmr.textContent = '正在录音：0 秒…';
+      recTimer = setInterval(() => {
+        recSeconds += 1;
+        if (tmr) tmr.textContent = `正在录音：${recSeconds} 秒…`;
+      }, 1000);
+
+      mediaRecorder.ondataavailable = (ev) => {
+        if (ev.data && ev.data.size > 0) recChunks.push(ev.data);
+      };
+      mediaRecorder.onstop = () => {
+        clearInterval(recTimer);
+        recTimer = null;
+        if (recStream) {
+          recStream.getTracks().forEach(t => t.stop());
+          recStream = null;
+        }
+        if (lbl) lbl.textContent = '开始现场录音';
+        if (btn) btn.classList.remove('recording');
+        if (tmr) tmr.textContent = '录音完成！可在上方试听';
+        if (recChunks.length > 0) {
+          const blob = new Blob(recChunks, { type: mediaRecorder.mimeType || 'audio/webm' });
+          const reader = new FileReader();
+          reader.onload = (e) => applyAudioSrc(e.target.result);
+          reader.readAsDataURL(blob);
+        }
+      };
+      mediaRecorder.start();
+    }).catch(() => {
+      app().showToast('❌ 无法访问麦克风，请检查浏览器权限或改用上传音频文件！');
+    });
+  }
+
+  function previewAudioSlot(audioPath, fallbackTextPath, btn) {
+    const src = String(app().getByPath(audioPath) || '').trim();
+    const fb = fallbackTextPath ? String(app().getByPath(fallbackTextPath) || '') : '';
+    app().playAudioOrSpeak(src, fb, btn);
   }
 
   // ==================== EXPORT / IMPORT / RESET ====================
@@ -694,6 +909,13 @@
     applyImageUrl,
     resetCurrentImage,
     handleImageFileUpload,
+    openAudioModal,
+    closeAudioModal,
+    applyAudioUrl,
+    resetCurrentAudio,
+    handleAudioFileUpload,
+    toggleVoiceRecording,
+    previewAudioSlot,
     exportDataJs,
     exportJson,
     importJson,

@@ -19,10 +19,16 @@
     if (!Array.isArray(parsed.nav)) {
       parsed.nav = deepClone(defaultNav);
     } else {
-      defaultNav.forEach(defItem => {
+      defaultNav.forEach((defItem, defIdx) => {
         const existing = parsed.nav.find(n => n.id === defItem.id);
         if (!existing) {
-          parsed.nav.push(deepClone(defItem));
+          if (defItem.id === 'anim') {
+            const jIdx = parsed.nav.findIndex(n => n.id === 'journey');
+            if (jIdx >= 0) parsed.nav.splice(jIdx + 1, 0, deepClone(defItem));
+            else parsed.nav.push(deepClone(defItem));
+          } else {
+            parsed.nav.push(deepClone(defItem));
+          }
         } else {
           if (!existing.iconKey) existing.iconKey = defItem.iconKey;
           existing.label = stripLeadingEmoji(existing.label);
@@ -46,12 +52,21 @@
       });
     }
     parsed._v2NavSimplified = true;
-    // 2. Ensure stage iconKeys, sound iconKeys, and clean leading emojis on SVG-prefixed fields
+    // 2. Ensure hero/warmup/stage/story audio slots exist cleanly
+    if (parsed.hero && typeof parsed.hero.welcomeAudio !== 'string') parsed.hero.welcomeAudio = '';
+    if (parsed.warmup) {
+      if (typeof parsed.warmup.audio !== 'string') parsed.warmup.audio = '';
+      if (Array.isArray(parsed.warmup.mascots)) {
+        parsed.warmup.mascots.forEach(m => { if (typeof m.audio !== 'string') m.audio = ''; });
+      }
+    }
+    // 3. Ensure stage iconKeys, sound iconKeys, audio slots, and clean leading emojis on SVG-prefixed fields
     if (Array.isArray(parsed.stages)) {
       parsed.stages.forEach((st, idx) => {
         const defSt = DEFAULT_SNAPSHOT.stages[idx];
         if (!defSt) return;
         if (!st.iconKey) st.iconKey = defSt.iconKey;
+        if (typeof st.audio !== 'string') st.audio = '';
         ['metaphorTag', 'parentTitle', 'completeBtn', 'doodleTitle', 'safetyTitle', 'certHeading'].forEach(f => {
           if (typeof st[f] === 'string') st[f] = stripLeadingEmoji(st[f]);
         });
@@ -59,6 +74,13 @@
           st.sounds.forEach((snd, sIdx) => {
             if (!snd.iconKey && defSt.sounds[sIdx]) snd.iconKey = defSt.sounds[sIdx].iconKey;
           });
+        }
+      });
+    }
+    if (Array.isArray(parsed.stories)) {
+      parsed.stories.forEach(story => {
+        if (Array.isArray(story.voices)) {
+          story.voices.forEach(v => { if (typeof v.audio !== 'string') v.audio = ''; });
         }
       });
     }
@@ -121,6 +143,8 @@
     flipIdx: 0,
     flipSpeedMs: 190,
     currentSpeakingBtn: null,
+    currentAudio: null,
+    stageVisualMode: {},
     icebreakerMode: 'silly'
   };
 
@@ -144,7 +168,7 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
       return true;
     } catch (e) {
-      showToast('⚠️ 浏览器缓存空间不足（图片可能太大），建议改用较小图片或在线图片链接！');
+      showToast('⚠️ 浏览器本地存储空间已满（音频或图片过大），建议改用 ./assets/audio/ 相对路径并导出 courseware-data.js！');
       return false;
     }
   }
@@ -208,29 +232,81 @@
     }
   }
 
-  // ==================== SPEECH SYNTHESIS ====================
+  // ==================== CUSTOM AUDIO & SPEECH SYNTHESIS ====================
+  function stopAllAudio() {
+    if (state.currentAudio) {
+      try {
+        state.currentAudio.pause();
+        state.currentAudio.currentTime = 0;
+      } catch (e) {}
+      state.currentAudio = null;
+    }
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
+    if (state.currentSpeakingBtn) {
+      state.currentSpeakingBtn.classList.remove('speaking');
+      state.currentSpeakingBtn = null;
+    }
+  }
+
   function speakText(text, btn) {
     if (!('speechSynthesis' in window)) {
-      showToast('当前浏览器暂不支持语音朗读，可以由家长念给宝贝听哦！');
+      showToast('当前浏览器暂不支持语音朗读，可以上传真人录音或由家长念给宝贝听哦！');
       return;
     }
     if (state.currentSpeakingBtn === btn && window.speechSynthesis.speaking) {
-      window.speechSynthesis.cancel();
-      if (btn) btn.classList.remove('speaking');
-      state.currentSpeakingBtn = null;
+      stopAllAudio();
       return;
     }
-    window.speechSynthesis.cancel();
-    if (state.currentSpeakingBtn) state.currentSpeakingBtn.classList.remove('speaking');
+    stopAllAudio();
     const utter = new SpeechSynthesisUtterance(text);
     utter.lang = 'zh-CN'; utter.rate = 0.96; utter.pitch = 1.15;
     state.currentSpeakingBtn = btn;
     if (btn) btn.classList.add('speaking');
     utter.onend = utter.onerror = () => {
       if (btn) btn.classList.remove('speaking');
-      state.currentSpeakingBtn = null;
+      if (state.currentSpeakingBtn === btn) state.currentSpeakingBtn = null;
     };
     window.speechSynthesis.speak(utter);
+  }
+
+  function playAudioOrSpeak(audioSrc, fallbackText, btn) {
+    const src = String(audioSrc || '').trim();
+    if (btn && state.currentSpeakingBtn === btn && (state.currentAudio || ('speechSynthesis' in window && window.speechSynthesis.speaking))) {
+      stopAllAudio();
+      return;
+    }
+    stopAllAudio();
+    if (!src) {
+      if (fallbackText) speakText(fallbackText, btn);
+      return;
+    }
+    const audio = new Audio(src);
+    state.currentAudio = audio;
+    state.currentSpeakingBtn = btn || null;
+    if (btn) btn.classList.add('speaking');
+    audio.onended = () => {
+      if (btn) btn.classList.remove('speaking');
+      if (state.currentSpeakingBtn === btn) state.currentSpeakingBtn = null;
+      if (state.currentAudio === audio) state.currentAudio = null;
+    };
+    audio.onerror = () => {
+      if (state.currentAudio === audio) state.currentAudio = null;
+      if (btn) btn.classList.remove('speaking');
+      state.currentSpeakingBtn = null;
+      showToast('自定义语音暂未加载成功，已自动切回系统甜美朗读！');
+      if (fallbackText) speakText(fallbackText, btn);
+    };
+    const p = audio.play();
+    if (p && typeof p.catch === 'function') {
+      p.catch(() => {
+        if (state.currentAudio === audio) state.currentAudio = null;
+        if (btn) btn.classList.remove('speaking');
+        state.currentSpeakingBtn = null;
+        if (fallbackText) speakText(fallbackText, btn);
+      });
+    }
   }
 
   // ==================== TOAST & CLIPBOARD ====================
@@ -338,6 +414,18 @@
     return `<button type="button" class="img-replace-btn" data-img-path="${escHtml(imgPath)}" data-img-label="${escHtml(label)}" onclick="event.stopPropagation(); window.CoursewareEditor && window.CoursewareEditor.openImageModal('${escHtml(imgPath)}', '${escHtml(label)}')">${kIcon('photo', 'k-xs')} 换图</button>`;
   }
 
+  function audioReplaceBtnHtml(audioPath, label, fallbackTextPath) {
+    return `<button type="button" class="audio-replace-btn" onclick="event.stopPropagation(); window.CoursewareEditor && window.CoursewareEditor.openAudioModal('${escHtml(audioPath)}', '${escHtml(label)}', '${escHtml(fallbackTextPath || '')}')">${kIcon('mic', 'k-xs')}<span>换语音</span></button>`;
+  }
+
+  function getStageVisualMode(stepNum, sIdx) {
+    if (state.stageVisualMode[stepNum]) return state.stageVisualMode[stepNum];
+    const st = data.stages[sIdx];
+    const defSt = DEFAULT_SNAPSHOT.stages[sIdx];
+    if (st && defSt && st.image !== defSt.image) return 'image';
+    return 'anim';
+  }
+
   // ==================== FLIPBOOK SVGs ====================
   const FLIP_F1 = `<svg viewBox="0 0 140 130" width="110" height="102">
     <circle cx="46" cy="40" r="14" fill="#D49A64"/><circle cx="94" cy="40" r="14" fill="#D49A64"/>
@@ -407,7 +495,7 @@
     const isEditActive = document.body.classList.contains('edit-mode-active');
     const showEditButton = !data.meta.hideEditorForVisitors || forceEditParam || isEditActive;
 
-    const navIconFallback = { home: 'home', warmup: 'rainbow', journey: 'map', styles: 'dress', lego: 'lego', print: 'print', report: 'slides' };
+    const navIconFallback = { home: 'home', warmup: 'rainbow', journey: 'map', anim: 'film', styles: 'dress', lego: 'lego', print: 'print', report: 'slides' };
     const visibleNavs = (data.nav || []).filter(n => n.visible !== false);
     const navItemsHtml = visibleNavs.map(item => {
       const iKey = item.iconKey || navIconFallback[item.id] || 'sparkle';
@@ -518,9 +606,10 @@
             <button type="button" class="btn-candy btn-coral" onclick="window.CoursewareApp.goView('stage', 1)">
               ${kIcon('rocket', 'k-md')}<span>${escHtml(stripLeadingEmoji(data.hero.ctaPrimary))}</span>
             </button>
-            <button type="button" class="btn-candy btn-sun" onclick="window.CoursewareApp.speakByPath('hero.welcomeSpeech', this)">
+            <button type="button" class="btn-candy btn-sun" onclick="window.CoursewareApp.speakByPath('hero.welcomeSpeech', this, 'hero.welcomeAudio')">
               ${kIcon('speaker', 'k-md')}<span>${escHtml(stripLeadingEmoji(data.hero.ctaSpeak))}</span>
             </button>
+            ${audioReplaceBtnHtml('hero.welcomeAudio', '封面欢迎语音', 'hero.welcomeSpeech')}
           </div>
           <div class="cover-secondary-row">
             <button type="button" class="btn-soft-link" onclick="window.CoursewareApp.goView('warmup')">
@@ -547,9 +636,12 @@
         <h3 data-edit-path="warmup.mascots.${idx}.name">${escHtml(m.name)}</h3>
         <span class="mascot-role" data-edit-path="warmup.mascots.${idx}.role">${escHtml(m.role)}</span>
         <p class="mascot-bio" data-edit-path="warmup.mascots.${idx}.bio">${escHtml(m.bio)}</p>
-        <button type="button" class="btn-mini-speak mascot-speak-btn" onclick="window.CoursewareApp.speakMascot(${idx}, this)">
-          ${kIcon('speaker', 'k-xs')}<span>听我打招呼</span>
-        </button>
+        <div class="mascot-speak-row">
+          <button type="button" class="btn-mini-speak mascot-speak-btn" onclick="window.CoursewareApp.speakMascot(${idx}, this)">
+            ${kIcon('speaker', 'k-xs')}<span>听我打招呼</span>
+          </button>
+          ${audioReplaceBtnHtml(`warmup.mascots.${idx}.audio`, `小伙伴打招呼：${m.name}`, `warmup.mascots.${idx}.bio`)}
+        </div>
       </div>
     `).join('');
 
@@ -631,9 +723,12 @@
               <h2 class="stage-title" data-edit-path="warmup.heading">${escHtml(stripLeadingEmoji(data.warmup.heading))}</h2>
             </div>
           </div>
-          <button type="button" class="btn-speak-hero" onclick="window.CoursewareApp.speakByPath('warmup.speech', this)">
-            ${kIcon('speaker', 'k-sm')}<span>点点读给你听</span>
-          </button>
+          <div class="voice-actions-inline">
+            <button type="button" class="btn-speak-hero" onclick="window.CoursewareApp.speakByPath('warmup.speech', this, 'warmup.audio')">
+              ${kIcon('speaker', 'k-sm')}<span>点点读给你听</span>
+            </button>
+            ${audioReplaceBtnHtml('warmup.audio', '课前热身总语音', 'warmup.speech')}
+          </div>
         </div>
 
         <div class="subtab-bar" role="tablist">
@@ -861,7 +956,10 @@
         <div class="voice-card">
           <div class="voice-card-head">
             <span style="font-weight:900;color:${idx === 0 ? '#D63B57' : idx === 1 ? '#217BB8' : '#1D8E7E'};" data-edit-path="stories.${storyIdx}.voices.${idx}.role">${escHtml(v.role)}</span>
-            <button type="button" class="btn-mini-speak" data-line="${escHtml(v.line)}" onclick="window.CoursewareApp.speakLine(this.dataset.line, this)">${kIcon('speaker', 'k-xs')}<span>听示范</span></button>
+            <span style="display:inline-flex;align-items:center;gap:4px;">
+              <button type="button" class="btn-mini-speak" onclick="window.CoursewareApp.speakStoryVoice(${storyIdx}, ${idx}, this)">${kIcon('speaker', 'k-xs')}<span>听示范</span></button>
+              ${audioReplaceBtnHtml(`stories.${storyIdx}.voices.${idx}.audio`, `配音示范：${v.role}`, `stories.${storyIdx}.voices.${idx}.line`)}
+            </span>
           </div>
           <p class="voice-card-line" data-edit-path="stories.${storyIdx}.voices.${idx}.line">${escHtml(v.line)}</p>
         </div>
@@ -958,16 +1056,34 @@
               <h2 class="stage-title" data-edit-path="stages.${sIdx}.title">${escHtml(st.title)}</h2>
             </div>
           </div>
-          <button type="button" class="btn-speak-hero" onclick="window.CoursewareApp.speakStage(${sIdx}, this)">
-            ${kIcon('speaker', 'k-sm')}<span>点点读给你听</span>
-          </button>
+          <div class="voice-actions-inline">
+            <button type="button" class="btn-speak-hero" onclick="window.CoursewareApp.speakStage(${sIdx}, this)">
+              ${kIcon('speaker', 'k-sm')}<span>点点读给你听</span>
+            </button>
+            ${audioReplaceBtnHtml(`stages.${sIdx}.audio`, `第 ${st.num} 关讲解语音`, `stages.${sIdx}.speech`)}
+          </div>
         </div>
         <div class="stage-content">
           <div class="stage-top-grid">
-            <div class="stage-illus">
-              <img src="${escHtml(st.image)}" alt="${escHtml(st.title)}" />
-              ${imgReplaceBtnHtml(`stages.${sIdx}.image`, `第 ${st.num} 关插画`)}
-            </div>
+            ${(() => {
+              const vMode = getStageVisualMode(st.num, sIdx);
+              const showAnim = vMode === 'anim' && window.StepAnimations;
+              const visualBody = showAnim
+                ? `<div class="stage-anim-clickwrap" id="stage-anim-box-${st.num}" onclick="window.StepAnimations && window.StepAnimations.triggerBurst(this); window.CoursewareApp.playFx('magic');">${window.StepAnimations.render(st.num, { compact: true })}</div>`
+                : `<img src="${escHtml(st.image)}" alt="${escHtml(st.title)}" />`;
+              return `
+                <div class="stage-illus">
+                  ${visualBody}
+                  ${imgReplaceBtnHtml(`stages.${sIdx}.image`, `第 ${st.num} 关插画`)}
+                  <div class="stage-illus-toolbar">
+                    <button type="button" class="illus-mode-btn" onclick="event.stopPropagation(); window.CoursewareApp.toggleStageVisualMode(${st.num})">
+                      ${kIcon(showAnim ? 'photo' : 'film', 'k-xs')}<span>${showAnim ? '切静态图' : '播步骤动画'}</span>
+                    </button>
+                    ${showAnim ? `<button type="button" class="illus-mode-btn" onclick="event.stopPropagation(); window.CoursewareApp.replayStageAnim(${st.num})">${kIcon('refresh', 'k-xs')}<span>重播</span></button>` : ''}
+                  </div>
+                </div>
+              `;
+            })()}
             <div class="metaphor-bubble">
               <span class="metaphor-tag">${kIcon('bulb', 'k-xs')}<span data-edit-path="stages.${sIdx}.metaphorTag">${escHtml(stripLeadingEmoji(st.metaphorTag))}</span></span>
               <h3 data-edit-path="stages.${sIdx}.metaphorTitle">${escHtml(st.metaphorTitle)}</h3>
@@ -1063,6 +1179,7 @@
   }
 
   function goView(view, stepNum) {
+    stopAllAudio();
     state.activeView = view;
     if (typeof stepNum === 'number') state.activeStep = stepNum;
     const mobile = document.getElementById('mobile-nav-drawer');
@@ -1075,9 +1192,30 @@
   }
 
   function setWarmupTab(tab) {
+    stopAllAudio();
     state.activeWarmupTab = tab;
     renderAll();
     playFx('pop');
+  }
+
+  function toggleStageVisualMode(stepNum) {
+    const sIdx = stepNum - 1;
+    const current = getStageVisualMode(stepNum, sIdx);
+    state.stageVisualMode[stepNum] = current === 'anim' ? 'image' : 'anim';
+    renderAll();
+    playFx('pop');
+  }
+
+  function setStageVisualMode(stepNum, mode) {
+    state.stageVisualMode[stepNum] = mode;
+  }
+
+  function replayStageAnim(stepNum) {
+    const box = document.getElementById(`stage-anim-box-${stepNum}`);
+    if (box && window.StepAnimations) {
+      window.StepAnimations.replay(box);
+      playFx('magic');
+    }
   }
 
   function setStage3Tab(tab) {
@@ -1098,6 +1236,7 @@
   }
 
   function goStep(stepNum, scrollTopFlag) {
+    stopAllAudio();
     state.activeView = 'stage';
     state.activeStep = stepNum;
     const mobile = document.getElementById('mobile-nav-drawer');
@@ -1233,21 +1372,28 @@
 
   function speakStage(stageIdx, btn) {
     const st = data.stages[stageIdx];
-    if (st && st.speech) speakText(st.speech, btn);
+    if (st) playAudioOrSpeak(st.audio, st.speech, btn);
   }
 
   function speakMascot(idx, btn) {
     const m = (data.warmup.mascots || [])[idx];
-    if (m) speakText(`你好呀！我是${m.name}，${m.role}。${m.bio}`, btn);
+    if (m) playAudioOrSpeak(m.audio, `你好呀！我是${m.name}，${m.role}。${m.bio}`, btn);
+  }
+
+  function speakStoryVoice(storyIdx, voiceIdx, btn) {
+    const st = data.stories[storyIdx];
+    const v = st && st.voices && st.voices[voiceIdx];
+    if (v) playAudioOrSpeak(v.audio, v.line, btn);
   }
 
   function speakLine(text, btn) {
     if (text) speakText(text, btn);
   }
 
-  function speakByPath(path, btn) {
+  function speakByPath(path, btn, audioPath) {
     const text = getByPath(data, path);
-    if (text) speakText(text, btn);
+    const audioSrc = audioPath ? getByPath(data, audioPath) : '';
+    if (text || audioSrc) playAudioOrSpeak(audioSrc, text, btn);
   }
 
   // ==================== EXPOSE API ====================
@@ -1260,11 +1406,13 @@
       renderAll();
     },
     resetToDefault: () => {
+      stopAllAudio();
       data = deepClone(DEFAULT_SNAPSHOT);
       localStorage.removeItem(STORAGE_KEY);
       state.activeView = 'home';
       state.activeWarmupTab = 'mascots';
       state.activeStage3Tab = 'cards';
+      state.stageVisualMode = {};
       state.activeStoryKey = data.stories[0].key;
       state.activeStyleKey = data.styles[0].key;
       state.activeMotionIdx = 0;
@@ -1285,6 +1433,9 @@
     goView,
     setWarmupTab,
     setStage3Tab,
+    toggleStageVisualMode,
+    setStageVisualMode,
+    replayStageAnim,
     toggleCustomBrainstorm,
     toggleMetaphorDetail,
     goStep,
@@ -1305,8 +1456,11 @@
     copyText,
     playFx,
     speakText,
+    playAudioOrSpeak,
+    stopAllAudio,
     speakStage,
     speakMascot,
+    speakStoryVoice,
     speakLine,
     speakByPath,
     setFlipSpeed,
