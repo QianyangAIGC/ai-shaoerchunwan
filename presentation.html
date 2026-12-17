@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>📊 《魔法小导演》项目需求与成果演示报告</title>
+  <link rel="preconnect" href="https://fonts.loli.net" crossorigin />
+  <link rel="stylesheet" href="https://fonts.loli.net/css2?family=Fredoka:wght@500;600;700&family=ZCOOL+KuaiLe&display=swap" />
   <style>
     :root {
       --cream: #FFF9F0;
@@ -15,12 +17,14 @@
       --sun: #FFB830;
       --mint: #2BCBBA;
       --purple: #8854D0;
+      --font-cute: "ZCOOL KuaiLe", "Fredoka", "YouYuan", "幼圆", "Yuanti SC", "STYuanti-SC", "Arial Rounded MT Bold", "Hiragino Maru Gothic ProN", sans-serif;
+      --font-body: "Fredoka", "YouYuan", "幼圆", "Yuanti SC", "STYuanti-SC", "Hiragino Maru Gothic ProN", "PingFang SC", "Microsoft YaHei", sans-serif;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+      font-family: var(--font-body);
       background: #2C2220;
       color: var(--ink);
       min-height: 100vh;
@@ -47,8 +51,9 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      font-weight: 900;
-      font-size: 16px;
+      font-family: var(--font-cute);
+      font-weight: 400;
+      font-size: 18px;
       color: var(--ink);
     }
 
@@ -153,8 +158,8 @@
       margin-bottom: 6px;
     }
 
-    .slide h1 { font-size: 36px; font-weight: 900; line-height: 1.25; }
-    .slide h2 { font-size: 27px; font-weight: 900; line-height: 1.3; }
+    .slide h1 { font-family: var(--font-cute); font-size: 36px; font-weight: 400; line-height: 1.25; letter-spacing: 0.5px; }
+    .slide h2 { font-family: var(--font-cute); font-size: 27px; font-weight: 400; line-height: 1.3; }
     .slide-page-tag { font-size: 13px; font-weight: 900; color: var(--muted); background: #fff; border: 2px solid #EFE0CC; padding: 5px 12px; border-radius: 999px; }
 
     .slide-body { flex: 1; display: flex; flex-direction: column; justify-content: center; }

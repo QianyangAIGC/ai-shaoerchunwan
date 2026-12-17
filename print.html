@@ -4,16 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>🖨️ 可打印亲子任务卡、手绘涂鸦纸与大导演结业奖状</title>
+  <link rel="preconnect" href="https://fonts.loli.net" crossorigin />
+  <link rel="stylesheet" href="https://fonts.loli.net/css2?family=Fredoka:wght@500;600;700&family=ZCOOL+KuaiLe&display=swap" />
   <style>
     :root {
       --ink: #3A2B26;
       --muted: #6E5B53;
       --gold: #FFB830;
       --coral: #FF6B81;
+      --font-cute: "ZCOOL KuaiLe", "Fredoka", "YouYuan", "幼圆", "Yuanti SC", "STYuanti-SC", "Arial Rounded MT Bold", "Hiragino Maru Gothic ProN", sans-serif;
+      --font-body: "Fredoka", "YouYuan", "幼圆", "Yuanti SC", "STYuanti-SC", "Hiragino Maru Gothic ProN", "PingFang SC", "Microsoft YaHei", sans-serif;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      font-family: var(--font-body);
       background: #F4EDE4;
       color: var(--ink);
       padding: 20px;
@@ -58,7 +62,7 @@
       justify-content: space-between;
     }
     .sheet-title { text-align: center; margin-bottom: 10mm; }
-    .sheet-title h1 { font-size: 24px; font-weight: 900; margin-bottom: 4px; }
+    .sheet-title h1 { font-family: var(--font-cute); font-size: 25px; font-weight: 400; margin-bottom: 4px; letter-spacing: 0.5px; }
     .sheet-title p { font-size: 13.5px; color: var(--muted); }
 
     .cards-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; flex: 1; }
@@ -74,7 +78,8 @@
     .cert-trophy-row .k-xl { width: 46px; height: 46px; }
     .cert-stars-row { display: flex; justify-content: center; gap: 8px; margin: 6px 0; }
     .cert-stars-row .k-icon { width: 28px; height: 28px; display: inline-flex; }
-    .mission-card h2 { font-size: 18px; margin-bottom: 6px; }
+    .mission-card h2 { font-family: var(--font-cute); font-size: 19px; font-weight: 400; margin-bottom: 6px; }
+    .btn-print, .cert-main-title, .cert-name { font-family: var(--font-cute); font-weight: 400; }
     .mission-metaphor { font-size: 13.5px; background: #FFF8EE; border-left: 4px solid var(--gold); padding: 6px 10px; border-radius: 6px; margin-bottom: 8px; }
     .mission-task { font-size: 13px; color: #4F3E37; margin-bottom: 10px; line-height: 1.55; }
     .star-stamp-row { border-top: 1.5px dashed #E5D6C7; padding-top: 8px; display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 800; color: #A06400; }

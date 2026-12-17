@@ -14,11 +14,11 @@ window.DEFAULT_COURSEWARE_DATA = {
   },
 
   nav: [
-    { id: 'home', iconKey: 'home', label: '首页', target: '#top', action: 'scroll', visible: true },
-    { id: 'warmup', iconKey: 'rainbow', label: '热身魔术', target: '#warmup', action: 'scroll', visible: true },
-    { id: 'journey', iconKey: 'map', label: '6步冒险', target: '#journey', action: 'scroll', visible: true },
-    { id: 'styles', iconKey: 'dress', label: '画风衣橱', target: '2', action: 'step', visible: true },
-    { id: 'lego', iconKey: 'lego', label: '魔法积木', target: '3', action: 'step', visible: true },
+    { id: 'home', iconKey: 'home', label: '封面', target: 'home', action: 'view', visible: true },
+    { id: 'warmup', iconKey: 'rainbow', label: '热身玩具', target: 'warmup', action: 'view', visible: true },
+    { id: 'journey', iconKey: 'map', label: '6步闯关', target: 'stage', action: 'view', visible: true },
+    { id: 'styles', iconKey: 'dress', label: '画风衣橱', target: '2', action: 'step', visible: false },
+    { id: 'lego', iconKey: 'lego', label: '魔法积木', target: '3', action: 'step', visible: false },
     { id: 'print', iconKey: 'print', label: '打印物料', target: './print.html', action: 'link', visible: true },
     { id: 'report', iconKey: 'slides', label: '演示报告', target: './presentation.html', action: 'link', visible: true }
   ],
@@ -29,7 +29,7 @@ window.DEFAULT_COURSEWARE_DATA = {
     titlePrefix: '欢迎来到',
     titleHighlight: '《魔法小导演》',
     titleSuffix: 'AI 动画游乐园！',
-    subtitle: '不用识字、不用懂电脑！跟着云朵小画师点点、草莓小熊团团和棉花糖小兔糖糖，像搭乐高一样闯过 6 关，亲手“变”出一部会动、会说话的原创小动画！',
+    subtitle: '不用识字、不用懂电脑！点一点大图、听点点讲故事，像搭乐高一样 6 步变出会动会说话的小动画！',
     ctaPrimary: '马上开始 6 关大冒险',
     ctaSpeak: '点点欢迎你（语音听故事）',
     welcomeSpeech: '欢迎来到魔法小导演AI动画游乐园！我是住在电脑里的云朵魔法小画师点点。今天只要你像搭乐高一样告诉我你的奇思妙想，我挥挥彩虹画笔，就能帮你变出一部会动、会说话的可爱动画片哦！'

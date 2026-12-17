@@ -114,6 +114,9 @@
 
   function switchTab(tab) {
     activeTab = tab;
+    if (tab === 'home') app().goView('home', false);
+    else if (tab === 'warmup') app().goView('warmup', false);
+    else if (tab === 'stages') app().goStep(selectedStageIdx + 1, false);
     renderDrawerTabs();
     renderDrawerBody();
   }
@@ -449,6 +452,7 @@
   // ==================== STORY & LEGO CRUD ====================
   function selectEditorStage(idx) {
     selectedStageIdx = idx;
+    app().goStep(idx + 1, false);
     renderDrawerBody();
   }
 

@@ -117,6 +117,25 @@ body.drawer-open {
   padding-right: 430px;
 }
 
+body.drawer-open .container {
+  max-width: 100%;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+body.drawer-open .stepper-bar {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+body.drawer-open .storybook-cover,
+body.drawer-open .stage-top-grid {
+  grid-template-columns: 1fr;
+}
+
+body.drawer-open .style-grid {
+  grid-template-columns: repeat(2, 1fr);
+}
+
 body.drawer-open .nav-links {
   display: none;
 }
@@ -138,6 +157,7 @@ body.drawer-open .mobile-menu-btn {
   width: 430px;
   max-width: 96vw;
   height: 100vh;
+  font-family: var(--font-ui);
   background: #FFFFFF;
   border-left: 4px solid #D8C4FF;
   box-shadow: -12px 0 36px rgba(58, 43, 38, 0.18);
@@ -386,6 +406,7 @@ body.drawer-open .mobile-menu-btn {
 }
 
 .img-modal {
+  font-family: var(--font-ui);
   background: #fff;
   border: 4px solid #FFD88A;
   border-radius: 24px;
