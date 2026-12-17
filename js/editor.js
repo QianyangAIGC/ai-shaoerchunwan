@@ -109,18 +109,19 @@
   }
 
   function renderDrawerTabs() {
+    const k = (name) => (window.KawaiiIcons ? window.KawaiiIcons.render(name, 'k-xs') : '');
     const tabs = [
-      { id: 'home', label: '🏠 首页导航' },
-      { id: 'warmup', label: '🧸 主角热身' },
-      { id: 'stages', label: '🎬 6关文案' },
-      { id: 'stories', label: '📚 故事库' },
-      { id: 'styles', label: '👗 画风积木' },
-      { id: 'publish', label: '🚀 图库与发布' }
+      { id: 'home', icon: 'home', label: '首页导航' },
+      { id: 'warmup', icon: 'rainbow', label: '主角热身' },
+      { id: 'stages', icon: 'clapper', label: '6关文案' },
+      { id: 'stories', icon: 'book', label: '故事库' },
+      { id: 'styles', icon: 'dress', label: '画风积木' },
+      { id: 'publish', icon: 'rocket', label: '图库发布' }
     ];
     const el = document.getElementById('drawer-tabs');
     if (!el) return;
     el.innerHTML = tabs.map(t => `
-      <button type="button" class="drawer-tab-btn ${activeTab === t.id ? 'active' : ''}" onclick="window.CoursewareEditor.switchTab('${t.id}')">${t.label}</button>
+      <button type="button" class="drawer-tab-btn ${activeTab === t.id ? 'active' : ''}" style="display:inline-flex;align-items:center;justify-content:center;gap:5px;" onclick="window.CoursewareEditor.switchTab('${t.id}')">${k(t.icon)}<span>${t.label}</span></button>
     `).join('');
   }
 

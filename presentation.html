@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>📊 《魔法小导演》项目需求与成果演示报告</title>
+  <style>
+    :root {
+      --cream: #FFF9F0;
+      --card: #FFFFFF;
+      --ink: #3A2B26;
+      --muted: #6E5B53;
+      --coral: #FF6B81;
+      --sky: #45AAF2;
+      --sun: #FFB830;
+      --mint: #2BCBBA;
+      --purple: #8854D0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+      background: #2C2220;
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Presenter Bar */
+    .deck-bar {
+      background: rgba(255, 250, 243, 0.96);
+      border-bottom: 3px solid #F2DEC4;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .deck-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      font-size: 16px;
+      color: var(--ink);
+    }
+
+    .deck-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .deck-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 2px solid #EBD7C0;
+      background: #fff;
+      color: var(--ink);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      font-family: inherit;
+      transition: all 0.16s;
+    }
+    .deck-btn:hover { background: #FFF4E0; border-color: var(--sun); }
+    .deck-btn.primary { background: linear-gradient(180deg, #FF7D91, var(--coral)); color: #fff; border-color: #E85269; }
+    .deck-btn.mint { background: #E4FBF6; color: #0B6B5E; border-color: #8DECE0; }
+
+    .slide-counter {
+      font-weight: 900;
+      font-size: 14px;
+      color: #8C5300;
+      background: #FFF3CC;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 2px solid #FFD66B;
+    }
+
+    /* Stage Wrapper */
+    .stage-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 22px 20px 30px;
+    }
+
+    .slide {
+      display: none;
+      width: 1120px;
+      max-width: 100%;
+      min-height: 630px;
+      background: var(--cream);
+      background-image:
+        radial-gradient(circle at 8% 12%, rgba(255, 224, 130, 0.32) 0%, transparent 32%),
+        radial-gradient(circle at 92% 14%, rgba(133, 212, 255, 0.3) 0%, transparent 32%),
+        radial-gradient(circle at 88% 88%, rgba(255, 179, 198, 0.25) 0%, transparent 34%);
+      border-radius: 28px;
+      border: 5px solid #FFE2B2;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
+      padding: 36px 42px 30px;
+      position: relative;
+      overflow: hidden;
+      flex-direction: column;
+      justify-content: space-between;
+      animation: slideIn 0.28s ease;
+    }
+
+    .slide.active { display: flex; }
+    @keyframes slideIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    .k-icon { display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; flex-shrink: 0; filter: drop-shadow(0 2px 3px rgba(78, 52, 46, 0.14)); }
+    .k-icon svg { width: 100%; height: 100%; display: block; }
+    .k-xs { width: 17px; height: 17px; }
+    .k-sm { width: 22px; height: 22px; }
+    .k-md { width: 28px; height: 28px; }
+    .k-lg { width: 38px; height: 38px; }
+    .k-xl { width: 48px; height: 48px; }
+
+    .slide-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      border-bottom: 2.5px dashed #EEDCC6;
+      padding-bottom: 12px;
+    }
+
+    .slide-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: #FFF0CC;
+      color: #8F5200;
+      font-size: 13px;
+      font-weight: 900;
+      padding: 4px 13px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .slide h1 { font-size: 36px; font-weight: 900; line-height: 1.25; }
+    .slide h2 { font-size: 27px; font-weight: 900; line-height: 1.3; }
+    .slide-page-tag { font-size: 13px; font-weight: 900; color: var(--muted); background: #fff; border: 2px solid #EFE0CC; padding: 5px 12px; border-radius: 999px; }
+
+    .slide-body { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+
+    .slide-foot {
+      margin-top: 16px;
+      padding-top: 10px;
+      border-top: 2px solid rgba(96, 67, 45, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    /* Layout Helpers */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: stretch; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .grid-6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+    @media (max-width: 860px) {
+      .grid-2, .grid-3, .grid-4, .grid-6 { grid-template-columns: 1fr; }
+      .slide { padding: 22px 20px; }
+    }
+
+    .card {
+      background: #fff;
+      border: 3px solid #F1E3D2;
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 6px 16px rgba(96, 67, 45, 0.06);
+    }
+    .card.pink { background: #FFF4F7; border-color: #FFC6D4; }
+    .card.blue { background: #F0F9FF; border-color: #BBE2FF; }
+    .card.yellow { background: #FFF9E6; border-color: #FFE08A; }
+    .card.mint { background: #ECFDF9; border-color: #9AECE1; }
+    .card.purple { background: #F6F1FF; border-color: #D8C4FF; }
+
+    .card h3 { font-size: 17.5px; font-weight: 900; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+    .card p, .card li { font-size: 14.5px; color: #54423B; line-height: 1.65; }
+    .card ul { padding-left: 18px; }
+    .card li { margin-bottom: 4px; }
+
+    /* Cover Slide */
+    .cover-grid { display: grid; grid-template-columns: 1.08fr 1fr; gap: 28px; align-items: center; }
+    @media (max-width: 860px) { .cover-grid { grid-template-columns: 1fr; } }
+    .cover-art { border-radius: 24px; overflow: hidden; border: 5px solid #FFE0A3; box-shadow: 0 14px 32px rgba(96, 67, 45, 0.16); }
+    .cover-art img { width: 100%; display: block; object-fit: cover; }
+
+    .metric-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 18px; }
+    .metric-pill { background: #fff; border: 2.5px solid #F2DFC6; border-radius: 16px; padding: 12px 10px; text-align: center; }
+    .metric-pill strong { display: block; font-size: 22px; color: var(--coral); font-weight: 900; }
+    .metric-pill span { font-size: 12.5px; font-weight: 800; color: var(--muted); }
+
+    /* PRD Table */
+    .prd-table { width: 100%; border-collapse: separate; border-spacing: 0 8px; font-size: 14px; }
+    .prd-table th { text-align: left; padding: 10px 14px; background: #FFEEC4; color: #6E3E00; font-weight: 900; }
+    .prd-table th:first-child { border-radius: 12px 0 0 12px; }
+    .prd-table th:last-child { border-radius: 0 12px 12px 0; }
+    .prd-table td { background: #fff; padding: 11px 14px; border-top: 2px solid #F2E4D4; border-bottom: 2px solid #F2E4D4; vertical-align: top; }
+    .prd-table td:first-child { border-left: 2px solid #F2E4D4; border-radius: 12px 0 0 12px; font-weight: 900; color: #B02B48; }
+    .prd-table td:last-child { border-right: 2px solid #F2E4D4; border-radius: 0 12px 12px 0; }
+
+    /* 6-Step Flow Cards */
+    .step-mini { background: #fff; border: 3px solid #EFE0CE; border-radius: 18px; padding: 14px 10px; text-align: center; }
+    .step-med { width: 52px; height: 52px; margin: 0 auto 8px; border-radius: 17px; display: flex; align-items: center; justify-content: center; }
+    .step-med.m1 { background: #FFE699; }
+    .step-med.m2 { background: #FFC4D6; }
+    .step-med.m3 { background: #B8E2FF; }
+    .step-med.m4 { background: #A8F2E7; }
+    .step-med.m5 { background: #DEC9FF; }
+    .step-med.m6 { background: #FFD1A6; }
+
+    /* Style Preview Strip */
+    .style-thumb-card { background: #fff; border: 2.5px solid #EFE0CE; border-radius: 16px; overflow: hidden; text-align: center; }
+    .style-thumb-card img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; }
+    .style-thumb-card div { padding: 7px 6px; font-size: 13px; font-weight: 900; }
+
+    /* Icon Showcase Wall */
+    .icon-wall { display: grid; grid-template-columns: repeat(8, 1fr); gap: 10px; margin-top: 12px; }
+    @media (max-width: 720px) { .icon-wall { grid-template-columns: repeat(4, 1fr); } }
+    .icon-tile { background: #fff; border: 2px solid #F0E1CE; border-radius: 14px; padding: 10px 6px; text-align: center; }
+    .icon-tile span.lbl { display: block; font-size: 11px; font-weight: 800; color: var(--muted); margin-top: 4px; }
+
+    /* Arch Flow */
+    .arch-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 12px 0; }
+    .arch-node { flex: 1; min-width: 150px; background: #fff; border: 3px solid #C5E4FF; border-radius: 18px; padding: 14px; text-align: center; }
+    .arch-arrow { font-size: 24px; font-weight: 900; color: var(--coral); }
+
+    /* Overview Modal */
+    .overview-modal { display: none; position: fixed; inset: 0; background: rgba(30, 22, 18, 0.85); z-index: 200; padding: 28px; overflow-y: auto; }
+    .overview-modal.open { display: block; }
+    .overview-grid { max-width: 1100px; margin: 20px auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+    .ov-card { background: #FFF9F0; border: 3px solid #FFE0A3; border-radius: 16px; padding: 16px; cursor: pointer; transition: transform 0.16s; }
+    .ov-card:hover { transform: translateY(-3px); border-color: var(--coral); }
+
+    /* Print Mode: all slides become crisp landscape PDF pages! */
+    @page { size: A4 landscape; margin: 0; }
+    @media print {
+      body { background: #fff; }
+      .deck-bar, .overview-modal { display: none !important; }
+      .stage-wrap { display: block; padding: 0; }
+      .slide {
+        display: flex !important;
+        width: 297mm;
+        height: 209mm;
+        min-height: 0;
+        border-radius: 0;
+        border: none;
+        box-shadow: none;
+        page-break-after: always;
+        break-after: page;
+      }
+      .slide:last-child { page-break-after: auto; break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="deck-bar">
+    <div class="deck-brand">
+      <span id="bar-logo"></span>
+      <span>《魔法小导演》项目需求与成果演示报告</span>
+    </div>
+    <div class="deck-controls">
+      <button class="deck-btn" onclick="prevSlide()">← 上一页</button>
+      <span class="slide-counter" id="slide-counter">1 / 10</span>
+      <button class="deck-btn" onclick="nextSlide()">下一页 →</button>
+      <button class="deck-btn" onclick="toggleOverview()">📑 目录总览</button>
+      <button class="deck-btn mint" onclick="window.print()">🖨️ 导出 PDF</button>
+      <a class="deck-btn primary" href="./index.html" target="_blank">🚀 打开实操课件</a>
+    </div>
+  </header>
+
+  <main class="stage-wrap">
+    <!-- ==================== SLIDE 1: COVER ==================== -->
+    <section class="slide active" data-title="封面：项目总览">
+      <div class="slide-top">
+        <div>
+          <span class="slide-kicker" data-ic="clapper">PROJECT PRD & DEMO PRESENTATION · 2026</span>
+          <h1>《魔法小导演》4–8 岁 AI 动画启蒙全套课件</h1>
+        </div>
+        <span class="slide-page-tag">01 / 10</span>
+      </div>
+      <div class="slide-body">
+        <div class="cover-grid">
+          <div>
+            <h2 style="color:#D93855;margin-bottom:12px;">项目需求规格说明书（PRD）与成果演示报告</h2>
+            <p style="font-size:17px;color:#54423B;line-height:1.8;margin-bottom:14px;">
+              一套专为 <strong>4–8 岁零基础儿童</strong> 与 <strong>新手家长/启蒙老师</strong> 打造的互动绘本式 AI 动画课程系统——全程零技术黑话，集 <strong>原创卡通绘本插画 + 定制糖果风 SVG 图标体系 + 6 步闯关互动网页 + 自研前端可视化内容编辑器 + A4 可打印物料 + Coze 静态部署架构</strong> 于一体。
+            </p>
+            <div class="metric-row">
+              <div class="metric-pill"><strong>0 黑话</strong><span>第0课+6步童话流程</span></div>
+              <div class="metric-pill"><strong>30 枚</strong><span>定制糖果风矢量图标</span></div>
+              <div class="metric-pill"><strong>100% 自控</strong><span>内置页内可视化编辑器</span></div>
+            </div>
+          </div>
+          <div class="cover-art">
+            <img src="./assets/images/00-cover-mascot.jpg" alt="魔法小导演原创卡通主角团" />
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>提示：按键盘 ← / → 或点击顶部按钮翻页</span>
+        <span>适用交付：家庭亲子启蒙 · 幼儿园/机构课堂 · Coze 静态网站</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 2: BACKGROUND & PAIN POINTS ==================== -->
+    <section class="slide" data-title="项目背景与核心痛点">
+      <div class="slide-top">
+        <div>
+          <span class="slide-kicker" data-ic="bulb">01 · 项目背景与用户痛点洞察</span>
+          <h2>为什么现有 AI 教程 4–8 岁孩子根本听不懂？</h2>
+        </div>
+        <span class="slide-page-tag">02 / 10</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-3">
+          <div class="card pink">
+            <h3 data-ic="rainbow">儿童端痛点（4–8 岁）</h3>
+            <ul>
+              <li><strong>不识字、不懂术语</strong>：听到“大模型、Prompt、分镜、图生视频、景别”立刻走神。</li>
+              <li><strong>不懂动画原理</strong>：以为小熊真住在电视里，不理解为何先画静图再变视频。</li>
+              <li><strong>专注力仅 15–20 分钟</strong>：纯文字 PPT 或漫长等待极易烦躁放弃。</li>
+            </ul>
+          </div>
+          <div class="card purple">
+            <h3 data-ic="parent">家长 / 老师端痛点</h3>
+            <ul>
+              <li><strong>自身零基础怕讲错</strong>：面对即梦/可灵/剪映满屏按钮发怵，不知怎么开场。</li>
+              <li><strong>最怕现场冷场与翻车</strong>：娃说“我不知道”、AI 画歪三只手或主角变脸不知如何救场。</li>
+              <li><strong>二次定制门槛高</strong>：想改机构名称、换图片或加新故事，不懂写 HTML 代码。</li>
+            </ul>
+          </div>
+          <div class="card mint">
+            <h3 data-ic="sparkle">本项目的破局设计原则</h3>
+            <ul>
+              <li><strong>全童话比喻转译</strong>：所有技术词变为餐盘、魔法外套、望远镜、穿珠子等生活体验。</li>
+              <li><strong>双视角同屏陪跑</strong>：孩子看绘本听朗读点积木，家长随时展开分龄锦囊与救场话术。</li>
+              <li><strong>所见即所得自控</strong>：内置可视化编辑器，零代码改字换图，一键导出部署 Coze。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>《魔法小导演》项目需求与演示报告</span>
+        <span>痛点 → 解决方案一一闭环</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 3: PRD REQUIREMENTS MATRIX ==================== -->
+    <section class="slide" data-title="核心需求矩阵 (PRD)">
+      <div class="slide-top">
+        <div>
+          <span class="slide-kicker" data-ic="book">02 · 产品需求规格矩阵 (PRD)</span>
+          <h2>四大核心需求域与交付验收标准</h2>
+        </div>
+        <span class="slide-page-tag">03 / 10</span>
+      </div>
+      <div class="slide-body">
+        <table class="prd-table">
+          <thead>
+            <tr>
+              <th style="width:18%;">需求模块</th>
+              <th style="width:36%;">核心功能需求</th>
+              <th style="width:28%;">目标用户价值</th>
+              <th style="width:18%;">交付状态</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>① 零门槛课程内容</td>
+              <td>第 0 课手翻书原理 + 6 步完整 AI 动画流程 + 4 大画风对比 + 每步趣味填空提示词 + 4 套完整主题故事</td>
+              <td>4–8 岁不识字也能听懂玩会，15–60 分钟产出处女作</td>
+              <td><strong style="color:#0D8A7B;">✅ 100% 交付</strong></td>
+            </tr>
+            <tr>
+              <td>② 家长辅导与安全</td>
+              <td>4–5 岁 / 6–8 岁分龄指南、逐关冷场救场句、剪映 5 步按钮速通 + 零剪辑保底、AI 隐私与真假安全约定</td>
+              <td>完全不懂 AI 的家长拿来就能照着念、零焦虑陪跑</td>
+              <td><strong style="color:#0D8A7B;">✅ 100% 交付</strong></td>
+            </tr>
+            <tr>
+              <td>③ 美学与互动体验</td>
+              <td>原创卡通 IP 插画 + 30 枚手绘糖果风 SVG 图标 + 完整响应式导航栏 + 语音朗读 + 涂鸦变 3D + A4 打卡/奖状</td>
+              <td>绘本级视觉质感，线上下结合护眼，仪式感拉满</td>
+              <td><strong style="color:#0D8A7B;">✅ 100% 交付</strong></td>
+            </tr>
+            <tr>
+              <td>④ 可视化编辑与部署</td>
+              <td>页内直接改字、15 处本地上传/URL 换图、6 标签总控台、新增/删除故事与积木、访客防误改 `?edit=1`、Git + Coze 静态导出</td>
+              <td>无需懂代码即可完全掌控前端内容，零后端极速上线 Coze</td>
+              <td><strong style="color:#0D8A7B;">✅ 100% 交付</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="slide-foot">
+        <span>《魔法小导演》项目需求与演示报告</span>
+        <span>全部需求 100% 覆盖并经浏览器端到端实测</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 4: PEDAGOGY & 6-STEP FLOW ==================== -->
+    <section class="slide" data-title="教学法与 6 步动画流程">
+      <div class="slide-top">
+        <div>
+          <span class="slide-kicker" data-ic="map">03 · 零黑话儿童教学法架构</span>
+          <h2>第 0 课原理实验 + 6 步童话比喻全链路</h2>
+        </div>
+        <span class="slide-page-tag">04 / 10</span>
+      </div>
+      <div class="slide-body">
+        <div class="card blue" style="margin-bottom:16px;padding:14px 18px;">
+          <h3 data-ic="rainbow">课前热身（第 0 课 · 3 分钟破冰）</h3>
+          <p><strong>小魔术 1《30 秒手翻书》</strong>：慢翻/快翻 2 张静止小熊画，秒懂“动画=静止画连起来放”；<strong>小魔术 2《糊涂话 vs 魔法咒语》</strong>：“画只熊”画出光秃圆圈 vs 说清细节变出毛绒草莓小熊，秒懂提示词！</p>
+        </div>
+        <div class="grid-6">
+          <div class="step-mini">
+            <div class="step-med m1" data-ic="gift" data-size="k-lg"></div>
+            <div style="font-size:12px;color:var(--muted);font-weight:800;">第 1 关 · 剧本</div>
+            <div style="font-size:15px;font-weight:900;margin:3px 0;">魔法故事盒</div>
+            <p style="font-size:12.5px;color:#5A4840;">比喻：幼儿园<strong>三格小餐盘</strong>（遇见→冒险→欢呼）</p>
+          </div>
+          <div class="step-mini">
+            <div class="step-med m2" data-ic="dress" data-size="k-lg"></div>
+            <div style="font-size:12px;color:var(--muted);font-weight:800;">第 2 关 · 风格</div>
+            <div style="font-size:15px;font-weight:900;margin:3px 0;">画风换装间</div>
+            <p style="font-size:12.5px;color:#5A4840;">比喻：选<strong>魔法外套</strong> + 主角 3 记号身份证防变脸</p>
+          </div>
+          <div class="step-mini">
+            <div class="step-med m3" data-ic="brush" data-size="k-lg"></div>
+            <div style="font-size:12px;color:var(--muted);font-weight:800;">第 3 关 · 生图</div>
+            <div style="font-size:15px;font-weight:900;margin:3px 0;">彩虹画画卡</div>
+            <p style="font-size:12.5px;color:#5A4840;">比喻：举<strong>望远镜</strong> + 搭 4 块积木 + 涂鸦变 3D</p>
+          </div>
+          <div class="step-mini">
+            <div class="step-med m4" data-ic="wand" data-size="k-lg"></div>
+            <div style="font-size:12px;color:var(--muted);font-weight:800;">第 4 关 · 视频</div>
+            <div style="font-size:15px;font-weight:900;margin:3px 0;">动动大魔法</div>
+            <p style="font-size:12.5px;color:#5A4840;">比喻：<strong>123 木头人不许不动啦</strong>（一次只变 1 动作）</p>
+          </div>
+          <div class="step-mini">
+            <div class="step-med m5" data-ic="music" data-size="k-lg"></div>
+            <div style="font-size:12px;color:var(--muted);font-weight:800;">第 5 关 · 声效</div>
+            <div style="font-size:15px;font-weight:900;margin:3px 0;">声音糖果屋</div>
+            <p style="font-size:12.5px;color:#5A4840;">比喻：给静音动画撒<strong>说话+叮咚+木琴</strong>三颗糖</p>
+          </div>
+          <div class="step-mini">
+            <div class="step-med m6" data-ic="popcorn" data-size="k-lg"></div>
+            <div style="font-size:12px;color:var(--muted);font-weight:800;">第 6 关 · 合成</div>
+            <div style="font-size:15px;font-weight:900;margin:3px 0;">穿珠首映礼</div>
+            <p style="font-size:12.5px;color:#5A4840;">比喻：<strong>金丝线穿珠子</strong> + 家庭爆米花首映颁奖</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>《魔法小导演》项目需求与演示报告</span>
+        <span>专业术语 100% 隐藏于家长对照表，儿童界面纯童话表达</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 5: VISUAL IP, 4 STYLES & KAWAII ICON SYSTEM ==================== -->
+    <section class="slide" data-title="视觉 IP、四大画风与图标美学升级">
+      <div class="slide-top">
+        <div>
+          <span class="slide-kicker" data-ic="dress">04 · 视觉设计语言与图标美学升级</span>
+          <h2>统一暖萌绘本画风 + 专属手绘糖果风 SVG 图标库</h2>
+        </div>
+        <span class="slide-page-tag">05 / 10</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-4" style="margin-bottom:14px;">
+          <div class="style-thumb-card"><img src="./assets/images/style-3d-plush.jpg" alt="3D毛绒风" /><div>毛绒绒 3D 玩具风</div></div>
+          <div class="style-thumb-card"><img src="./assets/images/style-watercolor.jpg" alt="水彩绘本风" /><div>暖暖水彩绘本风</div></div>
+          <div class="style-thumb-card"><img src="./assets/images/style-clay.svg" alt="橡皮泥风" /><div>捏捏橡皮泥风</div></div>
+          <div class="style-thumb-card"><img src="./assets/images/style-crayon.svg" alt="蜡笔涂鸦风" /><div>童趣蜡笔涂鸦风</div></div>
+        </div>
+        <div class="card yellow" style="padding:14px 16px;">
+          <h3 data-ic="sparkle" style="margin-bottom:4px;">全新图标美化成果：30 枚定制糖果绘本风矢量图标（告别生硬系统 Emoji！）</h3>
+          <p style="font-size:13.5px;">统一 <code>#4E342E</code> 暖可可圆润描边 + 马卡龙立体色块 + 糖果光泽高光，全覆盖导航栏、6 关勋章、魔法星、按钮、编辑器与打印物料：</p>
+          <div class="icon-wall" id="icon-showcase-wall"></div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>《魔法小导演》项目需求与演示报告</span>
+        <span>图标库文件：js/icons.js · 纯矢量零模糊、离线可用</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 6: INTERACTIVE HIGHLIGHTS ==================== -->
+    <section class="slide" data-title="核心互动体验亮点">
+      <div class="slide-top">
+        <div>
+          <span class="slide-kicker" data-ic="lego">05 · 沉浸式儿童互动体验设计</span>
+          <h2>让不识字的 4 岁娃也能主动玩起来的 6 大互动玩具</h2>
+        </div>
+        <span class="slide-page-tag">06 / 10</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-3">
+          <div class="card blue">
+            <h3 data-ic="speaker">全站童趣语音伴读</h3>
+            <p>内置浏览器中文语音朗读，每关右上角点“点点读给你听”，4–5 岁不识字的小朋友也能像听绘本一样自主探索。</p>
+          </div>
+          <div class="card pink">
+            <h3 data-ic="clapper">4 大故事 6 关全联动</h3>
+            <p>在第 1 关一键切换《草莓小熊》《恐龙蛋糕店》《太空小猫》《章鱼消防车》，后续主角身份证、画卡、动作、台词、配乐与奖状全自动同步。</p>
+          </div>
+          <div class="card yellow">
+            <h3 data-ic="lego">魔法积木盒 + 自由脑洞</h3>
+            <p>点选“望远镜+谁+在哪+干嘛+画风”自动拼接咒语，并开放 3 格自由填空，孩子的任意野生脑洞秒变规范提示词。</p>
+          </div>
+          <div class="card mint">
+            <h3 data-ic="brush">隐藏大招：涂鸦变 3D</h3>
+            <p>配套 A4 四格手绘涂鸦纸，先离线蜡笔涂鸦，再手机拍照传 AI 变立体动画——保护视力，更让孩子 100% 拥有创作主体感。</p>
+          </div>
+          <div class="card purple">
+            <h3 data-ic="music">离线合成声音糖果屋</h3>
+            <p>基于 Web Audio API 纯代码合成魔法铃、泡泡爆、快乐木琴与成功欢呼音效，零外链延迟、断网照样叮咚作响。</p>
+          </div>
+          <div class="card">
+            <h3 data-ic="trophy">6 星闯关 + 烟花颁奖</h3>
+            <p>每关点亮一颗糖果魔法星并触发漫天彩纸烟花；输入娃的昵称和片名即时生成电子与 A4 打印版《小小 AI 动画大导演结业奖状》。</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>《魔法小导演》项目需求与演示报告</span>
+        <span>实操提示词均已去客套词、去品牌敏感词、去画内数字干扰</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 7: PARENT COACHING & SAFETY ==================== -->
+    <section class="slide" data-title="家长陪跑与安全护航体系">
+      <div class="slide-top">
+        <div>
+          <span class="slide-kicker" data-ic="shield">06 · 新手家长陪跑与儿童 AI 安全体系</span>
+          <h2>让完全不懂 AI 的爸妈，零焦虑带出高自信小导演</h2>
+        </div>
+        <span class="slide-page-tag">07 / 10</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card purple">
+            <h3 data-ic="parent">分龄陪跑 + 逐关冷场救场话术</h3>
+            <ul>
+              <li><strong>4–5 岁小童</strong>：拆成 3 天、每次 15 分钟，用二选一选择题引导，首部作品推荐“1 主角 + 1 小道具”防串台。</li>
+              <li><strong>6–8 岁大童</strong>：周末 45–60 分钟通关，自主拼积木、画草图、当全片配音导演。</li>
+              <li><strong>逐关冷场急救包</strong>：每关附带孩子说“我不知道”时的张口救场金句，以及 AI 画歪“三手怪”幽默转化法。</li>
+              <li><strong>全局开关切换</strong>：顶部一键展开/隐藏全站家长锦囊，备课与陪玩互不干扰。</li>
+            </ul>
+          </div>
+          <div class="card mint">
+            <h3 data-ic="shield">零门槛工具链 + AI 安全小侦探</h3>
+            <ul>
+              <li><strong>剪映小白 5 步按钮速通</strong>：精确标注【开始创作】【删除片尾】【音量 20%】【录音】【导出】按钮名。</li>
+              <li><strong>零剪辑偷懒保底版</strong>：娃困了或不想剪辑，直接全屏放 1 段 5 秒动图现场配音照样颁奖。</li>
+              <li><strong>隐私红线守护</strong>：明确提醒绝不上传孩子真实正脸、真实姓名和幼儿园地址给陌生网站。</li>
+              <li><strong>真假辨别与护眼</strong>：区分童话魔法与现实危险动作，先纸笔后屏幕、每 20 分钟让点点“充电护眼”。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>《魔法小导演》项目需求与演示报告</span>
+        <span>配套独立 5 分钟速通文档：03-家长陪跑与零基础辅导指南.md</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 8: VISUAL CMS EDITOR ==================== -->
+    <section class="slide" data-title="自研前端可视化内容编辑器">
+      <div class="slide-top">
+        <div>
+          <span class="slide-kicker" data-ic="edit">07 · 100% 前端自控能力</span>
+          <h2>内置可视化内容编辑器（Visual CMS）：所见即所得</h2>
+        </div>
+        <span class="slide-page-tag">08 / 10</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card yellow">
+            <h3 data-ic="edit">双模式自由修改所有文字</h3>
+            <ul>
+              <li><strong>页内点选直接改</strong>：开启“编辑内容”后，页面全部文字出现紫色虚线高亮，点哪里改哪里，实时保存不丢焦点。</li>
+              <li><strong>6 标签右侧总控台</strong>：集中精修首页导航、主角热身、6 关文案/朗读稿/家长锦囊、故事库、画风与积木词库。</li>
+              <li><strong>自由扩展内容</strong>：支持一键 <strong>➕ 新增/删除自定义故事</strong> 与 <strong>➕ 新增/删除魔法积木</strong>，适配不同主题课。</li>
+            </ul>
+          </div>
+          <div class="card blue">
+            <h3 data-ic="photo">全站 15 处图片一键更换 & 防误改</h3>
+            <ul>
+              <li><strong>三合一换图弹窗</strong>：支持 <strong>本地上传（自动画布压缩防超限）</strong>、<strong>粘贴在线图床 URL / 相对路径</strong>、<strong>一键恢复原图</strong>。</li>
+              <li><strong>全站图库总览</strong>：在“图库发布”页一屏查看并替换封面、3 头像、破冰图、4 画风图、6 关大插画。</li>
+              <li><strong>访客防误改暗号</strong>：可勾选对普通访客隐藏“编辑内容”按钮，您本人随时通过 <code>?edit=1</code> 或双击页脚唤出编辑。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>《魔法小导演》项目需求与演示报告</span>
+        <span>修改结果实时同步至 print.html 可打印打卡卡与结业奖状</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 9: TECH ARCHITECTURE & COZE DEPLOY ==================== -->
+    <section class="slide" data-title="技术架构、QA 验收与 Coze 部署">
+      <div class="slide-top">
+        <div>
+          <span class="slide-kicker" data-ic="rocket">08 · 轻量化工程架构与 Coze 部署链路</span>
+          <h2>单数据源零后端架构：改完即导出，Git 一键上 Coze</h2>
+        </div>
+        <span class="slide-page-tag">09 / 10</span>
+      </div>
+      <div class="slide-body">
+        <div class="arch-row">
+          <div class="arch-node">
+            <div data-ic="book" data-size="k-lg"></div>
+            <strong style="display:block;margin:6px 0 4px;">data/courseware-data.js</strong>
+            <p style="font-size:12.5px;color:var(--muted);">全站唯一数据源<br/>文字/图片/故事/导航</p>
+          </div>
+          <span class="arch-arrow">➔</span>
+          <div class="arch-node" style="border-color:#FFC4D6;">
+            <div data-ic="edit" data-size="k-lg"></div>
+            <strong style="display:block;margin:6px 0 4px;">js/app.js + editor.js</strong>
+            <p style="font-size:12.5px;color:var(--muted);">数据驱动渲染 + CMS<br/>自动 localStorage 持久化</p>
+          </div>
+          <span class="arch-arrow">➔</span>
+          <div class="arch-node" style="border-color:#FFE08A;">
+            <div data-ic="print" data-size="k-lg"></div>
+            <strong style="display:block;margin:6px 0 4px;">index + print + report</strong>
+            <p style="font-size:12.5px;color:var(--muted);">纯相对路径零构建<br/>双击/HTTPS 双兼容</p>
+          </div>
+          <span class="arch-arrow">➔</span>
+          <div class="arch-node" style="border-color:#9AECE1;">
+            <div data-ic="rocket" data-size="k-lg"></div>
+            <strong style="display:block;margin:6px 0 4px;">Git ➔ Coze 静态托管</strong>
+            <p style="font-size:12.5px;color:var(--muted);">导出覆盖 data.js<br/>push 即全网生效</p>
+          </div>
+        </div>
+        <div class="grid-2" style="margin-top:14px;">
+          <div class="card mint">
+            <h3 data-ic="check">3 轮浏览器自动化端到端验收</h3>
+            <p>已历经 3 轮真实浏览器交互验收：<strong>0 JS 控制台报错、0 破损图片、全 6 关联动正常、换图上传与恢复默认正常、新增故事持久化正常、A4 打印无溢出</strong>，并即时修复了窄屏导航换行与弹窗虚线框细节。</p>
+          </div>
+          <div class="card purple">
+            <h3 data-ic="rocket">Coze 站上线 3 步曲</h3>
+            <p>① 在网页内置编辑器微调您要的文字/图片并勾选“访客隐藏编辑”；② 点击“导出 courseware-data.js”覆盖仓库同名文件；③ <code>git push</code> 并一键部署至 Coze 静态站点。</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>《魔法小导演》项目需求与演示报告</span>
+        <span>本地 Git 仓库已初始化 main 分支并完成规范提交</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 10: DELIVERABLES & NEXT STEPS ==================== -->
+    <section class="slide" data-title="交付清单与一键体验">
+      <div class="slide-top">
+        <div>
+          <span class="slide-kicker" data-ic="trophy">09 · 最终交付资产与下一步行动</span>
+          <h2>整套工程已就绪，随时授权推送上线 Coze！</h2>
+        </div>
+        <span class="slide-page-tag">10 / 10</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2" style="margin-bottom:18px;">
+          <div class="card">
+            <h3 data-ic="book">完整交付资产包</h3>
+            <ul>
+              <li><strong>互动主课件</strong>：<code>index.html</code>（含导航栏、30 枚糖果 SVG 图标、全内容编辑器）</li>
+              <li><strong>A4 可打印物料</strong>：<code>print.html</code>（6 张打卡卡 + 四格涂鸦纸 + 自动联动奖状）</li>
+              <li><strong>项目演示报告</strong>：<code>presentation.html</code>（本 10 页互动幻灯片，支持导 PDF）</li>
+              <li><strong>配套 3 份文档</strong>：儿童逐字稿 + 提示词积木手册 + 零基础家长陪跑指南</li>
+              <li><strong>插画与图标资产</strong>：13 张原创绘本插画 + <code>js/icons.js</code> 30 枚定制图标</li>
+            </ul>
+          </div>
+          <div class="card yellow">
+            <h3 data-ic="rocket">下一步即可开展</h3>
+            <ul>
+              <li><strong>① 授权推送 Git</strong>：提供您的 GitHub/Gitee 仓库地址，一键关联远程并推送 <code>main</code> 分支。</li>
+              <li><strong>② 发布 Coze 站</strong>：一键部署至 Coze 静态空间，生成公开链接供家长与小朋友扫码体验。</li>
+              <li><strong>③ 持续低成本扩展</strong>：后续可用内置编辑器随时新增节日主题故事、替换机构 Logo 或导入新插画。</li>
+            </ul>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:center;gap:14px;flex-wrap:wrap;">
+          <a class="deck-btn primary" style="padding:12px 24px;font-size:16px;" href="./index.html" target="_blank">🚀 立即体验美化版互动课件</a>
+          <a class="deck-btn mint" style="padding:12px 24px;font-size:16px;" href="./print.html" target="_blank">🖨️ 查看 A4 可打印任务卡与奖状</a>
+          <button class="deck-btn" style="padding:12px 24px;font-size:16px;" onclick="window.print()">📄 一键导出本演示报告 PDF</button>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>感谢观看 · 《魔法小导演》AI 动画启蒙项目</span>
+        <span>祝每一位 4–8 岁小朋友都能快乐当上人生第一部动画的小导演！</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- Slide Overview Modal -->
+  <div class="overview-modal" id="overview-modal" onclick="if(event.target===this) toggleOverview()">
+    <div style="max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;color:#fff;">
+      <h2>📑 演示报告目录总览（共 10 页，点击跳转）</h2>
+      <button class="deck-btn" onclick="toggleOverview()">✕ 关闭</button>
+    </div>
+    <div class="overview-grid" id="overview-grid"></div>
+  </div>
+
+  <script src="./js/icons.js"></script>
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    let cur = 0;
+
+    // Hydrate all custom kawaii SVG icons across the deck
+    const barLogo = document.getElementById('bar-logo');
+    if (barLogo && window.KawaiiIcons) barLogo.innerHTML = window.KawaiiIcons.render('slides', 'k-md');
+
+    document.querySelectorAll('[data-ic]').forEach(el => {
+      if (!window.KawaiiIcons) return;
+      const key = el.dataset.ic;
+      const sz = el.dataset.size || (el.classList.contains('slide-kicker') ? 'k-xs' : 'k-sm');
+      if (el.innerHTML.trim() === '') {
+        el.innerHTML = window.KawaiiIcons.render(key, sz);
+      } else {
+        el.insertAdjacentHTML('afterbegin', window.KawaiiIcons.render(key, sz));
+      }
+    });
+
+    // Populate Slide 5 Kawaii Icon Showcase Wall
+    const showcaseList = [
+      ['clapper', '片场徽章'], ['home', '首页小屋'], ['rainbow', '彩虹热身'], ['map', '闯关地图'],
+      ['gift', '故事盒子'], ['dress', '画风衣橱'], ['brush', '彩虹画笔'], ['wand', '动动魔法'],
+      ['music', '声音糖果'], ['popcorn', '家庭首映'], ['lego', '魔法积木'], ['star', '魔法星星'],
+      ['parent', '家长锦囊'], ['edit', '内容编辑'], ['shield', '安全侦探'], ['trophy', '导演奖杯']
+    ];
+    const wall = document.getElementById('icon-showcase-wall');
+    if (wall && window.KawaiiIcons) {
+      wall.innerHTML = showcaseList.map(([k, lbl]) => `
+        <div class="icon-tile">
+          ${window.KawaiiIcons.render(k, 'k-lg')}
+          <span class="lbl">${lbl}</span>
+        </div>
+      `).join('');
+    }
+
+    function showSlide(idx) {
+      cur = Math.max(0, Math.min(slides.length - 1, idx));
+      slides.forEach((s, i) => s.classList.toggle('active', i === cur));
+      document.getElementById('slide-counter').textContent = `${cur + 1} / ${slides.length}`;
+    }
+
+    function nextSlide() { showSlide(cur + 1); }
+    function prevSlide() { showSlide(cur - 1); }
+
+    function toggleOverview() {
+      const m = document.getElementById('overview-modal');
+      m.classList.toggle('open');
+      if (m.classList.contains('open')) {
+        document.getElementById('overview-grid').innerHTML = slides.map((s, i) => `
+          <div class="ov-card" onclick="showSlide(${i}); toggleOverview();">
+            <div style="font-size:12px;font-weight:900;color:#FF6B81;margin-bottom:4px;">第 ${i + 1} 页</div>
+            <div style="font-size:16px;font-weight:900;">${s.dataset.title}</div>
+          </div>
+        `).join('');
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); nextSlide(); }
+      else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prevSlide(); }
+      else if (e.key === 'Escape') document.getElementById('overview-modal').classList.remove('open');
+    });
+
+    showSlide(0);
+  </script>
+</body>
+</html>

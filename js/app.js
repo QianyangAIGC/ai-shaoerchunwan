@@ -257,8 +257,12 @@
     return `./print.html?name=${encodeURIComponent(state.certKidName || '乐乐')}&movie=${encodeURIComponent(state.certMovieName || '草莓小熊找星星')}`;
   }
 
+  function kIcon(name, size) {
+    return (window.KawaiiIcons && window.KawaiiIcons.render(name, size)) || '';
+  }
+
   function imgReplaceBtnHtml(imgPath, label) {
-    return `<button type="button" class="img-replace-btn" data-img-path="${escHtml(imgPath)}" data-img-label="${escHtml(label)}" onclick="event.stopPropagation(); window.CoursewareEditor && window.CoursewareEditor.openImageModal('${escHtml(imgPath)}', '${escHtml(label)}')">🖼️ 换图</button>`;
+    return `<button type="button" class="img-replace-btn" data-img-path="${escHtml(imgPath)}" data-img-label="${escHtml(label)}" onclick="event.stopPropagation(); window.CoursewareEditor && window.CoursewareEditor.openImageModal('${escHtml(imgPath)}', '${escHtml(label)}')">${kIcon('photo', 'k-xs')} 换图</button>`;
   }
 
   // ==================== FLIPBOOK SVGs ====================
@@ -330,27 +334,34 @@
     const isEditActive = document.body.classList.contains('edit-mode-active');
     const showEditButton = !data.meta.hideEditorForVisitors || forceEditParam || isEditActive;
 
+    const navIconFallback = { home: 'home', warmup: 'rainbow', journey: 'map', styles: 'dress', lego: 'lego', print: 'print', report: 'slides' };
     const visibleNavs = (data.nav || []).filter(n => n.visible !== false);
     const navItemsHtml = visibleNavs.map(item => {
+      const iKey = item.iconKey || navIconFallback[item.id] || 'sparkle';
+      const icHtml = kIcon(iKey, 'k-sm');
+      const cleanLabel = String(item.label || '').replace(/^[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]+\s*/u, '');
       if (item.action === 'link') {
         const href = item.target.includes('print.html') ? getPrintUrl() : item.target;
-        return `<a class="nav-link-item" href="${escHtml(href)}" target="_blank">${escHtml(item.label)}</a>`;
+        return `<a class="nav-link-item" href="${escHtml(href)}" target="_blank">${icHtml}<span>${escHtml(cleanLabel)}</span></a>`;
       }
       if (item.action === 'step') {
         const activeCls = state.activeStep === Number(item.target) ? ' active' : '';
-        return `<button type="button" class="nav-link-item${activeCls}" onclick="window.CoursewareApp.goStep(${Number(item.target)}, true)">${escHtml(item.label)}</button>`;
+        return `<button type="button" class="nav-link-item${activeCls}" onclick="window.CoursewareApp.goStep(${Number(item.target)}, true)">${icHtml}<span>${escHtml(cleanLabel)}</span></button>`;
       }
-      return `<button type="button" class="nav-link-item" onclick="window.CoursewareApp.scrollToTarget('${escHtml(item.target)}')">${escHtml(item.label)}</button>`;
+      return `<button type="button" class="nav-link-item" onclick="window.CoursewareApp.scrollToTarget('${escHtml(item.target)}')">${icHtml}<span>${escHtml(cleanLabel)}</span></button>`;
     }).join('');
 
     const starCount = state.completedStages.size;
-    const starDots = '⭐'.repeat(starCount) + '☆'.repeat(6 - starCount);
+    let starIconsHtml = '';
+    for (let i = 0; i < 6; i++) {
+      starIconsHtml += kIcon(i < starCount ? 'star' : 'starEmpty', 'k-xs');
+    }
 
     const navbarEl = document.getElementById('site-navbar');
     navbarEl.innerHTML = `
       <div class="navbar-inner">
         <a href="#top" class="brand" onclick="window.CoursewareApp.scrollToTarget('#top'); return false;">
-          <span class="brand-badge">${escHtml(data.meta.brandIcon)}</span>
+          <span class="brand-badge">${kIcon('clapper', 'k-md')}</span>
           <span class="brand-text">
             <span class="brand-name" data-edit-path="meta.brandName">${escHtml(data.meta.brandName)}</span>
             <span class="brand-sub" data-edit-path="meta.brandSub">${escHtml(data.meta.brandSub)}</span>
@@ -359,16 +370,15 @@
         <nav class="nav-links" aria-label="主导航">${navItemsHtml}</nav>
         <div class="navbar-actions">
           <div class="star-counter" title="集齐6颗魔法星成为小小AI动画大导演！">
-            <span>魔法星</span>
-            <span class="star-dots-hide-sm" id="header-stars">${starDots}</span>
+            <span class="star-dots-wrap star-dots-hide-sm" id="header-stars">${starIconsHtml}</span>
             <span id="star-count-text">${starCount}/6</span>
           </div>
           <button type="button" class="toggle-btn ${state.globalParentOpen ? 'active' : ''}" id="parent-global-toggle" onclick="window.CoursewareApp.toggleAllParentTips()">
-            👨‍👩‍👧 家长锦囊${state.globalParentOpen ? '：开' : '：关'}
+            ${kIcon('parent', 'k-sm')}<span>家长锦囊${state.globalParentOpen ? '：开' : '：关'}</span>
           </button>
           ${showEditButton ? `
             <button type="button" class="btn-editor-launch ${isEditActive ? 'editing' : ''}" id="btn-toggle-editor" onclick="window.CoursewareEditor && window.CoursewareEditor.toggleEditMode()">
-              ${isEditActive ? '✅ 退出编辑' : '✏️ 编辑内容'}
+              ${kIcon(isEditActive ? 'check' : 'edit', 'k-sm')}<span>${isEditActive ? '退出编辑' : '编辑内容'}</span>
             </button>` : ''}
           <button type="button" class="mobile-menu-btn" onclick="window.CoursewareApp.toggleMobileMenu()">☰</button>
         </div>
@@ -433,14 +443,17 @@
       </div>
     `).join('');
 
-    const stepTabsHtml = data.stages.map((st, idx) => `
+    const stageIconKeys = ['gift', 'dress', 'brush', 'wand', 'music', 'popcorn'];
+    const stepTabsHtml = data.stages.map((st, idx) => {
+      const iKey = st.iconKey || stageIconKeys[idx] || 'sparkle';
+      return `
       <button type="button" class="step-tab ${state.activeStep === st.num ? 'active' : ''} ${state.completedStages.has(st.num) ? 'completed' : ''}" data-step="${st.num}" onclick="window.CoursewareApp.goStep(${st.num}, false)">
-        <span class="tab-star">⭐</span>
-        <span class="tab-icon">${escHtml(st.icon)}</span>
+        <span class="tab-star">${kIcon('star', 'k-md')}</span>
+        <span class="step-medallion m${st.num}">${kIcon(iKey, 'k-lg')}</span>
         <span class="tab-num" data-edit-path="stages.${idx}.tabNum">${escHtml(st.tabNum)}</span>
         <span class="tab-name" data-edit-path="stages.${idx}.tabName">${escHtml(st.tabName)}</span>
-      </button>
-    `).join('');
+      </button>`;
+    }).join('');
 
     // Build each stage's unique interactive body
     const stagesHtml = data.stages.map((st, sIdx) => {
@@ -585,9 +598,10 @@
           </div>
         `;
       } else if (st.num === 5) {
+        const sndIconFallback = { magic: 'wand', pop: 'bubble', xylophone: 'xylophone', cheer: 'party' };
         const soundsHtml = (st.sounds || []).map((snd, idx) => `
           <button type="button" class="sound-candy-btn" onclick="window.CoursewareApp.playFx('${escHtml(snd.key)}')">
-            <span class="s-emoji">${escHtml(snd.emoji)}</span>
+            <span class="sound-medallion">${kIcon(snd.iconKey || sndIconFallback[snd.key] || 'music', 'k-lg')}</span>
             <strong data-edit-path="stages.4.sounds.${idx}.title" onclick="if(document.body.classList.contains('edit-mode-active')) event.stopPropagation();">${escHtml(snd.title)}</strong>
             <span data-edit-path="stages.4.sounds.${idx}.sub" onclick="if(document.body.classList.contains('edit-mode-active')) event.stopPropagation();">${escHtml(snd.sub)}</span>
           </button>
@@ -627,21 +641,21 @@
           </div>
 
           <div class="safety-banner">
-            <h4 style="color:#0D6E62;margin-bottom:6px;" data-edit-path="stages.5.safetyTitle">${escHtml(st.safetyTitle)}</h4>
+            <h4 style="color:#0D6E62;margin-bottom:6px;display:flex;align-items:center;gap:8px;">${kIcon('shield', 'k-md')}<span data-edit-path="stages.5.safetyTitle">${escHtml(st.safetyTitle)}</span></h4>
             <p style="font-size:15.5px;color:#2D4E4A;margin-bottom:4px;" data-edit-path="stages.5.safetyLine1">${escHtml(st.safetyLine1)}</p>
             <p style="font-size:15.5px;color:#2D4E4A;" data-edit-path="stages.5.safetyLine2">${escHtml(st.safetyLine2)}</p>
           </div>
 
           <div class="cert-builder">
-            <h3 data-edit-path="stages.5.certHeading">${escHtml(st.certHeading)}</h3>
+            <h3 style="display:flex;align-items:center;gap:8px;" data-edit-path="stages.5.certHeading">${kIcon('trophy', 'k-md')}<span>${escHtml(st.certHeading)}</span></h3>
             <p style="font-size:15px;color:var(--ink-muted);margin-top:4px;" data-edit-path="stages.5.certSubtitle">${escHtml(st.certSubtitle)}</p>
             <div class="cert-inputs">
               <input type="text" id="cert-kid-name" placeholder="输入小朋友的昵称" value="${escHtml(state.certKidName)}" oninput="window.CoursewareApp.updateCertInputs()" />
               <input type="text" id="cert-movie-name" placeholder="输入动画片名字" value="${escHtml(state.certMovieName)}" oninput="window.CoursewareApp.updateCertInputs(true)" />
-              <button type="button" class="btn-candy btn-coral" style="padding:10px 22px;font-size:15px;" onclick="window.CoursewareApp.celebrateBig()">🎉 放烟花颁奖！</button>
+              <button type="button" class="btn-candy btn-coral" style="padding:10px 22px;font-size:15px;" onclick="window.CoursewareApp.celebrateBig()">${kIcon('party', 'k-sm')} 放烟花颁奖！</button>
             </div>
             <div class="cert-preview">
-              <div style="font-size:38px;margin-bottom:4px;">🏆✨🎬✨🏆</div>
+              <div style="display:flex;justify-content:center;gap:10px;margin-bottom:8px;">${kIcon('star', 'k-md')}${kIcon('trophy', 'k-xl')}${kIcon('star', 'k-md')}</div>
               <h3 data-edit-path="stages.5.certTitle">${escHtml(st.certTitle)}</h3>
               <p style="font-size:17px;margin:12px 0;">
                 特此表扬超级有想象力的
@@ -669,14 +683,18 @@
         ? `<button type="button" class="btn-nav-step" onclick="window.CoursewareApp.goStep(${st.num + 1}, false)">下一关 →</button>`
         : `<button type="button" class="btn-nav-step" onclick="window.CoursewareApp.scrollToTarget('#top')">回到顶部 ↑</button>`;
 
+      const stIconKey = st.iconKey || stageIconKeys[sIdx] || 'sparkle';
       return `
         <article class="stage-panel ${state.activeStep === st.num ? 'active' : ''}" id="stage-${st.num}">
           <div class="stage-header s${st.num}">
-            <div>
-              <span class="stage-badge" data-edit-path="stages.${sIdx}.badge">${escHtml(st.badge)}</span>
-              <h2 class="stage-title" data-edit-path="stages.${sIdx}.title">${escHtml(st.title)}</h2>
+            <div style="display:flex;align-items:center;gap:14px;">
+              <span class="step-medallion m${st.num}" style="margin:0;width:58px;height:58px;">${kIcon(stIconKey, 'k-lg')}</span>
+              <div>
+                <span class="stage-badge" data-edit-path="stages.${sIdx}.badge">${escHtml(st.badge)}</span>
+                <h2 class="stage-title" data-edit-path="stages.${sIdx}.title">${escHtml(st.title)}</h2>
+              </div>
             </div>
-            <button type="button" class="btn-speak" onclick="window.CoursewareApp.speakStage(${sIdx}, this)">🔊 点点读给你听</button>
+            <button type="button" class="btn-speak" onclick="window.CoursewareApp.speakStage(${sIdx}, this)">${kIcon('speaker', 'k-sm')} 点点读给你听</button>
           </div>
           <div class="stage-content">
             <div class="stage-top-grid">
@@ -685,7 +703,7 @@
                 ${imgReplaceBtnHtml(`stages.${sIdx}.image`, `第 ${st.num} 关插画`)}
               </div>
               <div class="metaphor-bubble">
-                <span class="metaphor-tag" data-edit-path="stages.${sIdx}.metaphorTag">${escHtml(st.metaphorTag)}</span>
+                <span class="metaphor-tag">${kIcon('bulb', 'k-xs')}<span data-edit-path="stages.${sIdx}.metaphorTag">${escHtml(String(st.metaphorTag || '').replace(/^💡\s*/, ''))}</span></span>
                 <h3 data-edit-path="stages.${sIdx}.metaphorTitle">${escHtml(st.metaphorTitle)}</h3>
                 <div class="metaphor-body" data-edit-path="stages.${sIdx}.metaphorBody">${escHtml(st.metaphorBody)}</div>
                 <div class="kid-quote" data-edit-path="stages.${sIdx}.kidQuote">${escHtml(st.kidQuote)}</div>
@@ -696,7 +714,7 @@
             <div class="stage-footer">
               ${prevBtn}
               <button type="button" class="btn-complete-stage ${done ? 'done' : ''}" onclick="window.CoursewareApp.completeStage(${st.num})">
-                ${done ? `✅ 第 ${st.num} 颗魔法星已点亮！` : escHtml(st.completeBtn)}
+                ${kIcon(done ? 'check' : 'star', 'k-sm')} <span>${done ? `第 ${st.num} 颗魔法星已点亮！` : escHtml(String(st.completeBtn || '').replace(/^[⭐🏆]\s*/, ''))}</span>
               </button>
               ${nextBtn}
             </div>
@@ -720,8 +738,8 @@
           </h1>
           <p class="hero-subtitle" data-edit-path="hero.subtitle">${escHtml(data.hero.subtitle)}</p>
           <div class="hero-actions">
-            <button type="button" class="btn-candy btn-coral" onclick="window.CoursewareApp.scrollToTarget('#journey')">${escHtml(data.hero.ctaPrimary)}</button>
-            <button type="button" class="btn-candy btn-sun" onclick="window.CoursewareApp.speakByPath('hero.welcomeSpeech', this)">${escHtml(data.hero.ctaSpeak)}</button>
+            <button type="button" class="btn-candy btn-coral" onclick="window.CoursewareApp.scrollToTarget('#journey')">${kIcon('rocket', 'k-md')}<span>${escHtml(String(data.hero.ctaPrimary || '').replace(/^🚀\s*/, ''))}</span></button>
+            <button type="button" class="btn-candy btn-sun" onclick="window.CoursewareApp.speakByPath('hero.welcomeSpeech', this)">${kIcon('speaker', 'k-md')}<span>${escHtml(String(data.hero.ctaSpeak || '').replace(/^🔊\s*/, ''))}</span></button>
           </div>
         </div>
       </section>
@@ -729,8 +747,8 @@
       <!-- Warmup Section -->
       <section class="section-block" id="warmup">
         <div class="section-heading">
-          <h2 data-edit-path="warmup.heading">${escHtml(data.warmup.heading)}</h2>
-          <button type="button" class="btn-speak" onclick="window.CoursewareApp.speakByPath('warmup.speech', this)">🔊 点点读给你听</button>
+          <h2 style="display:flex;align-items:center;gap:10px;">${kIcon('rainbow', 'k-lg')}<span data-edit-path="warmup.heading">${escHtml(String(data.warmup.heading || '').replace(/^🌈\s*/, ''))}</span></h2>
+          <button type="button" class="btn-speak" onclick="window.CoursewareApp.speakByPath('warmup.speech', this)">${kIcon('speaker', 'k-sm')} 点点读给你听</button>
         </div>
 
         <div class="mascot-grid">${mascotsHtml}</div>
@@ -800,8 +818,8 @@
       <!-- Journey Map -->
       <section class="journey-nav-wrap" id="journey">
         <div class="journey-nav-title">
-          <span data-edit-path="journeyTitle">${escHtml(data.journeyTitle)}</span>
-          <span class="active-story-pill">🎬 当前故事：《${escHtml(story.title)}》（全 6 关自动联动）</span>
+          <span style="display:inline-flex;align-items:center;gap:8px;">${kIcon('map', 'k-md')}<span data-edit-path="journeyTitle">${escHtml(String(data.journeyTitle || '').replace(/^🗺️\s*/, ''))}</span></span>
+          <span class="active-story-pill">${kIcon('clapper', 'k-xs')} 当前故事：《${escHtml(story.title)}》（全 6 关自动联动）</span>
         </div>
         <div class="step-tabs" role="tablist">${stepTabsHtml}</div>
       </section>

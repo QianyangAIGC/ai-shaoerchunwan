@@ -14,12 +14,13 @@ window.DEFAULT_COURSEWARE_DATA = {
   },
 
   nav: [
-    { id: 'home', label: '🏠 首页', target: '#top', action: 'scroll', visible: true },
-    { id: 'warmup', label: '🌈 热身魔术', target: '#warmup', action: 'scroll', visible: true },
-    { id: 'journey', label: '🗺️ 6步冒险', target: '#journey', action: 'scroll', visible: true },
-    { id: 'styles', label: '👗 画风衣橱', target: '2', action: 'step', visible: true },
-    { id: 'lego', label: '🧩 魔法积木', target: '3', action: 'step', visible: true },
-    { id: 'print', label: '🖨️ 打印物料', target: './print.html', action: 'link', visible: true }
+    { id: 'home', iconKey: 'home', label: '首页', target: '#top', action: 'scroll', visible: true },
+    { id: 'warmup', iconKey: 'rainbow', label: '热身魔术', target: '#warmup', action: 'scroll', visible: true },
+    { id: 'journey', iconKey: 'map', label: '6步冒险', target: '#journey', action: 'scroll', visible: true },
+    { id: 'styles', iconKey: 'dress', label: '画风衣橱', target: '2', action: 'step', visible: true },
+    { id: 'lego', iconKey: 'lego', label: '魔法积木', target: '3', action: 'step', visible: true },
+    { id: 'print', iconKey: 'print', label: '打印物料', target: './print.html', action: 'link', visible: true },
+    { id: 'report', iconKey: 'slides', label: '演示报告', target: './presentation.html', action: 'link', visible: true }
   ],
 
   hero: {
@@ -29,8 +30,8 @@ window.DEFAULT_COURSEWARE_DATA = {
     titleHighlight: '《魔法小导演》',
     titleSuffix: 'AI 动画游乐园！',
     subtitle: '不用识字、不用懂电脑！跟着云朵小画师点点、草莓小熊团团和棉花糖小兔糖糖，像搭乐高一样闯过 6 关，亲手“变”出一部会动、会说话的原创小动画！',
-    ctaPrimary: '🚀 马上开始 6 关大冒险',
-    ctaSpeak: '🔊 点点欢迎你（语音听故事）',
+    ctaPrimary: '马上开始 6 关大冒险',
+    ctaSpeak: '点点欢迎你（语音听故事）',
     welcomeSpeech: '欢迎来到魔法小导演AI动画游乐园！我是住在电脑里的云朵魔法小画师点点。今天只要你像搭乐高一样告诉我你的奇思妙想，我挥挥彩虹画笔，就能帮你变出一部会动、会说话的可爱动画片哦！'
   },
 
@@ -89,11 +90,12 @@ window.DEFAULT_COURSEWARE_DATA = {
   stages: [
     {
       num: 1,
+      iconKey: 'gift',
       icon: '🎁',
       tabNum: '第 1 关',
       tabName: '魔法故事盒',
       badge: '第 1 关 · 想一个 3 句话的小故事',
-      title: '🎁 魔法故事盒子：装满“三格小餐盘”！',
+      title: '魔法故事盒子：装满“三格小餐盘”！',
       speech: '第一关，魔法故事盒子！拍动画片不用写长长的作文，只要像幼儿园吃饭的三格小餐盘一样：第一格装谁在哪里遇见了啥，第二格装怎么一起去冒险，第三格装最后开心地庆祝！',
       image: './assets/images/01-step-story.svg',
       metaphorTag: '💡 超级形象比喻',
@@ -110,11 +112,12 @@ window.DEFAULT_COURSEWARE_DATA = {
     },
     {
       num: 2,
+      iconKey: 'dress',
       icon: '👗',
       tabNum: '第 2 关',
       tabName: '画风换装间',
       badge: '第 2 关 · 选魔法外套 & 主角变身照',
-      title: '👗 魔法换装衣橱：给动画片挑一件“魔法外套”！',
+      title: '魔法换装衣橱：给动画片挑一件“魔法外套”！',
       speech: '第二关，魔法换装衣橱！同一只小熊，换上不同的魔法外套，就会变成毛绒玩具、暖暖水彩书、捏捏橡皮泥，或者蜡笔涂鸦！快来点点下面的四只小熊，挑你最想摸的一只吧！',
       image: './assets/images/02-step-style.jpg',
       metaphorTag: '💡 超级形象比喻',
@@ -131,11 +134,12 @@ window.DEFAULT_COURSEWARE_DATA = {
     },
     {
       num: 3,
+      iconKey: 'brush',
       icon: '🖌️',
       tabNum: '第 3 关',
       tabName: '彩虹画画卡',
       badge: '第 3 关 · 说话变画画（画出 3 张故事小画卡）',
-      title: '🖌️ 彩虹魔法画笔：搭积木变出连环画卡片！',
+      title: '彩虹魔法画笔：搭积木变出连环画卡片！',
       speech: '第三关，彩虹魔法画笔！点点的魔法画笔画啥啥就能变真！只要像搭乐高一样拼好魔法望远镜、主角是谁、在哪里、正在干嘛、还有画风外套，超美的故事小画卡立刻就变出来啦！',
       image: './assets/images/03-step-draw.svg',
       metaphorTag: '💡 超级形象比喻',
@@ -154,11 +158,12 @@ window.DEFAULT_COURSEWARE_DATA = {
     },
     {
       num: 4,
+      iconKey: 'wand',
       icon: '✨',
       tabNum: '第 4 关',
       tabName: '动动大魔法',
       badge: '第 4 关 · 让静止画卡活过来',
-      title: '✨ 施展“动动魔法”：123，木头人不许不动啦！',
+      title: '施展“动动魔法”：123，木头人不许不动啦！',
       speech: '第四关，施展动动魔法！把刚才画好的故事小画卡，放进点点的动动魔法框里，大喊一声一二三，木头人不许不动啦！记住一个小秘密：一次只变一个慢悠悠的小动作，主角才不会转晕哦！',
       image: './assets/images/04-step-animate.svg',
       metaphorTag: '💡 超级形象比喻',
@@ -175,11 +180,12 @@ window.DEFAULT_COURSEWARE_DATA = {
     },
     {
       num: 5,
+      iconKey: 'music',
       icon: '🍬',
       tabNum: '第 5 关',
       tabName: '声音糖果屋',
       badge: '第 5 关 · 亲子配音 + 音效 + 快乐音乐',
-      title: '🍬 声音糖果屋：给静音动画撒三颗魔法糖！',
+      title: '声音糖果屋：给静音动画撒三颗魔法糖！',
       speech: '第五关，欢迎来到声音糖果屋！动画片动起来啦，可现在像被按了静音键一样安安静静的。快来撒上三颗魔法声音糖：宝贝亲自念台词的说话糖、叮咚音效糖，还有小木琴音乐糖！',
       image: './assets/images/05-step-sound.svg',
       metaphorTag: '💡 超级形象比喻',
@@ -187,10 +193,10 @@ window.DEFAULT_COURSEWARE_DATA = {
       metaphorBody: '① 🗣️ 说话糖果（角色配音）：最推荐小朋友亲自当配音演员，听到自己的奶音从动画里跑出来会笑疯！\n② 🔔 叮咚糖果（可爱音效）：魔法闪光“叮铃铃”、泡泡“啵！”、欢呼“耶！”\n③ 🎵 音乐糖果（快乐配乐）：让点点用小木琴和八音盒变一首专属主题曲！',
       kidQuote: '🎹 先点下面 4 颗声音糖果听一听，再对着小剧本大声念出你的配音台词吧！',
       sounds: [
-        { key: 'magic', emoji: '✨', title: '魔法叮铃铃', sub: '星星和魔法出现用！' },
-        { key: 'pop', emoji: '🫧', title: '啵！泡泡爆', sub: '恐龙喷泡泡时用！' },
-        { key: 'xylophone', emoji: '🎵', title: '快乐小木琴', sub: '蹦蹦跳跳走路用！' },
-        { key: 'cheer', emoji: '🎉', title: '成功欢呼铃', sub: '大团圆庆祝时用！' }
+        { key: 'magic', iconKey: 'wand', emoji: '✨', title: '魔法叮铃铃', sub: '星星和魔法出现用！' },
+        { key: 'pop', iconKey: 'bubble', emoji: '🫧', title: '啵！泡泡爆', sub: '恐龙喷泡泡时用！' },
+        { key: 'xylophone', iconKey: 'xylophone', emoji: '🎵', title: '快乐小木琴', sub: '蹦蹦跳跳走路用！' },
+        { key: 'cheer', iconKey: 'party', emoji: '🎉', title: '成功欢呼铃', sub: '大团圆庆祝时用！' }
       ],
       completeBtn: '⭐ 配好声音啦！领取第 5 颗魔法星',
       parentTitle: '👨‍👩‍👧 家长辅导锦囊（第 5 关：真人童声秘籍 + 害羞娃救场句）',
@@ -202,11 +208,12 @@ window.DEFAULT_COURSEWARE_DATA = {
     },
     {
       num: 6,
+      iconKey: 'popcorn',
       icon: '🍿',
       tabNum: '第 6 关',
       tabName: '穿珠首映礼',
       badge: '第 6 关 · 穿成动画项链 & 家庭首映颁奖',
-      title: '🍿 穿珠子与家庭星光首映礼！',
+      title: '穿珠子与家庭星光首映礼！',
       speech: '最后一关啦！穿珠子与家庭首映礼！把三段会动的小视频像彩色珠子一样按顺序穿成一条项链，贴上大导演的名字，拉上窗帘捧好爆米花，咱们的新动画大功告成、马上上映啦！',
       image: './assets/images/06-step-premiere.svg',
       metaphorTag: '💡 超级形象比喻',

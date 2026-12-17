@@ -9,7 +9,8 @@
 
 ```text
 ai-animation-kids-courseware/
-├── index.html                                    # 主互动绘本网页课件（含完整导航栏 + 内置可视化编辑器）
+├── index.html                                    # 主互动绘本网页课件（含完整导航栏 + 30枚定制糖果SVG图标 + 内置可视化编辑器）
+├── presentation.html                             # 10 页项目需求与成果互动演示汇报幻灯片（支持键盘翻页与一键导 PDF）
 ├── print.html                                    # 英文路径 A4 打印页（3页打卡卡/涂鸦纸/奖状，自动同步编辑器修改）
 ├── 04-可打印亲子任务卡与结业奖状.html                # 中文名同步打印页（本地双击便捷使用）
 ├── data/
@@ -18,6 +19,7 @@ ai-animation-kids-courseware/
 │   ├── main.css                                  # 绘本风格主样式与响应式全站导航栏
 │   └── editor.css                                # 可视化编辑器样式（页内高亮、换图弹窗、总控台抽屉）
 ├── js/
+│   ├── icons.js                                  # 30 枚专属定制糖果绘本风 SVG 矢量图标库
 │   ├── app.js                                    # 100% 数据驱动前端渲染与互动引擎
 │   └── editor.js                                 # 全功能可视化内容编辑器 + Coze 导出发布引擎
 ├── assets/images/                                # 配套原创可爱卡通插画资源（纯相对路径）

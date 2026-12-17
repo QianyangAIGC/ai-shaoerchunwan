@@ -58,7 +58,14 @@
     .mission-card { border: 2.5px dashed #BCA99A; border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; justify-content: space-between; background: #FFFEFC; }
     .mission-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
     .mission-badge { font-size: 13px; font-weight: 900; padding: 3px 10px; border-radius: 999px; background: #FFF2CC; color: #8C5300; }
-    .mission-emoji { font-size: 28px; }
+    .mission-emoji { width: 38px; height: 38px; display: inline-flex; align-items: center; justify-content: center; }
+    .mission-emoji svg { width: 100%; height: 100%; }
+    .cert-trophy-row { display: flex; justify-content: center; align-items: center; gap: 10px; margin-bottom: 4px; }
+    .cert-trophy-row .k-icon { display: inline-flex; }
+    .cert-trophy-row .k-md { width: 26px; height: 26px; }
+    .cert-trophy-row .k-xl { width: 46px; height: 46px; }
+    .cert-stars-row { display: flex; justify-content: center; gap: 8px; margin: 6px 0; }
+    .cert-stars-row .k-icon { width: 28px; height: 28px; display: inline-flex; }
     .mission-card h2 { font-size: 18px; margin-bottom: 6px; }
     .mission-metaphor { font-size: 13.5px; background: #FFF8EE; border-left: 4px solid var(--gold); padding: 6px 10px; border-radius: 6px; margin-bottom: 8px; }
     .mission-task { font-size: 13px; color: #4F3E37; margin-bottom: 10px; line-height: 1.55; }
@@ -162,7 +169,7 @@
   <section class="sheet cert-sheet">
     <div class="cert-frame">
       <div>
-        <div style="font-size:32px;margin-bottom:4px;">🏆 ✨ 🎬 ✨ 🏆</div>
+        <div class="cert-trophy-row" id="p3-trophy-row"></div>
         <div class="cert-main-title" id="p3-cert-title">小小 AI 动画大导演</div>
         <div class="cert-sub">LITTLE AI ANIMATION DIRECTOR · 结业荣誉奖状</div>
       </div>
@@ -176,7 +183,7 @@
           与 AI 魔法小画师联手创作了人生第一部原创动画作品：<br/>
           《<span class="cert-movie" id="p-movie">草莓小熊找星星</span>》！
         </div>
-        <div class="cert-stars-row">⭐⭐⭐⭐⭐⭐</div>
+        <div class="cert-stars-row" id="p3-stars-row"></div>
         <div class="cert-motto">
           <div id="p3-motto">🌟 “AI 点点是我的魔法画笔，真正的魔法师是我自己！” 🌟</div>
           <div style="font-size:13.5px;color:#0D6E62;margin-top:4px;">🛡️ 安全小侦探约定：真实照片不乱传，魔法动作不模仿！</div>
@@ -196,8 +203,13 @@
     </div>
   </section>
 
+  <script src="./js/icons.js"></script>
   <script src="./data/courseware-data.js"></script>
   <script>
+    const kIcon = (name, cls) => (window.KawaiiIcons ? window.KawaiiIcons.render(name, cls) : '');
+    const stageKeys = ['gift', 'dress', 'brush', 'wand', 'music', 'popcorn'];
+    document.getElementById('p3-trophy-row').innerHTML = kIcon('star', 'k-md') + kIcon('trophy', 'k-xl') + kIcon('star', 'k-md');
+    document.getElementById('p3-stars-row').innerHTML = Array(6).fill(0).map(() => kIcon('star', 'k-md')).join('');
     function loadCoursewareData() {
       try {
         const saved = localStorage.getItem('ai_kids_courseware_custom_v1');
@@ -228,7 +240,7 @@
           <div>
             <div class="mission-head">
               <span class="mission-badge" style="${badgeThemes[idx % badgeThemes.length]}">${st.tabNum} · ${st.tabName}</span>
-              <span class="mission-emoji">${st.icon}</span>
+              <span class="mission-emoji">${kIcon(st.iconKey || stageKeys[idx] || 'sparkle', '')}</span>
             </div>
             <h2>${st.tabName}</h2>
             <div class="mission-metaphor">💡 ${st.metaphorTitle}</div>
